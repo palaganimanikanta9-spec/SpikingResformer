@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{booktabs,tabularx,amssymb,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\title{Literature Survey and Novelty Check\\\large Supplement to ``Calibrated Concept Bottleneck Models on a Frozen Spiking Vision Backbone''}
+\author{G.~Govardhan Satya, P.~Manikanta, K.~Deekshith, CH.~S.~S.~Bhargav\\Amrita School of Computing, Amrita Vishwa Vidyapeetham, Amritapuri}
+\date{October 2026}
+\begin{document}
+\maketitle
+
+\section{Purpose}
+The paper states that it presents, to our knowledge, the first concept bottleneck model (CBM) on a spiking vision backbone. A claim of this kind cannot be proved absolutely; it can only be supported by a documented search that others can repeat. This supplement records that search, the closest prior work, and what each of those works does and does not do.
+
+\section{Search protocol}
+\begin{itemize}
+\item \textbf{Date:} October 2026.
+\item \textbf{Sources searched by the authors:} web search covering arXiv, conference proceedings (PMLR, NeurIPS, CVF open access, OpenReview), publisher pages (IEEE, Springer, Elsevier, Frontiers, Nature) and ResearchGate.
+\item \textbf{Query strings:}
+  \begin{enumerate}
+  \item ``concept bottleneck model'' spiking neural network
+  \item ``spiking'' ``concept bottleneck'' arXiv
+  \item ``spiking'' ``concept bottleneck models''
+  \item SNN ``concept bottleneck'' CUB-200 attributes neuromorphic interpretable-by-design
+  \item interpretable spiking neural network concept-based explanation attributes
+  \item spiking neural network concept activation vectors TCAV explainability
+  \item spiking neural network prototype interpretable ProtoPNet
+  \item neuromorphic ``concept-based'' explanation spiking network
+  \item explainable spiking neural networks survey
+  \end{enumerate}
+\item \textbf{Inclusion rule:} a work counts as prior art if it places a layer of named, human-readable concepts between a spiking network and its class output.
+\item \textbf{Survey check:} the 2026 survey of CBMs~\cite{knab2026bottle}, which categorizes more than 100 CBM works, names only CNN (ResNet) and transformer (ViT) encoders in its encoder section; the words ``spiking'', ``SNN'' and ``neuromorphic'' do not occur in the part we could read (Sections 1--4.1.3).
+\end{itemize}
+
+\textbf{Result.} No work met the inclusion rule. The hits fell into four groups: CBMs on ANN backbones; ``bottlenecks'' in SNNs that mean information-theoretic or feature-compression bottlenecks, not concepts; post-hoc attribution maps for SNNs; and SNN work on single parts of our pipeline (text alignment, decoding, uncertainty, energy).
+
+\section{Closest prior work}
+\noindent S: spiking backbone; C: named concepts before the class; I: concept intervention; Cal: calibrated or uncertainty-aware probabilities; E: energy including memory traffic. (\checkmark): in some of the works.
+
+\medskip
+\noindent\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}Lccccc@{}}
+\toprule
+Work & What it does / what it lacks relative to ours & S & C & I & Cal & E \\
+\midrule
+Koh \emph{et al.} 2020~\cite{koh2020concept} & Introduces CBMs and test-time intervention on 112 CUB attributes; ANN backbone. & -- & \checkmark & \checkmark & -- & -- \\
+CEM 2022~\cite{espinosa2022concept} & Concept embeddings, trained with random interventions; ANN. & -- & \checkmark & \checkmark & -- & -- \\
+Post-hoc CBM 2023~\cite{yuksekgonul2023posthoc} & Concepts on a frozen ANN backbone. & -- & \checkmark & (\checkmark) & -- & -- \\
+Label-free CBM 2023~\cite{oikarinen2023labelfree} & Concepts from a language model and CLIP; ANN. & -- & \checkmark & -- & -- & -- \\
+VLG-CBM 2024~\cite{srivastava2024vlgcbm} & Grounded concepts and the NEC sparse-layer protocol we reuse; ANN. & -- & \checkmark & -- & -- & -- \\
+Probabilistic CBM 2023~\cite{kim2023probabilistic} & Models concept uncertainty; ANN. & -- & \checkmark & \checkmark & \checkmark & -- \\
+Leakage studies~\cite{margeloiu2021concept,mahinpei2021promises,havasi2022addressing} & Show soft concepts leak class information; ANN. & -- & \checkmark & -- & -- & -- \\
+CBM survey 2026~\cite{knab2026bottle} & Taxonomy of more than 100 CBMs; no spiking encoder named. & -- & \checkmark & \checkmark & \checkmark & -- \\
+\midrule
+SpikingResformer 2024~\cite{shi2024spikingresformer} & Our frozen backbone; classification only, no concepts. & \checkmark & -- & -- & -- & -- \\
+Spikformer, Spike-driven Transformer~\cite{zhou2023spikformer,yao2023spike} & Spiking transformers; classification only. & \checkmark & -- & -- & -- & -- \\
+Kim \& Panda 2021~\cite{kim2021visual} & Post-hoc spike activation maps from inter-spike intervals. & \checkmark & -- & -- & -- & -- \\
+Bitar \emph{et al.} 2023; Nguyen \emph{et al.} 2023~\cite{bitar2023gradient,nguyen2023feature} & Post-hoc gradient and feature attribution for SNNs. & \checkmark & -- & -- & -- & -- \\
+SpikeCLIP 2023~\cite{lv2023spikeclip} & Aligns spiking image features with text for zero-shot classes; no concept layer. & \checkmark & -- & -- & -- & -- \\
+Skatchkovsky \emph{et al.} 2021~\cite{skatchkovsky2021learning} & Learned ANN decoder that reads labels from spike trains; no concepts. & \checkmark & -- & -- & -- & -- \\
+Sun \emph{et al.} 2023~\cite{sun2023efficient} & MC-dropout uncertainty and class-level ECE for SNNs; no concepts. & \checkmark & -- & -- & \checkmark & -- \\
+Dampfhoffer \emph{et al.} 2023~\cite{dampfhoffer2023snns} & Hardware-aware energy: memory can remove the SNN advantage. & \checkmark & -- & -- & -- & \checkmark \\
+\midrule
+\textbf{Ours} & GRU spike decoder, 112 concepts, Platt calibration, intervention, NEC, energy with memory, capacity-matched ANN controls. & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\section{The gap and what is new}
+The two lines of work have not met: CBMs have been built only on ANN backbones, and SNNs have been explained only after the fact, by attribution maps. The single components of our model (GRU, linear concept layer, Platt scaling) are standard, so being first is not by itself the contribution. What is new is the controlled evidence:
+\begin{enumerate}
+\item spiking features can carry a concept layer at the accuracy of a capacity-matched ANN (58.63\% vs.\ 58.51\%, five seeds);
+\item reading the spikes in temporal order adds about one point over a time-shuffled decoder;
+\item calibrated spiking concepts make intervention work (+6.3 points at 25\% corrected), but calibration helps the ANN almost as much;
+\item the conditions under which it fails: memory traffic, the sparse-layer test against random features (fixed by $\lambda_c=3$ and an attention readout), and per-image stability.
+\end{enumerate}
+
+\section{Limits of this search and next steps}
+\begin{itemize}
+\item Absence of evidence is not proof of absence: papers that are not indexed, not in English, or that use other words (for example ``attribute-based'' or ``semantic'' SNN) can be missed.
+\item The authors still have to repeat queries 1--4 in Google Scholar, IEEE Xplore and Scopus and fill in the log below; these databases could not be queried by our tools.
+\end{itemize}
+
+\medskip
+\noindent\begin{tabularx}{\textwidth}{@{}lLcc@{}}
+\toprule
+Database & Query (copy from Section 2) & Hits & Relevant hits \\
+\midrule
+Google Scholar & 1--4 & & \\
+IEEE Xplore & 1--4 & & \\
+Scopus & 1--4 & & \\
+\bottomrule
+\end{tabularx}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}
