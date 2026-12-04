@@ -1,0 +1,22 @@
+{
+  "model": "spike_rate",
+  "seed": 0,
+  "selected_epoch": 46,
+  "held_out_class_acc": 39.93325917686318,
+  "held_out_concept_auc": 0.8634389980363297,
+  "test_acc": 45.04659993096307,
+  "test_concept_auc": 0.8654247062511253,
+  "test_concept_ece": 0.1216145842123799,
+  "train_minutes": 0.48266541957855225,
+  "config": {
+    "model": "spike_rate",
+    "seed": 0,
+    "epochs": 50,
+    "batch": 32,
+    "lr": 0.001,
+    "wd": 0.0001,
+    "grad_clip": 5.0,
+    "concept_dropout": 0.25,
+    "augmentation": "none (cached EVAL_TF)"
+  }
+}

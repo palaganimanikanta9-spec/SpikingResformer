@@ -1,0 +1,22 @@
+{
+  "model": "mlp_notime",
+  "seed": 2,
+  "selected_epoch": 21,
+  "held_out_class_acc": 47.1635150166852,
+  "held_out_concept_auc": 0.8628620399369392,
+  "test_acc": 47.63548498446669,
+  "test_concept_auc": 0.8659569864374518,
+  "test_concept_ece": 0.13087148539855606,
+  "train_minutes": 0.6749855597813924,
+  "config": {
+    "model": "mlp_notime",
+    "seed": 2,
+    "epochs": 50,
+    "batch": 32,
+    "lr": 0.001,
+    "wd": 0.0001,
+    "grad_clip": 5.0,
+    "concept_dropout": 0.25,
+    "augmentation": "none (cached EVAL_TF)"
+  }
+}

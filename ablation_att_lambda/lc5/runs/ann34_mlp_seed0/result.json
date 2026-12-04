@@ -1,0 +1,14 @@
+{
+ "model": "ann34_mlp",
+ "seed": 0,
+ "lambda_c": 5.0,
+ "heads": 8,
+ "selected_epoch": 38,
+ "held_out_acc": 59.06562847608454,
+ "test_acc": 60.200207110804286,
+ "test_concept_auc": 0.9586151119241649,
+ "concept_err_pct": 6.428294048029983,
+ "train_minutes": 1.5750830849011739,
+ "extra_params": 4104,
+ "trainable_params": 1971697
+}

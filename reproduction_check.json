@@ -1,0 +1,38 @@
+{
+ "env": {
+  "torch": "2.6.0+cu124",
+  "cuda_build": "12.4",
+  "cudnn": 90100,
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "capability": [
+   8,
+   6
+  ],
+  "default_cudnn_tf32": true,
+  "default_matmul_tf32": false
+ },
+ "results": {
+  "A default": {
+   "corr_min": 0.9999999999999998,
+   "corr_mean": 1.0,
+   "rel_L2": 0.0
+  },
+  "B default again": {
+   "corr_min": 0.9999999999999998,
+   "corr_mean": 1.0,
+   "rel_L2": 0.0
+  },
+  "C TF32 off": {
+   "corr_min": 0.8407721091038873,
+   "corr_mean": 0.8743687667802181,
+   "rel_L2": 0.4439864456653595
+  },
+  "D TF32 on": {
+   "corr_min": 0.841854605289276,
+   "corr_mean": 0.8751491424620914,
+   "rel_L2": 0.441755086183548
+  },
+  "A vs B identical": true
+ }
+}

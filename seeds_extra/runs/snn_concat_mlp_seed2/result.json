@@ -1,0 +1,23 @@
+{
+  "model": "snn_concat_mlp",
+  "seed": 2,
+  "selected_epoch": 11,
+  "held_out_class_acc": 42.93659621802002,
+  "held_out_concept_auc": 0.8779729783244744,
+  "test_acc": 44.83948912668277,
+  "test_concept_auc": 0.8824171279377796,
+  "test_concept_ece": 0.14225761171732748,
+  "train_minutes": 0.6700998107592265,
+  "config": {
+    "model": "snn_concat_mlp",
+    "seed": 2,
+    "epochs": 50,
+    "batch": 32,
+    "lr": 0.001,
+    "wd": 0.0001,
+    "grad_clip": 5.0,
+    "concept_dropout": 0.25,
+    "augmentation": "none (cached EVAL_TF)",
+    "hidden": 231
+  }
+}

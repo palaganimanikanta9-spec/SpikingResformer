@@ -1,0 +1,437 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\ci}[2]{[$#1$, $#2$]}
+\definecolor{snnblue}{HTML}{2A78D6}
+\definecolor{frozengray}{HTML}{EFEEEA}
+\definecolor{trainblue}{HTML}{E3EEFB}
+\definecolor{calorange}{HTML}{FCE6DC}
+
+\begin{document}
+
+\title{Calibrated Concept Bottleneck Models on a Frozen Spiking Vision Backbone: A Controlled Comparison with Capacity-Matched ANNs}
+
+\author{
+\IEEEauthorblockN{1\textsuperscript{st} P.~Manikanta}
+\IEEEauthorblockA{\textit{Artificial Intelligence and Data Science} \\
+\textit{Amrita School of Computing, Amrita Vishwa Vidyapeetham}\\
+Amritapuri, Kerala, India \\
+am.sc.u4aid24035@am.students.amrita.edu}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} K.~Deekshith}
+\IEEEauthorblockA{\textit{Artificial Intelligence and Data Science} \\
+\textit{Amrita School of Computing, Amrita Vishwa Vidyapeetham}\\
+Amritapuri, Kerala, India \\
+am.sc.u4aid24020@am.students.amrita.edu}
+\and
+\IEEEauthorblockN{3\textsuperscript{rd} G.~Govardhan Satya}
+\IEEEauthorblockA{\textit{Artificial Intelligence and Data Science} \\
+\textit{Amrita School of Computing, Amrita Vishwa Vidyapeetham}\\
+Amritapuri, Kerala, India \\
+am.sc.u4aid24015@am.students.amrita.edu}
+\and
+\IEEEauthorblockN{4\textsuperscript{th} CH.~S.~S.~Bhargav}
+\IEEEauthorblockA{\textit{Artificial Intelligence and Data Science} \\
+\textit{Amrita School of Computing, Amrita Vishwa Vidyapeetham}\\
+Amritapuri, Kerala, India \\
+am.sc.u4aid24009@am.students.amrita.edu}
+\and
+\IEEEauthorblockN{5\textsuperscript{th} Smriti Govind}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering} \\
+\textit{Amrita School of Computing, Amrita Vishwa Vidyapeetham}\\
+Amritapuri, Kerala, India \\
+smritigovind@am.amrita.edu}
+}
+
+\maketitle
+
+\begin{abstract}
+Concept bottleneck models (CBMs) predict human-readable concepts before the class; spiking neural networks (SNNs) compute with sparse binary events. We compare a CBM whose recurrent decoder reads the spike train of a frozen SpikingResformer-Ti with artificial neural network (ANN) controls that share its trainable parameters, data, augmentation and seeds; the rules of all later tests were fixed before they ran. Over ten seeds on CUB-200-2011 the spiking CBM reaches 61.21\% and a capacity-matched ResNet-34 CBM 60.60\% (difference $+0.60$ points, 95\% CI [$-0.45$, $+1.70$]), while ResNet-50 is 2.10 points ahead; on AwA2 the spiking and ResNet-34 CBMs are equivalent within one point, and on SUN Attribute the spiking CBM is 2.63 points above ResNet-34 and 5.51 below ResNet-50. Its concepts are calibrated after per-concept Platt scaling, its class probabilities nearly so without scaling, and its concept maps hit the annotated body part more often than ResNet-34's (29.9\% vs.\ 25.9\%), though they are only weakly concept-specific. The concepts describe the species more than the photo: corrections with per-image labels gain at most 1.7 points on CUB and lower accuracy on SUN. Arithmetic energy is an estimated 5.7$\times$ lower, but not once memory traffic is counted at one precision. Finally, about one third of the predictions change under relative input noise of $10^{-6}$, another floating-point mode or another GPU (ResNet-34: at most 0.1\% under noise and mode changes), mostly low-confidence ones, and noise-augmented training does not prevent this.
+\end{abstract}
+
+\begin{IEEEkeywords}
+spiking neural networks, concept bottleneck models, interpretability, calibration, reproducibility, energy efficiency
+\end{IEEEkeywords}
+
+%% ------------------------------------------------------------------------------------------------
+\section{Introduction}
+
+Deep networks classify images accurately but rarely say why. For decisions that people must check, models that are interpretable by construction are preferable to explanations added afterwards~\cite{rudin2019stop}. Concept bottleneck models (CBMs)~\cite{koh2020concept} make the reason explicit: the network first predicts human-readable concepts, such as \emph{wing color: black}, and then predicts the class from those concepts only. A user can read the concepts behind a decision and correct a wrong one at test time (intervention).
+
+Spiking neural networks (SNNs)~\cite{maass1997networks,roy2019towards} process information as binary spikes over a few time steps. A spike either triggers an addition or nothing, so SNNs replace most multiply--accumulate (MAC) operations with cheaper accumulates (ACs), the basis of their energy claims on event-driven hardware~\cite{davies2018loihi}. Spiking transformers and residual networks now exceed 74\% ImageNet top-1 accuracy~\cite{zhou2023spikformer,yao2023spike,shi2024spikingresformer}. Explanations of SNNs, however, have so far been post-hoc attribution maps~\cite{kim2021visual,bitar2023gradient,nguyen2023feature}, and we found no concept bottleneck built on a spiking backbone (Section~\ref{sec:related}).
+
+Combining the two raises five questions that a fair evaluation must answer. \textbf{(Q1)}~Can concepts read from a frozen SNN support a classifier as accurate as an ANN with the same trainable capacity? \textbf{(Q2)}~Does the temporal order of the spike train carry information beyond firing rates? \textbf{(Q3)}~Are the concepts calibrated, do they describe the image and its parts, and can a user correct them? \textbf{(Q4)}~Does the energy advantage survive when memory traffic is counted~\cite{dampfhoffer2023snns}? \textbf{(Q5)}~Is the prediction for a given image reproducible, as an explanation shown to a user must be? Answering them requires controls that SNN comparisons often omit: equal trainable parameters, identical augmentation, several seeds and datasets, paired tests, and energy accounting beyond operation counts.
+
+We attach a CBM to the frozen SpikingResformer-Ti backbone of Shi \emph{et al.}~\cite{shi2024spikingresformer} (our first base paper), evaluate it with the protocols of Koh \emph{et al.}~\cite{koh2020concept} and of VLG-CBM~\cite{srivastava2024vlgcbm} (our second base paper), and compare it with capacity-matched ResNet controls on CUB-200-2011~\cite{wah2011cub}, AwA2~\cite{xian2019zero} and SUN Attribute~\cite{patterson2014sun}. This is an empirical study, not a new CBM method; the contribution is controlled evidence: (i)~a comparison with ANN CBMs of the same trainable capacity on three datasets, with up to ten seeds, paired and equivalence tests, and decision rules fixed before the later runs, placed against published CBMs and spiking models; (ii)~ablations of spike order, VLG-CBM's sparse-layer protocol, and energy accounting with memory traffic at a consistent precision; (iii)~tests of what the concepts mean: calibration, agreement with per-image annotations, corrections with per-image labels and grounding on annotated body parts; and (iv)~a reliability analysis showing that the frozen SNN's per-image predictions are not reproducible under imperceptible noise, another floating-point mode or another GPU, where this starts, which predictions it affects and what reduces it.
+
+In short: Q1, no difference from ResNet-34 is detected on CUB and AwA2, the SNN leads on SUN, and it trails ResNet-50; Q2, only on CUB; Q3, calibrated after scaling and partly grounded, but describing the species rather than the photo, so per-image corrections help little; Q4, only in arithmetic; Q5, no: about one third of the predictions change, mostly uncertain ones.
+
+%% ------------------------------------------------------------------------------------------------
+\section{Related Work}\label{sec:related}
+
+\textbf{Concept bottleneck models.} Koh \emph{et al.}~\cite{koh2020concept} introduced CBMs and test-time intervention on 112 CUB attributes. Concept embedding models~\cite{espinosa2022concept} train with random interventions; post-hoc CBMs~\cite{yuksekgonul2023posthoc} attach concepts to a frozen backbone; label-free CBMs~\cite{oikarinen2023labelfree} obtain concepts from a language model and CLIP; probabilistic CBMs~\cite{kim2023probabilistic} model concept uncertainty; VLG-CBM~\cite{srivastava2024vlgcbm} grounds language-model concepts with an open-vocabulary detector and controls leakage with a sparse final layer of a fixed number of effective concepts (NEC). Recent work adds causal structure between concepts~\cite{defelice2025causally} and stops the head from bypassing the bottleneck~\cite{tapli2026rethinking}, and several studies question what CBM results show: soft concepts leak class information~\cite{margeloiu2021concept,mahinpei2021promises,havasi2022addressing}; on CUB, class-level labels match per-image annotations for only about 82\% of pairs and most class information in concept scores comes from non-local image features~\cite{saralajew2026auditing}; concept labels from vision--language models differ substantially from expert annotations~\cite{debole2025concept}; random concept projections can be competitive with post-hoc concepts~\cite{schmalwasser2026faithfulness}; label noise weakens interventions~\cite{park2025noisy}; and concept explanations change under image corruptions~\cite{zhang2026wild} and other perturbations~\cite{zhang2026fragile}. All of them use ANN backbones, and none tests whether an explanation survives a change of floating-point mode or hardware, or estimates energy. Literature searches in October and December 2026 (supplement) found no CBM on a spiking backbone, and a survey of more than 100 CBM works~\cite{knab2026bottle} has no spiking category among the encoders it classifies.
+
+\textbf{Spiking vision backbones.} Deep SNNs are trained with surrogate gradients~\cite{neftci2019surrogate}, e.g., in SpikingJelly~\cite{fang2023spikingjelly}. Spiking transformers~\cite{zhou2023spikformer,yao2023spike} and SpikingResformer~\cite{shi2024spikingresformer} reach 74--79\% ImageNet top-1, and a quantized spike-driven transformer 80.3\% with 6.8\,M parameters~\cite{qiu2025quantized}. They output only a class, and their energy is estimated from operation counts at 45\,nm costs~\cite{horowitz2014computing,shi2024spikingresformer}, although hardware-aware studies show that memory access and neuron state can remove the advantage~\cite{dampfhoffer2023snns}. Adversarial studies report that SNNs can resist crafted perturbations better than ANNs~\cite{sharmin2020inherent}; we measure whether a prediction is reproducible at all under perturbations far below adversarial scale.
+
+\textbf{Explaining spiking networks.} Explanations of SNNs so far are post hoc or at the level of single neurons: saliency maps from inter-spike intervals~\cite{kim2021visual}, gradient and feature attributions~\cite{bitar2023gradient,nguyen2023feature}, SHAP on a surrogate ANN~\cite{jung2025surrogate}, logical (abductive) explanations of binary SNNs~\cite{kar2026causal}, and neuron-level summaries of learned frequency selectivity~\cite{choi2026fits}; uncertainty has been estimated with Monte Carlo dropout~\cite{sun2023efficient}. None gives named concepts that a user can read, correct and trust at a calibrated confidence, and none tests whether the explanation of an image is reproducible. Table~\ref{tab:sota-snn} summarizes these gaps.
+
+%% ------------------------------------------------------------------------------------------------
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=1.5cm, inner sep=2pt},
+  frozen/.style={box, fill=frozengray, draw=black!45},
+  train/.style={box, fill=trainblue, draw=snnblue!80!black},
+  cal/.style={box, fill=calorange, draw=orange!70!black, minimum height=1.05cm},
+  plain/.style={box, draw=black!45},
+  arr/.style={-{Stealth[length=2mm]}, semithick, draw=black!75},
+  node distance=0.34cm
+]
+\node[plain, text width=1.2cm] (img) {Input\\image\\$224{\times}224$};
+\node[frozen, text width=2.65cm, right=of img] (bb) {\textbf{SpikingResformer-Ti}\\(base paper 1)\\ImageNet weights,\\frozen, $T{=}4$ steps};
+\node[frozen, text width=2.95cm, right=of bb] (tap) {\textbf{Spike readout}\\last spiking layer:\\$S\in\{0,1\}^{T\times C\times H\times W}$\\$C{=}1536$, $H{=}W{=}14$\\spatial mean (base) or\\attention pooling (improved)};
+\node[train, text width=2.05cm, right=of tap] (gru) {\textbf{GRU decoder}\\reads $x_1\!\to\!x_4$\\in order (256 units)\\+ linear $\to z$};
+\node[train, text width=2.1cm, right=of gru] (cbl) {\textbf{Concept layer}\\$\hat c=\sigma(W_c z+b_c)$\\$K$ concepts\\loss: BCE};
+\node[train, text width=1.75cm, right=of cbl] (head) {\textbf{Class head}\\linear\\$K\to$ classes\\loss: CE};
+\node[plain, text width=1.0cm, right=of head] (out) {Class\\$\hat y$};
+\draw[arr] (img) -- (bb);
+\draw[arr] (bb) -- (tap);
+\draw[arr] (tap) -- (gru);
+\draw[arr] (gru) -- (cbl);
+\draw[arr] (cbl) -- node[above]{$\hat c$} (head);
+\draw[arr] (head) -- (out);
+\node[cal, text width=2.7cm, below=0.6cm of cbl] (platt) {\textbf{Per-concept Platt}\\$\tilde p_k=\sigma(a_k s_k+b_k)$\\fitted on held-out images};
+\node[plain, text width=2.05cm, minimum height=1.15cm, left=0.5cm of platt] (user) {\textbf{Shown to user:}\\calibrated concept\\probabilities};
+\node[plain, text width=2.0cm, minimum height=1.15cm, right=0.45cm of platt] (int) {\textbf{Intervention:}\\replace $\hat c_k$ by\\true $c_k$};
+\draw[arr] (cbl) -- (platt);
+\draw[arr] (platt) -- (user);
+\draw[arr] (int.north) |- ($(head.south west)!0.5!(head.south)+(0,-0.3)$) -- ($(head.south west)!0.5!(head.south)$);
+\begin{scope}[shift={($(tap.south)+(-0.95,-0.95)$)}]
+  \foreach \t/\pat in {0/{1,4,6,9,11,14}, 1/{0,2,5,6,9,12,15}, 2/{1,3,5,7,8,10,13,15}, 3/{0,2,3,5,6,8,10,11,13,14}} {
+    \begin{scope}[shift={(\t*0.5,0)}]
+      \draw[black!50, line width=0.3pt] (0,0) rectangle (0.4,0.4);
+      \foreach \c in \pat { \pgfmathtruncatemacro{\rr}{int(\c/4)}\pgfmathtruncatemacro{\qq}{mod(\c,4)}
+        \fill[black!80] (\qq*0.1,\rr*0.1) rectangle ++(0.1,0.1); }
+      \node[font=\scriptsize, below=-0.03cm] at (0.2,0) {$t_{\the\numexpr\t+1\relax}$};
+    \end{scope}
+  }
+\end{scope}
+\node[frozen, minimum height=0.28cm, text width=0.32cm, anchor=west] (lf) at ($(img.south west)+(0,-0.75)$) {};
+\node[right=0.06cm of lf, font=\scriptsize] {frozen};
+\node[train, minimum height=0.28cm, text width=0.32cm, below=0.12cm of lf] (lt) {};
+\node[right=0.06cm of lt, font=\scriptsize] {trained (about 2\,M parameters)};
+\node[cal, minimum height=0.28cm, text width=0.32cm, below=0.12cm of lt] (lc) {};
+\node[right=0.06cm of lc, font=\scriptsize] {post-hoc calibration};
+\end{tikzpicture}
+\caption{The spiking concept bottleneck model. A frozen SpikingResformer-Ti sees the image for four time steps; the spikes of its last spiking layer are pooled over space at each step and read in order by a GRU. The concept layer predicts $K$ named attributes ($K=112$ on CUB) and the class head sees only these. Per-concept Platt scaling turns concept scores into calibrated probabilities for display; intervention replaces predicted concepts with true values.}
+\label{fig:model}
+\end{figure*}
+
+\section{Method}\label{sec:method}
+
+Fig.~\ref{fig:model} shows the model. Only the decoder, the concept layer and the class head are trained.
+
+\subsection{Frozen Spiking Backbone and Spike Readout}
+Each $224{\times}224$ image is presented to SpikingResformer-Ti~\cite{shi2024spikingresformer} for $T=4$ time steps. Its leaky integrate-and-fire (LIF) neurons follow
+\begin{equation}
+\begin{aligned}
+H_t &= V_{t-1} + \tfrac{1}{\tau}\big(X_t - (V_{t-1}-V_r)\big),\\
+S_t &= \Theta(H_t - V_{\mathrm{th}}),\qquad V_t = H_t\,(1-S_t) + V_r S_t ,
+\end{aligned}
+\label{eq:lif}
+\end{equation}
+with $\tau=2$, $V_{\mathrm{th}}=1$, $V_r=0$, input current $X_t$ and the Heaviside step $\Theta$. All backbone weights come from the authors' ImageNet checkpoint and stay frozen. We read the binary spikes $S\in\{0,1\}^{T\times C\times H\times W}$ of the last spiking layer before global pooling ($C=1536$, $H=W=14$); a patched neuron step records them without changing the computation (0 of $3.85\times10^{7}$ spike values differ from the native SpikingJelly neuron on 32 test images). In the \emph{base} readout, averaging over space gives one rate vector per step, $x_t=\frac{1}{HW}\sum_{h,w} S_{t,:,h,w}\in[0,1]^{C}$, $t=1,\dots,T$.
+
+\subsection{Temporal Decoder, Concept Layer and Class Head}
+A single-layer GRU~\cite{cho2014learning} with 256 hidden units reads $x_1,\dots,x_T$ in order, and a linear projection maps its last state back to the backbone width, $z=W_p h_T+b_p\in\mathbb{R}^{1536}$. The concept layer predicts logits $s=W_c z+b_c$ and probabilities $\hat c=\sigma(s)\in(0,1)^K$, and the class head predicts $\hat y=\mathrm{softmax}(W_y\hat c+b_y)$; every class score is a linear function of named concepts. On CUB the trainable parameters are the GRU (1.378\,M), the projection (0.395\,M), the concept layer (0.172\,M) and the head (0.023\,M), 1.967\,M in total. The model is trained jointly~\cite{koh2020concept} with
+\begin{equation}
+\mathcal{L}=\lambda_c\,\mathrm{BCE}(\hat c, c)+\mathrm{CE}(\hat y, y),
+\label{eq:loss}
+\end{equation}
+where $c\in\{0,1\}^K$ are the concept labels. During training each concept passed to the head is replaced by its label with probability 0.25 (concept dropout), similar to the random-intervention training of~\cite{espinosa2022concept}.
+
+\textbf{Two recipes.} The \emph{base} recipe uses $\lambda_c=1$ and the spatial mean. The \emph{improved} recipe (Section~\ref{sec:improved}) uses $\lambda_c=3$ and replaces the mean by attention pooling with eight heads at every time step: the channels are split into eight groups, head $h$ scores each of the 196 positions with a linear map of the spikes there, and a softmax over positions weights its channel group. The scores start at zero, so training starts from mean pooling. This adds 12,296 parameters; the ResNet-34 control gets the same module on its $7\times7$ map (4,104).
+
+\subsection{Calibration and Intervention}
+Modern networks are often miscalibrated~\cite{guo2017calibration}; we measure the gap with the expected calibration error (ECE)~\cite{naeini2015obtaining}. For each concept $k$ we fit Platt scaling~\cite{platt1999probabilistic}, $\tilde p_k=\sigma(a_k s_k + b_k)$, by minimizing the negative log-likelihood on the $n$ held-out images plus a penalty $5[(a_k-1)^2+b_k^2]/n$ that keeps rare concepts near the identity map. All fitted slopes are positive, so concept AUC does not change. The calibrated probabilities are what a user sees; the class decision keeps the raw $\hat c$ unless the head is retrained on $\tilde p$. Class probabilities are assessed raw and after temperature scaling~\cite{guo2017calibration} fitted on the same held-out images. To simulate a user who corrects concepts, we replace a random fraction of the head's inputs with true values, using the same random subsets for all models; with CUB's per-image labels, only concepts annotated as visible are corrected. No human study is involved.
+
+\subsection{Visual Grounding}\label{sec:ground-method}
+For an image and a concept, the map is the gradient of the concept logit times the spatial input of the readout (gradient $\times$ input~\cite{ancona2018towards}), summed over time and channels, rectified and upsampled to $224\times224$. A pointing-game hit~\cite{zhang2016excitation} occurs when its maximum lies within $0.2\sqrt{wh}$ of a visible CUB keypoint of the part that the attribute names ($w\times h$: the bird's box). Attributes map to parts by name (for example \emph{bill} to beak, \emph{underparts} to belly, breast and throat); the 11 whole-bird attributes are excluded. Only pairs that the per-image annotation marks as present and visible are scored, the same pairs for every model.
+
+\subsection{Perturbation Tests}\label{sec:pert-method}
+We perturb only what should not matter. \emph{Noise}: the normalized input $x$ becomes $x(1+\epsilon\eta)$, $\eta\sim\mathcal N(0,1)$ per value; $\epsilon=10^{-7}$ is about one unit in the last place of float32, and $10^{-6}$ about ten. \emph{Floating-point mode}: the backbone is rerun with TensorFloat-32 (TF32) arithmetic off (P1) or on (P2) for convolutions and matrix products, against our GPU's default (P0: on for convolutions only); heads stay at P0. \emph{Another GPU}: features of the same images extracted on a Tesla T4 are fed to heads trained on our laptop GPU. \emph{Layers}: hooks on all 38 LIF layers compare spikes between perturbed and clean runs, and between float64 and float32 runs. A prediction \emph{changes} if its class differs from the unperturbed one.
+
+\subsection{Energy Model}\label{sec:energy-model}
+Following~\cite{horowitz2014computing,shi2024spikingresformer}, a spike-driven synaptic operation costs one AC (0.9\,pJ) and every other operation one MAC (4.6\,pJ, 32-bit floating point, 45\,nm); spike counts come from 160 test images, the backbone is truncated after the tapped layer, and the stateless stem is computed once for the four steps (identical predictions on all test images). Memory traffic is a first-order count of the bytes read and written per image (8-bit weights read once, 8-bit activations, 1-bit spike maps, a 16-bit membrane potential read and written per neuron and step) at 12.5\,pJ/B for a 1\,MB SRAM and 162.5--325\,pJ/B for DRAM~\cite{horowitz2014computing}. These are estimates, not measurements.
+
+%% ------------------------------------------------------------------------------------------------
+\section{Experimental Setup}\label{sec:setup}
+
+\textbf{Data.} \emph{CUB-200-2011}~\cite{wah2011cub}: 200 bird species, 5,994 training and 5,794 test images, and the 112 binary attributes of Koh \emph{et al.}~\cite{koh2020concept}, obtained by class-level majority voting, so all images of a species share one concept vector; CUB's per-image annotations of the same attributes are used for evaluation and in one training variant. A fixed 15\% of the training split (899 images) is held out for epoch selection and calibration. \emph{AwA2}~\cite{xian2019zero}: a subset of at most 300 images per class (14,209 images: 7,815 train, 1,420 held-out, 4,974 test), 50 classes, 85 class-level attributes. \emph{SUN Attribute}~\cite{patterson2014sun}: 14,340 scene images of 717 categories (20 each) with 102 attributes voted on by three annotators per image; an attribute is present if at least two voted for it. We split each category into 12 training, 2 held-out and 6 test images (8,604 / 1,434 / 4,302). Concept labels are thus class-level on CUB and AwA2 and per image on SUN.
+
+\textbf{Training.} Only the decoder, concept layer and head are trained, on cached features of the frozen backbones. Training images are augmented (random resized crop with scale 0.7--1.0, horizontal flip, color jitter); a fixed set of augmented views per image (eight on CUB, four on AwA2 and SUN) is precomputed through every backbone, so all models see identical views, and one view per image is drawn in each epoch. We use AdamW~\cite{loshchilov2019decoupled} (learning rate $10^{-3}$, weight decay $10^{-4}$), batch size 32, 50 epochs with a cosine schedule~\cite{loshchilov2017sgdr}, gradient clipping at 5 and concept dropout 0.25, and keep the epoch with the best held-out class accuracy. Test images are resized to $224\times224$.
+
+\textbf{Baselines.} ANN controls use frozen ImageNet ResNet-18, -34 and -50~\cite{he2016deep,deng2009imagenet} (69.8\%, 73.3\% and 76.1\% top-1; SpikingResformer-Ti 74.3\%). ``+\,MLP'' controls insert a $512\!\to\!1841\!\to\!512$ GELU MLP before the concept layer so that their trainable parameters equal those of the spiking model (within 0.02\% on CUB, 0.01\% on AwA2; within 0.5\% with the attention readout); ``linear'' controls train only the concept layer and head. SNN ablations keep the backbone and change the readout: a GRU trained on randomly permuted time steps, a time-averaged MLP of the same size, and a spike-rate readout without decoder.
+
+\textbf{Statistics.} Comparisons are paired: a bootstrap over test images (10,000 resamples; seeds averaged within each resample), and for the ten-seed comparison a hierarchical bootstrap that resamples seeds and then images. Equivalence uses two one-sided tests (TOST)~\cite{schuirmann1987comparison} with a margin of $\pm1$ point, about the seed-to-seed standard deviation of the ResNet-34 control. The decision rules of all tests added after the first base-recipe experiments (the recipe variants, ten seeds, AwA2, SUN, grounding, the reliability tests and test-time averaging) were written in a dated registry before each run; results without such a rule are called descriptive. CUB and SUN ran on an NVIDIA RTX 3050 laptop GPU, AwA2 on a Tesla T4; the features of one comparison always come from one machine and one floating-point mode.
+
+%% ------------------------------------------------------------------------------------------------
+\begin{table*}[t]
+\caption{Results on CUB-200-2011 (5,794 test images; mean $\pm$ s.d.\ over seeds). Params: trainable parameters. ECE: mean per-concept 15-bin ECE, raw and after per-concept Platt scaling. Bold: best in each block and column.}
+\label{tab:main}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrcccc@{}}
+\toprule
+Model & Backbone and readout & Params & Accuracy (\%) $\uparrow$ & Concept AUC $\uparrow$ & ECE raw $\downarrow$ & ECE cal.\ $\downarrow$ \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Base recipe} ($\lambda_c=1$, spatial mean), three seeds}\\
+\textbf{SNN + GRU (ours)} & SpikingResformer-Ti, GRU over $x_1\!\to\!x_4$ & 1.97\,M & 58.60 $\pm$ 0.20 & 0.917 $\pm$ 0.002 & 0.080 & 0.0177 \\
+SNN + GRU, time-shuffled & same, steps permuted in training & 1.97\,M & 57.46 $\pm$ 0.24 & 0.914 $\pm$ 0.003 & 0.083 & 0.0183 \\
+SNN + MLP, time-averaged & same, MLP on mean of $x_t$ & 1.97\,M & 56.47 $\pm$ 0.16 & 0.878 $\pm$ 0.000 & 0.106 & 0.0212 \\
+SNN spike rate & same, no decoder & 0.19\,M & 45.65 $\pm$ 0.29 & 0.866 $\pm$ 0.000 & 0.119 & 0.0206 \\
+ResNet-18, linear & ResNet-18 (69.8\%) & 0.08\,M & 56.92 $\pm$ 0.51 & 0.850 $\pm$ 0.000 & 0.119 & 0.0206 \\
+ResNet-18 + MLP & ResNet-18, MLP $512\!\to\!1841\!\to\!512$ & 1.97\,M & 56.24 $\pm$ 0.15 & 0.922 $\pm$ 0.001 & 0.076 & 0.0173 \\
+ResNet-34, linear & ResNet-34 (73.3\%) & 0.08\,M & 59.07 $\pm$ 0.68 & 0.857 $\pm$ 0.000 & 0.121 & 0.0209 \\
+ResNet-34 + MLP & ResNet-34, MLP $512\!\to\!1841\!\to\!512$ & 1.97\,M & 58.69 $\pm$ 0.78 & \textbf{0.932 $\pm$ 0.002} & \textbf{0.061} & \textbf{0.0168} \\
+ResNet-50, linear & ResNet-50 (76.1\%) & 0.25\,M & \textbf{62.50 $\pm$ 0.33} & 0.873 $\pm$ 0.000 & 0.106 & 0.0206 \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Improved recipe} ($\lambda_c=3$, attention readout), ten seeds}\\
+\textbf{SNN + GRU (ours)} & SpikingResformer-Ti, attention + GRU & 1.98\,M & 61.21 $\pm$ 0.53 & \textbf{0.955 $\pm$ 0.001} & 0.044 & \textbf{0.0124} \\
+ResNet-34 + MLP & ResNet-34, attention + MLP & 1.97\,M & 60.60 $\pm$ 0.63 & \textbf{0.955 $\pm$ 0.002} & \textbf{0.040} & 0.0144 \\
+ResNet-50, linear & ResNet-50, attention + linear & 0.27\,M & \textbf{63.31 $\pm$ 0.56} & 0.929 $\pm$ 0.002 & 0.043 & 0.0147 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\caption{Accuracy (\%), mean over seeds, and paired difference SNN $-$ ResNet-34 + MLP in points (95\% CI over images; CUB improved: over seeds and images).}
+\label{tab:datasets}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Dataset, recipe (seeds) & SNN & ResNet-34 & Difference \\
+\midrule
+CUB, base (5) & 58.63 & 58.51 & $+0.12$ \ci{-0.92}{+1.17} \\
+CUB, improved (10) & 61.21 & 60.60 & $+0.60$ \ci{-0.45}{+1.70} \\
+AwA2, base (5) & 88.87 & 88.56 & $+0.30$ \ci{-0.45}{+1.05} \\
+AwA2, improved (5) & 88.02 & 87.82 & $+0.19$ \ci{-0.54}{+0.93} \\
+SUN, improved (5) & 31.92 & 29.29 & $+2.63$ \ci{+1.63}{+3.65} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}\label{sec:results}
+
+\subsection{Accuracy Relative to Capacity-Matched Controls (Q1)}\label{sec:q1}
+Table~\ref{tab:main} lists all CUB models and Table~\ref{tab:datasets} the three datasets. With the base recipe the spiking CBM reaches $58.60\pm0.20$\% and ResNet-34 + MLP $58.69\pm0.78$\% (gap $-0.10$ points \ci{-1.20}{+1.01}). Over five seeds the gap is $+0.12$ \ci{-0.92}{+1.17}: equivalence within $\pm1$ point holds over seeds (seed-level TOST $p=0.015$) but narrowly misses over test images ($p=0.052$), so we claim only that no difference was detected. The spiking CBM differs from ResNet-18 + MLP by $+2.36$ \ci{+1.24}{+3.46} and from the linear ResNet-50 by $-3.90$ \ci{-5.11}{-2.73} points. Without augmentation both decoder models overfit (SNN 48.03\%, ResNet-34 + MLP 55.25\%).
+
+With the improved recipe and ten seeds the spiking CBM leads ResNet-34 + MLP by $+0.60$ points \ci{-0.45}{+1.70}, in 8 of 10 seeds; the pre-registered sentences ``equivalent within one point'' (90\% CI \ci{-0.28}{+1.51}) and ``more accurate'' both fail, so the comparison is inconclusive, as it was with five seeds ($+0.87$ \ci{-0.48}{+2.22}). ResNet-50 with the same recipe (63.31\%) is ahead in all ten seeds. On AwA2 the base-recipe models are equivalent within one point (TOST), and the improved ones meet their pre-registered non-inferiority rule (lower 95\% bound above $-1$ point). On SUN, with 717 classes of 12 training images each, all accuracies are low, as expected before the run; the spiking CBM is ahead of ResNet-34 + MLP and behind ResNet-50 (37.43\%), both with CIs that exclude zero.
+
+The single-pass protocol (resizing to $224\times224$) was fixed beforehand; with a center crop the improved spiking CBM leads ResNet-34 by 1.93 points \ci{+0.97}{+2.87} (descriptive), and the sign of the lead is the same under every protocol we tried.
+
+\subsection{Role of Spike Order (Q2)}\label{sec:timing}
+On CUB, reading the four steps in order beats the same GRU trained on randomly permuted steps by 1.14 points \ci{+0.61}{+1.66} (0.99 \ci{+0.49}{+1.50} with fresh augmentation in every epoch), with higher concept AUC and lower ECE on every seed, and a time-averaged MLP of equal size is 2.13 points \ci{+1.35}{+2.91} less accurate. Running the backbone for $T=3$ or $T=2$ steps and retraining the decoder costs 2.34 and 7.61 points. On AwA2 this does not replicate: the GRU and an equal-size time-averaged MLP are equivalent ($-0.05$ \ci{-0.47}{+0.38}), with only a seed-consistent concept-AUC advantage of 0.004.
+
+\subsection{Improved Recipe and Sparse-Layer Protocol}\label{sec:improved}
+Under VLG-CBM's protocol (an elastic-net head pruned to NEC\,=\,5 concepts per class), the base-recipe concepts lose to a random concept layer of the same size (112 features) by 1.39 points \ci{+0.60}{+2.18} (three seeds); so do ResNet-34 + MLP (2.96) and ResNet-18 + MLP (3.35). A concept-loss weight of $\lambda_c=3$, chosen by a rule fixed before the runs among six variants, makes the spiking concepts beat the random layer (+3.14 \ci{+2.44}{+3.87}, five seeds) at about one point of accuracy (57.65\%). An attention readout then raises accuracy to 61.16\% ($+3.51$ \ci{+2.68}{+4.35}; ResNet-34 + MLP $+3.00$), and the concepts beat the random layer by 5.46 points \ci{+4.79}{+6.14}; on AwA2 they beat it by 1.68 \ci{+1.31}{+2.06}, as pre-registered. A factorial ablation shows that the accuracy gain comes mainly from attention and the concept fidelity mainly from $\lambda_c$ (supplement).
+
+%% ------------------------------------------------------------------------------------------------
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_concepts.pdf}
+\caption{Concept quality (improved recipe unless noted). (a) Reliability of the top-class probability on CUB, ten seeds pooled; ECE: mean over seeds. (b) Reliability of the concept probabilities (112 concepts $\times$ 5,794 images), raw and after Platt scaling; pooled ECE in brackets. (c) Accuracy change when a random share of each image's concepts is replaced by its \emph{per-image} label: CUB (base recipe, three seeds; $^\ast$trained on per-image labels) and SUN (five seeds). (d) Pointing game on CUB part keypoints (21,552 concept--image pairs, five seeds; 95\% CIs): own map, another concept's map and two map-free baselines.}
+\label{fig:concepts}
+\end{figure*}
+
+\subsection{Concept Quality (Q3)}\label{sec:q3}
+
+\textbf{Are the concepts calibrated?} Raw concept probabilities over-predict presence (Fig.~\ref{fig:concepts}b). Per-concept Platt scaling brings the mean per-concept ECE of every model to 0.012--0.021 on CUB (Table~\ref{tab:main}) without changing AUC; for the spiking CBM it falls from 0.148 to 0.018 on SUN and from 0.019 to 0.007 on AwA2. After calibration the base-recipe spiking and ResNet-34 concepts are equivalent within $\pm0.01$ ECE. Class probabilities differ more (Fig.~\ref{fig:concepts}a; descriptive): the spiking CBM's confidence matches its accuracy without scaling (62.0\% for 61.2\%; ECE 0.023, fitted temperature 1.04), ResNet-34 + MLP is over-confident (65.3\% for 60.6\%; 0.050) and ResNet-50 strongly under-confident (48.5\% for 63.3\%; 0.148). After temperature scaling the ECEs are 0.020, 0.019 and 0.033; on SUN the raw order is the same (0.031, 0.047, 0.050). Brier scores agree: Platt scaling lowers the concept Brier score of every model (spiking CBM 0.058 to 0.052), and temperature scaling changes the class Brier score little except for ResNet-50 (0.518 to 0.487).
+
+\textbf{Do they describe the photo?} CUB's training labels are per species, so we scored the concepts against CUB's per-image annotations (visible entries; Table~\ref{tab:concepts}): AUC drops from 0.917 to 0.744 (ResNet-34 + MLP: 0.932 to 0.727). The annotations are noisy, since the species vector itself matches them on only 81.7\% of pairs, but where a photo's label differs from its species' label the spiking model follows the photo in only 22.9\% of cases (ResNet-34: 18.4\%). Training on the per-image labels raises the per-image AUC to 0.765 and accuracy to 59.66\%, at the cost of species-level AUC (0.848).
+
+\textbf{Can a user correct them?} Replacing 25\% of the concepts with species-level values adds 18.5 points, but those values encode the species and partly hand the head its answer. With per-image values, the realistic case, the gain is $+0.41$ \ci{-0.13}{+0.94}, or $+1.72$ \ci{+1.21}{+2.22} when the concepts were trained on per-image labels (ResNet-34 + MLP: $+0.57$ and $+1.67$), and correcting half of them lowers the spiking CBM's accuracy in both cases (Fig.~\ref{fig:concepts}c). On SUN, where all labels are per image, correcting 25\% lowers accuracy for every model (spiking CBM $-2.13$ \ci{-2.70}{-1.55}, ResNet-34 $-1.14$, ResNet-50 $-3.78$), so ``interventions are effective'' fails its pre-registered rule. The raw concept probabilities over-predict presence about threefold (seed 0: mean 0.21 against a label prevalence of 0.066); a plausible, untested explanation is leakage~\cite{mahinpei2021promises,havasi2022addressing}: the jointly trained head uses the soft values as extra class information that a hard correction removes. The decision does follow the named concepts: deleting the three that contribute most to the predicted class changes it for 64.7\% of images, against 5.1\% for three random concepts.
+
+\begin{table}[t]
+\caption{What the concepts mean. CUB: base recipe, three seeds; pointing game: improved, five seeds. Gain: accuracy change (points) when 25\% of the concepts are corrected.}
+\label{tab:concepts}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & SNN & ResNet-34 \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{CUB}}\\
+AUC vs.\ species labels / per-image labels & 0.917 / 0.744 & 0.932 / 0.727 \\
+Follows the photo, not the species (\%) & 22.9 & 18.4 \\
+Gain, species-level values & $+18.5$ & $+15.6$ \\
+Gain, per-image values & $+0.41$ & $+0.57$ \\
+\quad trained on per-image labels & $+1.72$ & $+1.67$ \\
+Class changed, delete top-3 / random-3 (\%) & 64.7 / 5.1 & 52.7 / 3.9 \\
+Hits, own map / other concept's map (\%) & 29.9 / 28.1 & 25.9 / 20.5 \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{SUN} (per-image labels; improved, five seeds)}\\
+Concept AUC & 0.872 & 0.858 \\
+Gain, per-image values & $-2.13$ & $-1.14$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Are they visually grounded?} The spiking concept maps hit the named part in 29.9\% \ci{29.3}{30.6} of 21,552 pairs, ResNet-34 + MLP in 25.9\% and ResNet-50 in 24.0\%, against 19.2\% for always pointing at the box center and 12.7\% for a random point (Fig.~\ref{fig:concepts}d). Each model beats both the center and another concept's map of the same image, so ``concept-specifically grounded'' holds for all three, and the spiking maps beat ResNet-34's at their own $14\times14$ resolution ($+4.1$ \ci{+3.4}{+4.8}) and on ResNet's $7\times7$ grid ($+3.0$ \ci{+2.4}{+3.7}). Three limits qualify this. The spiking maps are only weakly specific: another concept's map scores 28.1\%, only 1.8 points \ci{+1.3}{+2.3} lower (ResNet-34: 5.4; ResNet-50: 6.8), so their advantage comes mostly from where they point in general. Absolute rates are low. Tail concepts fail for every model (3--5\%), and for wing concepts the box center (72\%) beats all of them. The supplement shows twelve test images drawn by a fixed random seed, with both models' maps and the spiking CBM's top concepts.
+
+%% ------------------------------------------------------------------------------------------------
+\subsection{Energy (Q4)}
+
+\begin{table}[t]
+\caption{Energy ratio ANN\,/\,SNN per image (${>}1$: the SNN uses less). Break-even: memory cost (pJ/B) at which both are equal. SRAM: optimistic, as no model's weights fit in 1\,MB.}
+\label{tab:energy}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Compared ANN & \makecell{Compute\\(mJ)} & \makecell{Compute\\only} & \makecell{+1\,MB\\SRAM} & \makecell{+DRAM\\162.5--325\,pJ/B} & \makecell{Break-\\even} \\
+\midrule
+Same arch., dense & 18.02 & 6.05$\times$ & 2.84$\times$ & 0.49--0.31$\times$ & 61.1 \\
+ResNet-18 + MLP & 8.35 & 2.80$\times$ & 1.32$\times$ & 0.23--0.15$\times$ & 20.3 \\
+ResNet-34 + MLP & 16.86 & 5.66$\times$ & 2.65$\times$ & 0.45--0.28$\times$ & 55.1 \\
+ResNet-50, linear & 18.80 & 6.31$\times$ & 2.98$\times$ & 0.54--0.35$\times$ & 66.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The spiking CBM needs an estimated 2.98\,mJ per image ($2.67\times10^9$ ACs, $1.24\times10^8$ MACs), 5.66$\times$ less than ResNet-34 + MLP and 6.05$\times$ less than the same architecture run as a dense ANN, which isolates the effect of spiking (Table~\ref{tab:energy}). Memory traffic changes the picture: the SNN moves 282\,MB per image, 60\% of it membrane potentials, against 30\,MB for ResNet-34 + MLP. At 1\,MB-SRAM cost per byte it would still use 2.65$\times$ less energy, an optimistic case, as neither model's 8-bit weights fit in 1\,MB; with DRAM it uses 2.2--3.6$\times$ more. These figures charge arithmetic at 32-bit cost but memory at 8 bits; with 8-bit arithmetic and memory the compute-only ratio against ResNet-34 + MLP is 3.6--7.8$\times$, but the SNN uses 2.6--2.9$\times$ more energy already at SRAM cost. An energy benefit therefore needs neuromorphic hardware that keeps neuron state and most weights on chip~\cite{dampfhoffer2023snns,davies2018loihi}, and must then be measured.
+
+%% ------------------------------------------------------------------------------------------------
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_reliability.pdf}
+\caption{Per-image reliability. (a) Predictions that change in at least one of two noise draws (1,000 test images per dataset; CUB: base and improved SNN, base ResNet-34, which the improved one matches; AwA2: improved). Shaded: Wilson 95\% CIs. (b) Change rate by confidence (base-recipe heads, five seeds; 95\% CIs). (c) Share of differing spikes in each of the 38 LIF layers (100 CUB images, GPU). (d) SNN $-$ ResNet-34 + MLP accuracy (improved, five seeds) when the probabilities of $k$ augmented copies are averaged; two independent copy sets; 95\% CIs at $k=8$.}
+\label{fig:reliability}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Test predictions (\%) whose class changes. Noise: $\epsilon=10^{-6}$, ${\ge}1$ of two draws. Seeds: base three (other GPU five), improved five. n/m: not measured. $^a$Noise (1,000 images) / TF32 off / other GPU, five seeds; standard head 33.8 / 31.5 / 31.8.}
+\label{tab:stab}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Perturbation & Model & SNN & ResNet-34 \\
+\midrule
+Same input twice & CUB, base & 0.0 & 0.0 \\
+Noise, all 5,794 images & CUB, base & 31.4 & 0.1 \\
+ & CUB, improved & 35.4 & 0.1 \\
+TF32 off / on & CUB, base & 31.8 / 31.1 & 0.1 / 0.0 \\
+ & CUB, improved & 33.3 / 32.9 & 0.1 / 0.0 \\
+Another GPU (Tesla T4) & CUB, base & 31.8 & n/m \\
+Noise, 1,000 images & AwA2, improved & 11.7 & 0.0 \\
+Noise-augmented head$^a$ & CUB, base & 32.6 / 30.4 / 30.7 & n/m \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Per-Image Reliability (Q5)}\label{sec:stab}
+While building a live demonstration we noticed that a test image can receive different predictions on different machines; Table~\ref{tab:stab} and Fig.~\ref{fig:reliability} quantify this. Run again on the same GPU at the default floating-point mode, the backbone reproduces the stored features exactly. Under relative input noise of $10^{-6}$, however, the spike features change (correlation 0.92 with the clean run) and the predicted class changes for 31.4\% \ci{30.7}{32.1} of the test images (improved recipe: 35.4\%), against 0.1\% for ResNet-34 + MLP. Switching TF32 off or on changes the spike features at least as much (correlation 0.86) and about one third of the predictions, and features extracted on a Tesla T4 change 31.8\% of the predictions of heads trained on our laptop. Mean accuracy hardly moves (laptop 58.53\%, T4 58.54\%; at most 0.6 points over seeds under noise or a mode change), so the errors are swapped rather than added; a single trained model can still move by up to 1.3 points, and calibration fitted once transfers (Platt ECE 0.0177 at P0, at most 0.0179 with TF32 off or on).
+
+\textbf{Dose and generality.} At $\epsilon=10^{-8}$ only 0.1\% of the float32 input values change, and so do 0.1\% of the predictions; at $10^{-7}$, where 66\% of the input values change by about one unit in the last place, 9.8\% of the predictions change, and the rate levels off at 43--45\% from $10^{-5}$. ResNet-34 stays at or below 0.4\% up to $10^{-3}$ (Fig.~\ref{fig:reliability}a). The effect replicates on AwA2 (11.7\% at $10^{-6}$ against 0.0\%, CIs separated at every $\epsilon\ge10^{-7}$), at a lower level that may reflect the larger margins of an easier task.
+
+\textbf{Origin in the network.} On 100 images, a perturbation of $10^{-7}$ already changes spikes in the first LIF layer; the share of differing spikes rises over the first 15--20 layers to a few percent and then fluctuates (Fig.~\ref{fig:reliability}c), so the pre-registered sentence ``divergence grows with depth'' (Spearman $\ge0.8$) does not hold ($\rho=0.68$). At the layer the CBM reads, 0.57\% and 1.98\% of spikes differ at $10^{-7}$ and $10^{-6}$. A float64 run of the same weights differs from the three float32 modes in 1.56--2.92\% of these spikes, about as much as the float32 modes differ from one another (2.91\% on average; every ratio within the pre-registered factor of two, though on a CPU, where only the summation order varies, it is 3.8). On the GPU, float32 is thus no closer to the float64 spikes than to another float32 mode: a change of rounding acts like noise. A plausible cause is the threshold in~\eqref{eq:lif}: a membrane potential within rounding distance of $V_{\mathrm{th}}$ flips a spike, and the change propagates.
+
+\textbf{Affected predictions.} The changes concentrate on uncertain predictions (Fig.~\ref{fig:reliability}b): with TF32 off, 67.6\% of predictions with confidence below 0.3 change, against 4.5\% of those above 0.7, and 80.4\% of all changes come from predictions below 0.5 confidence; above 0.9 only 0.6\% change. The pre-registered sentence ``the instability is concentrated in low-confidence predictions'' holds for noise and for both floating-point modes.
+
+\textbf{Mitigation.} Training the head on three noisy copies of every training view (noise $10^{-7}$ to $10^{-5}$) reduces the changes by only 4\% (relative; 30\% was required) under noise, a mode change and another GPU (Table~\ref{tab:stab}), so the pre-registered method claim fails, although single-pass accuracy rises by 0.81 points \ci{+0.47}{+1.16} (descriptive; the gain vanishes under test-time averaging). Averaging the predictions of eight noisy passes cuts the disagreement between two independent predictions from 27.2\% to 11.5\% (improved recipe), at eight times the compute.
+
+\textbf{Test-time averaging.} The spiking CBM gains more than ResNet-34 from averaging augmented copies of a test image: at $k=8$ copies it leads by 3.35 \ci{+2.47}{+4.24} and 3.36 \ci{+2.46}{+4.22} points with two independent sets of copies, and by 3.34 \ci{+2.45}{+4.20} with the standard ten-crop protocol~\cite{krizhevsky2012imagenet}, with CIs above zero for every seed; these pre-registered tests pass (Fig.~\ref{fig:reliability}d). The extra gain is not explained by per-image instability (its rank correlation with instability is the same for both models), and it does not replicate on AwA2 (+0.68 \ci{+0.06}{+1.29}, but positive CIs for only one of five seeds, so the pre-registered rule fails). We therefore claim it for CUB only.
+
+\subsection{Comparison with the State of the Art}\label{sec:sota}
+
+\begin{table}[t]
+\caption{Comparison with concept bottleneck models on CUB-200-2011: class accuracy (\%) as reported. CUB-trained: backbone trained or fine-tuned on CUB images. The published methods differ in backbone, resolution and concepts; only our rows share one setup. CBM: 1 $-$ reported error.}
+\label{tab:sota-cbm}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lllcc@{}}
+\toprule
+Method & Backbone & Concepts & \makecell{CUB-\\trained} & Acc. \\
+\midrule
+CBM, joint~\cite{koh2020concept} (2020) & Inception-v3 & 112 attributes & \checkmark & 80.1 \\
+PCBM~\cite{yuksekgonul2023posthoc} (2023) & ResNet-18 & 112 attributes & \checkmark & 58.8 \\
+LF-CBM~\cite{oikarinen2023labelfree} (2023) & ResNet-18 & 211 from GPT-3 & \checkmark & 74.3 \\
+VLG-CBM, NEC\,=\,5~\cite{srivastava2024vlgcbm} (2024) & ResNet-18 & LLM-generated & \checkmark & 75.8 \\
+CBM-Suite~\cite{tapli2026rethinking} (2026) & ResNet-18 & CUB attributes & \checkmark & 86.7 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Ours: frozen ImageNet backbones, 112 attributes, $224\times224$}}\\
+SNN + GRU, base & SpikingResformer-Ti & 112 attributes & -- & 58.6 \\
+SNN + GRU, improved & SpikingResformer-Ti & 112 attributes & -- & 61.2 \\
+ResNet-34 + MLP, improved & ResNet-34 & 112 attributes & -- & 60.6 \\
+ResNet-50, improved & ResNet-50 & 112 attributes & -- & 63.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Spiking vision models and explanations of spiking networks compared with ours (ImageNet top-1 as reported). C: named concepts; I: concept intervention; Cal: calibration or uncertainty; Mem: energy with memory traffic; Rep: reproducibility of per-image predictions tested.}
+\label{tab:sota-snn}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{@{}lllccccc@{}}
+\toprule
+Work & Year & Output or explanation & C & I & Cal & Mem & Rep \\
+\midrule
+Spikformer-8-768~\cite{zhou2023spikformer} & 2023 & class (74.81\%) & -- & -- & -- & -- & -- \\
+Spike-driven Transf.-8-768~\cite{yao2023spike} & 2023 & class (76.32\%) & -- & -- & -- & -- & -- \\
+SpikingResformer-Ti / L~\cite{shi2024spikingresformer} & 2024 & class (74.34 / 78.77\%) & -- & -- & -- & -- & -- \\
+QSD-Transformer~\cite{qiu2025quantized} & 2025 & class (80.3\%) & -- & -- & -- & -- & -- \\
+Kim and Panda~\cite{kim2021visual} & 2021 & saliency maps, post hoc & -- & -- & -- & -- & -- \\
+Bitar~\cite{bitar2023gradient}; Nguyen~\cite{nguyen2023feature} & 2023 & attributions, post hoc & -- & -- & -- & -- & -- \\
+Jung \emph{et al.}~\cite{jung2025surrogate} & 2025 & SHAP on surrogate ANN & -- & -- & -- & -- & -- \\
+Kar \emph{et al.}~\cite{kar2026causal} & 2026 & logical (abductive) & -- & -- & -- & -- & -- \\
+Choi and Chung~\cite{choi2026fits} & 2026 & neuron-level summaries & -- & -- & -- & -- & -- \\
+Sun \emph{et al.}~\cite{sun2023efficient} & 2023 & uncertainty (MC dropout) & -- & -- & \checkmark & -- & -- \\
+Dampfhoffer \emph{et al.}~\cite{dampfhoffer2023snns} & 2023 & energy study & -- & -- & -- & \checkmark & -- \\
+\textbf{Ours} & 2026 & 112 concepts by design & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:sota-cbm} places our CBMs among published CBMs on CUB. The published numbers are not like-for-like: every listed method uses a backbone trained on CUB, and all but PCBM reach 74--87\%, whereas our backbones never see CUB during their training. PCBM, which adds post-hoc concepts to a frozen CUB-trained ResNet-18, reaches 58.8\%, close to our frozen ImageNet backbones (58.6--63.3\%); the comparison that isolates the spiking backbone is the capacity-matched control of Table~\ref{tab:main}. Table~\ref{tab:sota-snn} shows that prior spiking work either classifies without explanation or explains post hoc or at the neuron level; ours is the only one that gives named, correctable and calibrated concepts, counts memory traffic and tests whether the prediction for an image is reproducible.
+
+%% ------------------------------------------------------------------------------------------------
+\section{Discussion and Limitations}\label{sec:disc}
+
+\textbf{What the evidence supports.} A frozen spiking backbone with a recurrent decoder supports a concept bottleneck with no detected accuracy difference from a capacity-matched ResNet-34 on CUB and AwA2 and a small lead on SUN, at about 5.7$\times$ lower estimated arithmetic energy. Its concepts can be calibrated by a simple post-hoc map that survives a change of floating-point mode, its class probabilities are nearly calibrated without one, its concept maps point at the annotated part more often than ResNet's, and the class follows the concepts named as most important.
+
+\textbf{What it does not support.} ResNet-50 is more accurate on CUB and SUN (it was not run on AwA2). The concepts describe species more than photos, so the large intervention gains of the CBM literature, which correct with class-level values, are not evidence that a user could fix a wrong explanation: per-image corrections help little on CUB and hurt on SUN. The spiking concept maps are only weakly concept-specific. Spike order helps on one dataset only. The energy advantage disappears once memory traffic is counted at one precision. Most importantly for interpretability, the explanation shown for a single image is not reproducible: about one third of the predictions, and with them the concepts shown as their reasons, change under input noise of $10^{-6}$, another floating-point mode or another GPU. An SNN-based CBM should report per-image confidence, be validated on its deployment hardware, and not present low-confidence explanations as stable.
+
+\textbf{Limitations.} The backbone is frozen and pretrained only on ImageNet; fine-tuning with surrogate gradients may change every comparison. We test one spiking architecture at one size. Grounding and most reliability tests use CUB only; AwA2 replicates the noise test. CUB and AwA2 concepts are class-level and CUB's per-image annotations are noisy; interventions are simulated rather than tested with users; the leakage explanation of the SUN result is untested. Multiple comparisons are not corrected, although the later rules were fixed in advance; energy numbers are estimates.
+
+\section{Conclusion}
+We presented a controlled study of what is, to our knowledge, the first concept bottleneck model on a spiking vision backbone. Against capacity-matched ANN controls on three datasets it is about as accurate as ResNet-34 but behind ResNet-50, its concepts are calibrated after scaling and partly grounded but describe species more than photos, its arithmetic energy is lower but its total energy is not, and its per-image predictions are not reproducible under perturbations that should not matter. Next steps are spiking backbones trained to be stable under rounding, larger SpikingResformer variants, event-camera data, where timing carries real information, and measurements on neuromorphic hardware. Code, the pre-registration registry and the scripts and reports behind every number are available at \url{https://github.com/palagani-manikanta/SpikingResformer}; a supplementary report gives per-seed results and all secondary analyses.
+
+\section*{Acknowledgment}
+An AI assistant (Claude, Anthropic) was used to write and debug experiment and analysis scripts, to prepare figures, and to draft and edit the text; the authors ran all experiments, checked the code, results and text against the saved reports, and take full responsibility for the content.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

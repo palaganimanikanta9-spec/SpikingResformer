@@ -1,0 +1,44 @@
+{
+  "model": "ann34_mlp",
+  "seed": 0,
+  "train_minutes": 0.6728214104970296,
+  "config": {
+    "model": "ann34_mlp",
+    "seed": 0,
+    "epochs": 50,
+    "batch": 32,
+    "lr": 0.001,
+    "wd": 0.0001,
+    "grad_clip": 5.0,
+    "concept_dropout": 0.25,
+    "augmentation": "cached TRAIN_TF views: K=8, one drawn per image per epoch",
+    "view_param_seed": 20260929,
+    "view_draw_seed": 2000003,
+    "hidden": 1841,
+    "time_shuffle_train": false,
+    "selection": "dual: best held-out ClassAcc (best_acc.pth) and best held-out concept AUC (best_auc.pth)",
+    "gonogo_variant": "lc20",
+    "gonogo_settings": {
+      "lc": 20.0,
+      "pw": false,
+      "seq": false,
+      "lambda_task": 1.0
+    }
+  },
+  "acc": {
+    "selected_epoch": 42,
+    "held_out_class_acc": 54.06006674082313,
+    "held_out_concept_auc": 0.9481959949583934,
+    "test_acc": 56.93821194338972,
+    "test_concept_auc": 0.9541128678146225,
+    "test_concept_ece": 0.04638049201514738
+  },
+  "auc": {
+    "selected_epoch": 44,
+    "held_out_class_acc": 52.39154616240267,
+    "held_out_concept_auc": 0.948665633900905,
+    "test_acc": 56.61028650327925,
+    "test_concept_auc": 0.9543514081458776,
+    "test_concept_ece": 0.04716773979556003
+  }
+}

@@ -1,0 +1,18 @@
+metric,model,value_pct,std_over_seeds,ci_low,ci_high
+"E1 accuracy (clean, single pass)",SNN STANDARD,58.5295,0.5226,,
+"E1 accuracy (clean, single pass)",SNN NOISE-AUG,59.3372,0.5697,,
+"E1 accuracy (clean, single pass)",NOISE-AUG minus STANDARD,0.8077,,0.466,1.1633
+"E2 flip rate eps 1e-6 (1,000 images)",SNN STANDARD,33.84,,,
+"E2 flip rate eps 1e-6 (1,000 images)",SNN NOISE-AUG,32.62,,,
+"E2 flip rate eps 1e-6 (1,000 images)",ResNet-34 + MLP (3 seeds),0.0667,,,
+"E2 flip rate eps 1e-6 (1,000 images)",NOISE-AUG minus STANDARD,-1.22,,-2.42,-0.02
+E3 predictions changed P0 vs P1,SNN STANDARD,31.5395,,,
+E3 predictions changed P0 vs P1,SNN NOISE-AUG,30.4349,,,
+E3 predictions changed P0 vs P1,ResNet-34 + MLP (3 seeds),0.0805,,,
+E3 predictions changed P0 vs P1,NOISE-AUG minus STANDARD,-1.1046,,-1.6086,-0.5868
+E3 predictions changed P0 vs P2,SNN STANDARD,30.6628,,,
+E3 predictions changed P0 vs P2,SNN NOISE-AUG,29.5858,,,
+E3 predictions changed P0 vs P2,ResNet-34 + MLP (3 seeds),0.0,,,
+E3 predictions changed P0 vs P2,NOISE-AUG minus STANDARD,-1.077,,-1.5672,-0.5799
+E4 accuracy k=8 TTA (set A),SNN STANDARD,67.4456,0.747,,
+E4 accuracy k=8 TTA (set A),SNN NOISE-AUG,67.5319,1.1511,,

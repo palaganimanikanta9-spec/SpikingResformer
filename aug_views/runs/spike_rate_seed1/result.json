@@ -1,0 +1,37 @@
+{
+  "model": "spike_rate",
+  "seed": 1,
+  "train_minutes": 0.8843032638231914,
+  "config": {
+    "model": "spike_rate",
+    "seed": 1,
+    "epochs": 50,
+    "batch": 32,
+    "lr": 0.001,
+    "wd": 0.0001,
+    "grad_clip": 5.0,
+    "concept_dropout": 0.25,
+    "augmentation": "cached TRAIN_TF views: K=8, one drawn per image per epoch",
+    "view_param_seed": 20260929,
+    "view_draw_seed": 2000004,
+    "hidden": null,
+    "time_shuffle_train": false,
+    "selection": "dual: best held-out ClassAcc (best_acc.pth) and best held-out concept AUC (best_auc.pth)"
+  },
+  "acc": {
+    "selected_epoch": 44,
+    "held_out_class_acc": 40.934371523915466,
+    "held_out_concept_auc": 0.8633616290234316,
+    "test_acc": 45.512599240593715,
+    "test_concept_auc": 0.8655035385051211,
+    "test_concept_ece": 0.11960789612504685
+  },
+  "auc": {
+    "selected_epoch": 50,
+    "held_out_class_acc": 40.60066740823137,
+    "held_out_concept_auc": 0.8633964442051576,
+    "test_acc": 45.61615464273386,
+    "test_concept_auc": 0.8655438246327412,
+    "test_concept_ece": 0.11948338846113729
+  }
+}

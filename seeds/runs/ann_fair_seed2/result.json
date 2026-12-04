@@ -1,0 +1,22 @@
+{
+  "model": "ann_fair",
+  "seed": 2,
+  "selected_epoch": 29,
+  "held_out_class_acc": 54.61624026696329,
+  "held_out_concept_auc": 0.8453631848884816,
+  "test_acc": 55.488436313427684,
+  "test_concept_auc": 0.8477944647561702,
+  "test_concept_ece": 0.1251065954232138,
+  "train_minutes": 0.49088091850280763,
+  "config": {
+    "model": "ann_fair",
+    "seed": 2,
+    "epochs": 50,
+    "batch": 32,
+    "lr": 0.001,
+    "wd": 0.0001,
+    "grad_clip": 5.0,
+    "concept_dropout": 0.25,
+    "augmentation": "none (cached EVAL_TF)"
+  }
+}

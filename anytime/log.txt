@@ -1,0 +1,520 @@
+========================================================================
+  ANYTIME SPIKING CBM (Track 1)  [2026-10-31 10:33:15]  full run  device=cuda
+========================================================================
+[Guard] fingerprinted 1492 existing files; writes confined to C:\Users\palag\New folder\SpikingResformer-cbm\anytime
+
+[run] final (0, 0, 0, 1) seed 0 -> C:\Users\palag\New folder\SpikingResformer-cbm\anytime\runs\final_seed0
+  final seed 0 | Ep  1/50 | loss 5.4880 | held-out acc t1..t4 0.3 / 2.0 / 2.3 / 2.8 | 0.0 min
+  final seed 0 | Ep  2/50 | loss 4.6844 | held-out acc t1..t4 0.4 / 7.2 / 8.1 / 8.6 | 0.1 min
+  final seed 0 | Ep  3/50 | loss 4.0778 | held-out acc t1..t4 1.8 / 11.6 / 15.0 / 16.0 | 0.1 min
+  final seed 0 | Ep  4/50 | loss 3.6068 | held-out acc t1..t4 2.7 / 16.2 / 22.1 / 21.4 | 0.1 min
+  final seed 0 | Ep  5/50 | loss 3.2220 | held-out acc t1..t4 3.7 / 21.9 / 28.9 / 29.4 | 0.2 min
+  final seed 0 | Ep  6/50 | loss 2.9048 | held-out acc t1..t4 3.4 / 23.0 / 28.7 / 30.9 | 0.2 min
+  final seed 0 | Ep  7/50 | loss 2.6261 | held-out acc t1..t4 2.9 / 21.2 / 29.8 / 34.1 | 0.2 min
+  final seed 0 | Ep  8/50 | loss 2.3738 | held-out acc t1..t4 5.7 / 27.7 / 35.6 / 35.5 | 0.2 min
+  final seed 0 | Ep  9/50 | loss 2.1728 | held-out acc t1..t4 4.4 / 28.7 / 41.2 / 44.8 | 0.3 min
+  final seed 0 | Ep 10/50 | loss 1.9851 | held-out acc t1..t4 5.5 / 33.8 / 42.4 / 44.8 | 0.3 min
+  final seed 0 | Ep 11/50 | loss 1.8323 | held-out acc t1..t4 4.2 / 32.4 / 43.7 / 45.5 | 0.3 min
+  final seed 0 | Ep 12/50 | loss 1.7073 | held-out acc t1..t4 5.0 / 29.9 / 43.7 / 48.1 | 0.3 min
+  final seed 0 | Ep 13/50 | loss 1.5869 | held-out acc t1..t4 3.7 / 32.3 / 45.1 / 48.4 | 0.4 min
+  final seed 0 | Ep 14/50 | loss 1.4755 | held-out acc t1..t4 5.9 / 33.5 / 44.3 / 48.9 | 0.4 min
+  final seed 0 | Ep 15/50 | loss 1.3827 | held-out acc t1..t4 4.6 / 34.7 / 45.9 / 49.3 | 0.4 min
+  final seed 0 | Ep 16/50 | loss 1.2872 | held-out acc t1..t4 5.0 / 33.7 / 46.9 / 51.4 | 0.4 min
+  final seed 0 | Ep 17/50 | loss 1.2096 | held-out acc t1..t4 3.7 / 32.5 / 48.4 / 51.8 | 0.5 min
+  final seed 0 | Ep 18/50 | loss 1.1334 | held-out acc t1..t4 3.6 / 33.3 / 50.5 / 52.9 | 0.5 min
+  final seed 0 | Ep 19/50 | loss 1.0678 | held-out acc t1..t4 3.2 / 34.0 / 50.5 / 51.3 | 0.5 min
+  final seed 0 | Ep 20/50 | loss 1.0100 | held-out acc t1..t4 3.6 / 30.1 / 48.4 / 52.3 | 0.5 min
+  final seed 0 | Ep 21/50 | loss 0.9551 | held-out acc t1..t4 4.2 / 32.8 / 47.7 / 51.8 | 0.5 min
+  final seed 0 | Ep 22/50 | loss 0.9138 | held-out acc t1..t4 4.7 / 31.3 / 47.6 / 53.4 | 0.6 min
+  final seed 0 | Ep 23/50 | loss 0.8690 | held-out acc t1..t4 3.6 / 32.5 / 49.4 / 54.8 | 0.6 min
+  final seed 0 | Ep 24/50 | loss 0.8195 | held-out acc t1..t4 3.1 / 27.9 / 48.4 / 53.6 | 0.6 min
+  final seed 0 | Ep 25/50 | loss 0.7909 | held-out acc t1..t4 1.9 / 28.5 / 49.3 / 53.9 | 0.6 min
+  final seed 0 | Ep 26/50 | loss 0.7605 | held-out acc t1..t4 2.2 / 29.5 / 49.1 / 55.6 | 0.7 min
+  final seed 0 | Ep 27/50 | loss 0.7237 | held-out acc t1..t4 2.7 / 30.4 / 50.3 / 56.3 | 0.7 min
+  final seed 0 | Ep 28/50 | loss 0.7004 | held-out acc t1..t4 2.6 / 28.9 / 49.6 / 54.3 | 0.7 min
+  final seed 0 | Ep 29/50 | loss 0.6635 | held-out acc t1..t4 2.0 / 30.7 / 49.5 / 55.1 | 0.7 min
+  final seed 0 | Ep 30/50 | loss 0.6444 | held-out acc t1..t4 2.2 / 30.4 / 50.5 / 54.6 | 0.8 min
+  final seed 0 | Ep 31/50 | loss 0.6295 | held-out acc t1..t4 2.2 / 30.3 / 49.9 / 55.3 | 0.8 min
+  final seed 0 | Ep 32/50 | loss 0.5957 | held-out acc t1..t4 2.3 / 30.8 / 51.9 / 56.6 | 0.8 min
+  final seed 0 | Ep 33/50 | loss 0.5829 | held-out acc t1..t4 2.2 / 30.1 / 50.6 / 55.3 | 0.8 min
+  final seed 0 | Ep 34/50 | loss 0.5677 | held-out acc t1..t4 3.0 / 31.3 / 50.1 / 56.1 | 0.9 min
+  final seed 0 | Ep 35/50 | loss 0.5459 | held-out acc t1..t4 2.2 / 28.9 / 50.4 / 56.1 | 0.9 min
+  final seed 0 | Ep 36/50 | loss 0.5349 | held-out acc t1..t4 2.3 / 30.3 / 51.2 / 57.0 | 0.9 min
+  final seed 0 | Ep 37/50 | loss 0.5171 | held-out acc t1..t4 2.4 / 30.0 / 51.1 / 56.8 | 0.9 min
+  final seed 0 | Ep 38/50 | loss 0.5114 | held-out acc t1..t4 2.1 / 28.5 / 50.8 / 57.0 | 1.0 min
+  final seed 0 | Ep 39/50 | loss 0.5003 | held-out acc t1..t4 2.0 / 29.9 / 50.5 / 55.7 | 1.0 min
+  final seed 0 | Ep 40/50 | loss 0.4875 | held-out acc t1..t4 2.1 / 29.3 / 50.5 / 56.8 | 1.0 min
+  final seed 0 | Ep 41/50 | loss 0.4808 | held-out acc t1..t4 1.9 / 29.1 / 50.3 / 55.4 | 1.0 min
+  final seed 0 | Ep 42/50 | loss 0.4749 | held-out acc t1..t4 2.4 / 28.6 / 50.5 / 55.8 | 1.0 min
+  final seed 0 | Ep 43/50 | loss 0.4697 | held-out acc t1..t4 2.1 / 27.8 / 50.4 / 56.5 | 1.1 min
+  final seed 0 | Ep 44/50 | loss 0.4601 | held-out acc t1..t4 2.2 / 29.6 / 50.6 / 57.4 | 1.1 min
+  final seed 0 | Ep 45/50 | loss 0.4630 | held-out acc t1..t4 2.3 / 28.4 / 50.7 / 57.0 | 1.1 min
+  final seed 0 | Ep 46/50 | loss 0.4659 | held-out acc t1..t4 2.2 / 28.7 / 51.3 / 57.0 | 1.1 min
+  final seed 0 | Ep 47/50 | loss 0.4623 | held-out acc t1..t4 2.2 / 29.0 / 50.8 / 56.7 | 1.2 min
+  final seed 0 | Ep 48/50 | loss 0.4605 | held-out acc t1..t4 2.2 / 28.7 / 50.7 / 56.8 | 1.2 min
+  final seed 0 | Ep 49/50 | loss 0.4560 | held-out acc t1..t4 2.3 / 28.9 / 50.7 / 57.0 | 1.2 min
+  final seed 0 | Ep 50/50 | loss 0.4501 | held-out acc t1..t4 2.2 / 28.8 / 50.6 / 57.1 | 1.2 min
+  [Done] final seed 0 (final-selected): test acc t1..t4 2.43 / 30.74 / 53.59 / 58.77 | AUC t4 0.9192 | ECE t4 0.0761
+
+[run] uniform (1, 1, 1, 1) seed 0 -> C:\Users\palag\New folder\SpikingResformer-cbm\anytime\runs\uniform_seed0
+  uniform seed 0 | Ep  1/50 | loss 5.5729 | held-out acc t1..t4 1.2 / 1.8 / 2.2 / 2.1 | 0.0 min
+  uniform seed 0 | Ep  2/50 | loss 4.8910 | held-out acc t1..t4 3.6 / 5.6 / 6.3 / 6.8 | 0.1 min
+  uniform seed 0 | Ep  3/50 | loss 4.3142 | held-out acc t1..t4 7.3 / 10.5 / 13.0 / 12.5 | 0.1 min
+  uniform seed 0 | Ep  4/50 | loss 3.8698 | held-out acc t1..t4 11.2 / 16.7 / 19.5 / 18.6 | 0.1 min
+  uniform seed 0 | Ep  5/50 | loss 3.5148 | held-out acc t1..t4 14.7 / 22.2 / 24.2 / 24.8 | 0.2 min
+  uniform seed 0 | Ep  6/50 | loss 3.2219 | held-out acc t1..t4 16.2 / 25.6 / 27.0 / 27.1 | 0.2 min
+  uniform seed 0 | Ep  7/50 | loss 2.9676 | held-out acc t1..t4 18.8 / 28.9 / 30.8 / 32.1 | 0.2 min
+  uniform seed 0 | Ep  8/50 | loss 2.7403 | held-out acc t1..t4 18.7 / 29.9 / 32.1 / 34.4 | 0.3 min
+  uniform seed 0 | Ep  9/50 | loss 2.5568 | held-out acc t1..t4 22.0 / 34.9 / 37.4 / 39.5 | 0.3 min
+  uniform seed 0 | Ep 10/50 | loss 2.3887 | held-out acc t1..t4 21.5 / 34.9 / 37.7 / 38.4 | 0.3 min
+  uniform seed 0 | Ep 11/50 | loss 2.2485 | held-out acc t1..t4 22.1 / 36.5 / 40.5 / 43.0 | 0.4 min
+  uniform seed 0 | Ep 12/50 | loss 2.1237 | held-out acc t1..t4 23.5 / 39.5 / 43.0 / 43.6 | 0.4 min
+  uniform seed 0 | Ep 13/50 | loss 2.0148 | held-out acc t1..t4 23.1 / 39.5 / 43.3 / 44.9 | 0.4 min
+  uniform seed 0 | Ep 14/50 | loss 1.9073 | held-out acc t1..t4 24.8 / 39.6 / 43.4 / 46.1 | 0.5 min
+  uniform seed 0 | Ep 15/50 | loss 1.8259 | held-out acc t1..t4 24.7 / 42.9 / 46.7 / 48.3 | 0.5 min
+  uniform seed 0 | Ep 16/50 | loss 1.7471 | held-out acc t1..t4 23.4 / 42.3 / 45.7 / 47.7 | 0.5 min
+  uniform seed 0 | Ep 17/50 | loss 1.6542 | held-out acc t1..t4 26.0 / 43.6 / 47.7 / 49.7 | 0.5 min
+  uniform seed 0 | Ep 18/50 | loss 1.5912 | held-out acc t1..t4 25.3 / 43.5 / 47.7 / 48.4 | 0.6 min
+  uniform seed 0 | Ep 19/50 | loss 1.5322 | held-out acc t1..t4 26.6 / 46.4 / 49.2 / 51.5 | 0.6 min
+  uniform seed 0 | Ep 20/50 | loss 1.4774 | held-out acc t1..t4 25.0 / 43.2 / 50.1 / 50.1 | 0.6 min
+  uniform seed 0 | Ep 21/50 | loss 1.4157 | held-out acc t1..t4 27.0 / 45.1 / 49.3 / 49.1 | 0.7 min
+  uniform seed 0 | Ep 22/50 | loss 1.3752 | held-out acc t1..t4 25.1 / 46.4 / 50.1 / 51.5 | 0.7 min
+  uniform seed 0 | Ep 23/50 | loss 1.3359 | held-out acc t1..t4 27.6 / 46.1 / 51.6 / 53.4 | 0.7 min
+  uniform seed 0 | Ep 24/50 | loss 1.2900 | held-out acc t1..t4 26.6 / 45.3 / 48.2 / 50.6 | 0.8 min
+  uniform seed 0 | Ep 25/50 | loss 1.2555 | held-out acc t1..t4 27.0 / 46.1 / 50.9 / 52.1 | 0.8 min
+  uniform seed 0 | Ep 26/50 | loss 1.2235 | held-out acc t1..t4 28.5 / 46.8 / 52.2 / 53.5 | 0.8 min
+  uniform seed 0 | Ep 27/50 | loss 1.1908 | held-out acc t1..t4 27.6 / 47.2 / 52.7 / 54.2 | 0.9 min
+  uniform seed 0 | Ep 28/50 | loss 1.1608 | held-out acc t1..t4 28.1 / 48.3 / 52.4 / 54.9 | 0.9 min
+  uniform seed 0 | Ep 29/50 | loss 1.1277 | held-out acc t1..t4 26.1 / 47.6 / 52.9 / 54.6 | 0.9 min
+  uniform seed 0 | Ep 30/50 | loss 1.1060 | held-out acc t1..t4 29.0 / 47.5 / 52.8 / 54.1 | 1.0 min
+  uniform seed 0 | Ep 31/50 | loss 1.0986 | held-out acc t1..t4 28.0 / 46.9 / 53.6 / 55.1 | 1.0 min
+  uniform seed 0 | Ep 32/50 | loss 1.0626 | held-out acc t1..t4 29.8 / 48.3 / 53.8 / 54.5 | 1.0 min
+  uniform seed 0 | Ep 33/50 | loss 1.0512 | held-out acc t1..t4 29.1 / 48.5 / 53.5 / 54.8 | 1.0 min
+  uniform seed 0 | Ep 34/50 | loss 1.0342 | held-out acc t1..t4 28.1 / 47.8 / 52.9 / 54.2 | 1.1 min
+  uniform seed 0 | Ep 35/50 | loss 1.0196 | held-out acc t1..t4 29.1 / 48.5 / 52.9 / 55.5 | 1.1 min
+  uniform seed 0 | Ep 36/50 | loss 1.0010 | held-out acc t1..t4 28.9 / 47.7 / 54.3 / 56.2 | 1.1 min
+  uniform seed 0 | Ep 37/50 | loss 0.9899 | held-out acc t1..t4 28.6 / 49.2 / 53.7 / 54.5 | 1.2 min
+  uniform seed 0 | Ep 38/50 | loss 0.9806 | held-out acc t1..t4 29.7 / 49.7 / 54.7 / 55.4 | 1.2 min
+  uniform seed 0 | Ep 39/50 | loss 0.9659 | held-out acc t1..t4 28.9 / 49.4 / 54.3 / 55.4 | 1.2 min
+  uniform seed 0 | Ep 40/50 | loss 0.9570 | held-out acc t1..t4 29.9 / 48.8 / 55.4 / 55.8 | 1.3 min
+  uniform seed 0 | Ep 41/50 | loss 0.9524 | held-out acc t1..t4 28.9 / 48.6 / 54.2 / 56.0 | 1.3 min
+  uniform seed 0 | Ep 42/50 | loss 0.9414 | held-out acc t1..t4 29.3 / 48.5 / 55.2 / 55.8 | 1.3 min
+  uniform seed 0 | Ep 43/50 | loss 0.9353 | held-out acc t1..t4 29.0 / 49.8 / 54.6 / 56.3 | 1.4 min
+  uniform seed 0 | Ep 44/50 | loss 0.9233 | held-out acc t1..t4 28.9 / 49.7 / 54.1 / 55.8 | 1.4 min
+  uniform seed 0 | Ep 45/50 | loss 0.9350 | held-out acc t1..t4 28.5 / 49.8 / 54.5 / 56.2 | 1.4 min
+  uniform seed 0 | Ep 46/50 | loss 0.9336 | held-out acc t1..t4 28.4 / 50.1 / 54.5 / 56.1 | 1.5 min
+  uniform seed 0 | Ep 47/50 | loss 0.9354 | held-out acc t1..t4 28.9 / 49.7 / 54.7 / 56.5 | 1.5 min
+  uniform seed 0 | Ep 48/50 | loss 0.9361 | held-out acc t1..t4 28.8 / 49.3 / 54.3 / 56.3 | 1.5 min
+  uniform seed 0 | Ep 49/50 | loss 0.9245 | held-out acc t1..t4 29.1 / 49.5 / 54.5 / 56.4 | 1.5 min
+  uniform seed 0 | Ep 50/50 | loss 0.9189 | held-out acc t1..t4 29.3 / 49.2 / 54.3 / 56.4 | 1.6 min
+  [Done] uniform seed 0 (mean-selected): test acc t1..t4 32.26 / 51.62 / 56.51 / 57.97 | AUC t4 0.8991 | ECE t4 0.0907
+
+[run] increasing (1, 2, 3, 4) seed 0 -> C:\Users\palag\New folder\SpikingResformer-cbm\anytime\runs\increasing_seed0
+  increasing seed 0 | Ep  1/50 | loss 5.5437 | held-out acc t1..t4 0.9 / 2.2 / 2.2 / 2.3 | 0.0 min
+  increasing seed 0 | Ep  2/50 | loss 4.8202 | held-out acc t1..t4 3.9 / 4.9 / 6.8 / 6.7 | 0.1 min
+  increasing seed 0 | Ep  3/50 | loss 4.2302 | held-out acc t1..t4 7.1 / 12.5 / 14.1 / 14.3 | 0.1 min
+  increasing seed 0 | Ep  4/50 | loss 3.7685 | held-out acc t1..t4 10.7 / 17.6 / 19.1 / 20.1 | 0.1 min
+  increasing seed 0 | Ep  5/50 | loss 3.3964 | held-out acc t1..t4 12.9 / 24.8 / 26.7 / 27.5 | 0.2 min
+  increasing seed 0 | Ep  6/50 | loss 3.0911 | held-out acc t1..t4 14.8 / 26.5 / 29.3 / 29.8 | 0.2 min
+  increasing seed 0 | Ep  7/50 | loss 2.8280 | held-out acc t1..t4 16.5 / 29.4 / 32.1 / 34.5 | 0.2 min
+  increasing seed 0 | Ep  8/50 | loss 2.5899 | held-out acc t1..t4 18.0 / 30.4 / 34.7 / 35.9 | 0.2 min
+  increasing seed 0 | Ep  9/50 | loss 2.3942 | held-out acc t1..t4 21.0 / 36.6 / 39.8 / 40.6 | 0.3 min
+  increasing seed 0 | Ep 10/50 | loss 2.2243 | held-out acc t1..t4 19.7 / 35.7 / 40.8 / 41.3 | 0.3 min
+  increasing seed 0 | Ep 11/50 | loss 2.0730 | held-out acc t1..t4 20.2 / 38.2 / 42.7 / 44.4 | 0.3 min
+  increasing seed 0 | Ep 12/50 | loss 1.9497 | held-out acc t1..t4 25.3 / 40.4 / 45.5 / 47.4 | 0.4 min
+  increasing seed 0 | Ep 13/50 | loss 1.8345 | held-out acc t1..t4 23.5 / 40.4 / 45.7 / 47.9 | 0.4 min
+  increasing seed 0 | Ep 14/50 | loss 1.7303 | held-out acc t1..t4 21.1 / 38.6 / 43.8 / 45.9 | 0.4 min
+  increasing seed 0 | Ep 15/50 | loss 1.6420 | held-out acc t1..t4 24.0 / 42.3 / 45.7 / 49.4 | 0.5 min
+  increasing seed 0 | Ep 16/50 | loss 1.5599 | held-out acc t1..t4 21.4 / 41.0 / 46.9 / 49.1 | 0.5 min
+  increasing seed 0 | Ep 17/50 | loss 1.4708 | held-out acc t1..t4 23.9 / 43.6 / 49.8 / 50.7 | 0.5 min
+  increasing seed 0 | Ep 18/50 | loss 1.4046 | held-out acc t1..t4 23.4 / 43.2 / 50.2 / 51.8 | 0.6 min
+  increasing seed 0 | Ep 19/50 | loss 1.3424 | held-out acc t1..t4 25.0 / 45.5 / 50.1 / 51.4 | 0.6 min
+  increasing seed 0 | Ep 20/50 | loss 1.2894 | held-out acc t1..t4 23.2 / 44.2 / 50.2 / 50.8 | 0.6 min
+  increasing seed 0 | Ep 21/50 | loss 1.2293 | held-out acc t1..t4 25.3 / 44.8 / 49.1 / 51.5 | 0.7 min
+  increasing seed 0 | Ep 22/50 | loss 1.1826 | held-out acc t1..t4 25.5 / 45.4 / 50.7 / 52.6 | 0.7 min
+  increasing seed 0 | Ep 23/50 | loss 1.1451 | held-out acc t1..t4 24.8 / 45.3 / 51.7 / 53.2 | 0.7 min
+  increasing seed 0 | Ep 24/50 | loss 1.0977 | held-out acc t1..t4 25.4 / 44.2 / 51.2 / 53.2 | 0.7 min
+  increasing seed 0 | Ep 25/50 | loss 1.0688 | held-out acc t1..t4 24.4 / 46.8 / 52.5 / 53.1 | 0.8 min
+  increasing seed 0 | Ep 26/50 | loss 1.0336 | held-out acc t1..t4 25.6 / 47.2 / 53.3 / 55.2 | 0.8 min
+  increasing seed 0 | Ep 27/50 | loss 1.0015 | held-out acc t1..t4 25.4 / 47.2 / 53.1 / 54.1 | 0.8 min
+  increasing seed 0 | Ep 28/50 | loss 0.9708 | held-out acc t1..t4 25.9 / 47.1 / 51.3 / 53.4 | 0.9 min
+  increasing seed 0 | Ep 29/50 | loss 0.9417 | held-out acc t1..t4 25.9 / 47.8 / 53.4 / 53.8 | 0.9 min
+  increasing seed 0 | Ep 30/50 | loss 0.9192 | held-out acc t1..t4 26.0 / 45.3 / 52.7 / 54.3 | 0.9 min
+  increasing seed 0 | Ep 31/50 | loss 0.9085 | held-out acc t1..t4 26.5 / 46.2 / 53.8 / 55.1 | 1.0 min
+  increasing seed 0 | Ep 32/50 | loss 0.8738 | held-out acc t1..t4 26.0 / 48.3 / 53.4 / 54.5 | 1.0 min
+  increasing seed 0 | Ep 33/50 | loss 0.8620 | held-out acc t1..t4 26.5 / 47.1 / 53.3 / 55.3 | 1.0 min
+  increasing seed 0 | Ep 34/50 | loss 0.8476 | held-out acc t1..t4 26.7 / 48.1 / 52.9 / 54.5 | 1.1 min
+  increasing seed 0 | Ep 35/50 | loss 0.8311 | held-out acc t1..t4 26.6 / 47.9 / 53.8 / 55.3 | 1.1 min
+  increasing seed 0 | Ep 36/50 | loss 0.8130 | held-out acc t1..t4 26.9 / 47.6 / 53.4 / 55.3 | 1.1 min
+  increasing seed 0 | Ep 37/50 | loss 0.8028 | held-out acc t1..t4 26.6 / 47.3 / 54.6 / 55.5 | 1.2 min
+  increasing seed 0 | Ep 38/50 | loss 0.7929 | held-out acc t1..t4 26.5 / 47.3 / 53.8 / 56.0 | 1.2 min
+  increasing seed 0 | Ep 39/50 | loss 0.7786 | held-out acc t1..t4 26.7 / 49.1 / 53.1 / 53.7 | 1.2 min
+  increasing seed 0 | Ep 40/50 | loss 0.7702 | held-out acc t1..t4 26.8 / 48.2 / 54.5 / 54.9 | 1.2 min
+  increasing seed 0 | Ep 41/50 | loss 0.7608 | held-out acc t1..t4 26.5 / 47.7 / 52.8 / 55.5 | 1.3 min
+  increasing seed 0 | Ep 42/50 | loss 0.7545 | held-out acc t1..t4 26.6 / 48.4 / 54.1 / 55.6 | 1.3 min
+  increasing seed 0 | Ep 43/50 | loss 0.7483 | held-out acc t1..t4 26.8 / 48.4 / 54.3 / 56.4 | 1.3 min
+  increasing seed 0 | Ep 44/50 | loss 0.7364 | held-out acc t1..t4 27.4 / 48.6 / 53.2 / 55.3 | 1.4 min
+  increasing seed 0 | Ep 45/50 | loss 0.7437 | held-out acc t1..t4 26.4 / 47.7 / 54.4 / 55.1 | 1.4 min
+  increasing seed 0 | Ep 46/50 | loss 0.7442 | held-out acc t1..t4 26.9 / 48.4 / 53.8 / 55.4 | 1.4 min
+  increasing seed 0 | Ep 47/50 | loss 0.7479 | held-out acc t1..t4 26.6 / 48.2 / 53.3 / 54.2 | 1.5 min
+  increasing seed 0 | Ep 48/50 | loss 0.7462 | held-out acc t1..t4 27.0 / 48.6 / 53.3 / 54.9 | 1.5 min
+  increasing seed 0 | Ep 49/50 | loss 0.7364 | held-out acc t1..t4 26.7 / 48.7 / 53.4 / 54.6 | 1.5 min
+  increasing seed 0 | Ep 50/50 | loss 0.7307 | held-out acc t1..t4 26.7 / 48.6 / 53.4 / 54.5 | 1.6 min
+  [Done] increasing seed 0 (mean-selected): test acc t1..t4 29.24 / 51.74 / 57.15 / 58.92 | AUC t4 0.9081 | ECE t4 0.0817
+
+[run] final (0, 0, 0, 1) seed 1 -> C:\Users\palag\New folder\SpikingResformer-cbm\anytime\runs\final_seed1
+  final seed 1 | Ep  1/50 | loss 5.4954 | held-out acc t1..t4 0.8 / 1.6 / 2.4 / 2.9 | 0.0 min
+  final seed 1 | Ep  2/50 | loss 4.7093 | held-out acc t1..t4 0.6 / 4.6 / 6.3 / 7.3 | 0.0 min
+  final seed 1 | Ep  3/50 | loss 4.0886 | held-out acc t1..t4 1.4 / 8.6 / 13.9 / 16.7 | 0.1 min
+  final seed 1 | Ep  4/50 | loss 3.6124 | held-out acc t1..t4 2.9 / 13.3 / 20.6 / 20.9 | 0.1 min
+  final seed 1 | Ep  5/50 | loss 3.2172 | held-out acc t1..t4 4.3 / 16.2 / 27.6 / 29.5 | 0.1 min
+  final seed 1 | Ep  6/50 | loss 2.8976 | held-out acc t1..t4 4.4 / 21.0 / 31.4 / 32.5 | 0.1 min
+  final seed 1 | Ep  7/50 | loss 2.6341 | held-out acc t1..t4 4.1 / 24.4 / 36.2 / 39.2 | 0.2 min
+  final seed 1 | Ep  8/50 | loss 2.3967 | held-out acc t1..t4 5.1 / 28.0 / 37.0 / 39.7 | 0.2 min
+  final seed 1 | Ep  9/50 | loss 2.1747 | held-out acc t1..t4 5.1 / 27.9 / 39.5 / 43.2 | 0.2 min
+  final seed 1 | Ep 10/50 | loss 1.9900 | held-out acc t1..t4 5.8 / 29.7 / 41.5 / 43.9 | 0.2 min
+  final seed 1 | Ep 11/50 | loss 1.8411 | held-out acc t1..t4 4.4 / 28.8 / 42.7 / 47.2 | 0.3 min
+  final seed 1 | Ep 12/50 | loss 1.7030 | held-out acc t1..t4 6.5 / 32.1 / 45.1 / 48.2 | 0.3 min
+  final seed 1 | Ep 13/50 | loss 1.5944 | held-out acc t1..t4 4.8 / 32.8 / 43.5 / 46.9 | 0.3 min
+  final seed 1 | Ep 14/50 | loss 1.4740 | held-out acc t1..t4 7.2 / 31.3 / 43.3 / 47.6 | 0.3 min
+  final seed 1 | Ep 15/50 | loss 1.3659 | held-out acc t1..t4 3.8 / 35.6 / 46.6 / 53.3 | 0.4 min
+  final seed 1 | Ep 16/50 | loss 1.2771 | held-out acc t1..t4 5.1 / 34.6 / 46.4 / 49.7 | 0.4 min
+  final seed 1 | Ep 17/50 | loss 1.1982 | held-out acc t1..t4 4.4 / 35.2 / 49.8 / 53.5 | 0.4 min
+  final seed 1 | Ep 18/50 | loss 1.1321 | held-out acc t1..t4 3.3 / 34.8 / 47.3 / 50.7 | 0.4 min
+  final seed 1 | Ep 19/50 | loss 1.0677 | held-out acc t1..t4 4.7 / 34.4 / 47.7 / 51.5 | 0.4 min
+  final seed 1 | Ep 20/50 | loss 1.0106 | held-out acc t1..t4 3.2 / 31.1 / 49.2 / 51.3 | 0.5 min
+  final seed 1 | Ep 21/50 | loss 0.9784 | held-out acc t1..t4 4.4 / 33.0 / 49.2 / 53.7 | 0.5 min
+  final seed 1 | Ep 22/50 | loss 0.9072 | held-out acc t1..t4 4.7 / 34.4 / 51.1 / 55.2 | 0.5 min
+  final seed 1 | Ep 23/50 | loss 0.8651 | held-out acc t1..t4 2.9 / 31.1 / 49.6 / 53.6 | 0.5 min
+  final seed 1 | Ep 24/50 | loss 0.8276 | held-out acc t1..t4 3.6 / 30.6 / 48.7 / 54.2 | 0.6 min
+  final seed 1 | Ep 25/50 | loss 0.7836 | held-out acc t1..t4 3.6 / 31.0 / 50.8 / 55.7 | 0.6 min
+  final seed 1 | Ep 26/50 | loss 0.7480 | held-out acc t1..t4 4.0 / 31.4 / 51.4 / 55.2 | 0.6 min
+  final seed 1 | Ep 27/50 | loss 0.7177 | held-out acc t1..t4 3.6 / 31.0 / 50.6 / 56.2 | 0.6 min
+  final seed 1 | Ep 28/50 | loss 0.6927 | held-out acc t1..t4 4.2 / 32.6 / 50.3 / 54.9 | 0.7 min
+  final seed 1 | Ep 29/50 | loss 0.6652 | held-out acc t1..t4 3.6 / 32.1 / 50.7 / 55.7 | 0.7 min
+  final seed 1 | Ep 30/50 | loss 0.6409 | held-out acc t1..t4 3.4 / 30.1 / 51.2 / 56.3 | 0.7 min
+  final seed 1 | Ep 31/50 | loss 0.6261 | held-out acc t1..t4 3.3 / 31.3 / 49.4 / 56.6 | 0.7 min
+  final seed 1 | Ep 32/50 | loss 0.5977 | held-out acc t1..t4 3.1 / 31.5 / 50.3 / 56.6 | 0.8 min
+  final seed 1 | Ep 33/50 | loss 0.5874 | held-out acc t1..t4 3.2 / 30.3 / 51.1 / 57.8 | 0.8 min
+  final seed 1 | Ep 34/50 | loss 0.5653 | held-out acc t1..t4 3.2 / 30.0 / 50.5 / 55.5 | 0.8 min
+  final seed 1 | Ep 35/50 | loss 0.5536 | held-out acc t1..t4 2.8 / 31.7 / 51.5 / 55.5 | 0.8 min
+  final seed 1 | Ep 36/50 | loss 0.5301 | held-out acc t1..t4 3.3 / 30.9 / 49.8 / 56.5 | 0.9 min
+  final seed 1 | Ep 37/50 | loss 0.5139 | held-out acc t1..t4 3.1 / 28.7 / 50.4 / 56.8 | 0.9 min
+  final seed 1 | Ep 38/50 | loss 0.5118 | held-out acc t1..t4 3.1 / 30.6 / 50.8 / 56.8 | 0.9 min
+  final seed 1 | Ep 39/50 | loss 0.5039 | held-out acc t1..t4 3.3 / 30.3 / 51.1 / 56.2 | 0.9 min
+  final seed 1 | Ep 40/50 | loss 0.4912 | held-out acc t1..t4 3.7 / 31.6 / 52.3 / 55.8 | 0.9 min
+  final seed 1 | Ep 41/50 | loss 0.4789 | held-out acc t1..t4 3.4 / 29.9 / 50.6 / 56.4 | 1.0 min
+  final seed 1 | Ep 42/50 | loss 0.4794 | held-out acc t1..t4 3.3 / 30.9 / 51.5 / 56.3 | 1.0 min
+  final seed 1 | Ep 43/50 | loss 0.4732 | held-out acc t1..t4 3.4 / 30.0 / 51.4 / 56.8 | 1.0 min
+  final seed 1 | Ep 44/50 | loss 0.4630 | held-out acc t1..t4 3.3 / 28.8 / 51.1 / 57.1 | 1.0 min
+  final seed 1 | Ep 45/50 | loss 0.4636 | held-out acc t1..t4 3.1 / 29.8 / 51.2 / 57.0 | 1.0 min
+  final seed 1 | Ep 46/50 | loss 0.4577 | held-out acc t1..t4 3.2 / 30.3 / 51.5 / 56.8 | 1.1 min
+  final seed 1 | Ep 47/50 | loss 0.4581 | held-out acc t1..t4 3.3 / 29.7 / 51.3 / 57.2 | 1.1 min
+  final seed 1 | Ep 48/50 | loss 0.4498 | held-out acc t1..t4 3.4 / 29.6 / 51.5 / 57.0 | 1.1 min
+  final seed 1 | Ep 49/50 | loss 0.4578 | held-out acc t1..t4 3.1 / 29.8 / 51.6 / 57.1 | 1.1 min
+  final seed 1 | Ep 50/50 | loss 0.4513 | held-out acc t1..t4 3.2 / 29.8 / 51.5 / 57.0 | 1.2 min
+  [Done] final seed 1 (final-selected): test acc t1..t4 4.38 / 31.58 / 52.62 / 58.37 | AUC t4 0.9150 | ECE t4 0.0879
+
+[run] uniform (1, 1, 1, 1) seed 1 -> C:\Users\palag\New folder\SpikingResformer-cbm\anytime\runs\uniform_seed1
+  uniform seed 1 | Ep  1/50 | loss 5.5820 | held-out acc t1..t4 1.2 / 2.3 / 2.1 / 2.4 | 0.0 min
+  uniform seed 1 | Ep  2/50 | loss 4.9142 | held-out acc t1..t4 4.1 / 5.7 / 6.3 / 6.3 | 0.1 min
+  uniform seed 1 | Ep  3/50 | loss 4.3293 | held-out acc t1..t4 7.2 / 10.6 / 12.5 / 13.0 | 0.1 min
+  uniform seed 1 | Ep  4/50 | loss 3.8868 | held-out acc t1..t4 8.6 / 14.5 / 17.1 / 17.0 | 0.1 min
+  uniform seed 1 | Ep  5/50 | loss 3.5126 | held-out acc t1..t4 12.3 / 21.8 / 24.8 / 26.6 | 0.2 min
+  uniform seed 1 | Ep  6/50 | loss 3.2274 | held-out acc t1..t4 16.0 / 25.1 / 26.7 / 28.8 | 0.2 min
+  uniform seed 1 | Ep  7/50 | loss 2.9759 | held-out acc t1..t4 18.1 / 29.0 / 31.7 / 32.9 | 0.2 min
+  uniform seed 1 | Ep  8/50 | loss 2.7701 | held-out acc t1..t4 19.8 / 30.6 / 33.7 / 35.4 | 0.2 min
+  uniform seed 1 | Ep  9/50 | loss 2.5670 | held-out acc t1..t4 20.8 / 33.3 / 36.5 / 38.5 | 0.3 min
+  uniform seed 1 | Ep 10/50 | loss 2.4072 | held-out acc t1..t4 21.6 / 36.8 / 40.2 / 40.0 | 0.3 min
+  uniform seed 1 | Ep 11/50 | loss 2.2551 | held-out acc t1..t4 22.0 / 36.9 / 42.0 / 44.3 | 0.3 min
+  uniform seed 1 | Ep 12/50 | loss 2.1284 | held-out acc t1..t4 22.6 / 39.8 / 43.7 / 44.7 | 0.4 min
+  uniform seed 1 | Ep 13/50 | loss 2.0238 | held-out acc t1..t4 21.6 / 38.4 / 42.8 / 43.8 | 0.4 min
+  uniform seed 1 | Ep 14/50 | loss 1.9150 | held-out acc t1..t4 24.2 / 40.5 / 45.8 / 47.1 | 0.4 min
+  uniform seed 1 | Ep 15/50 | loss 1.8194 | held-out acc t1..t4 24.1 / 42.2 / 46.8 / 48.6 | 0.5 min
+  uniform seed 1 | Ep 16/50 | loss 1.7335 | held-out acc t1..t4 24.1 / 43.8 / 48.4 / 48.2 | 0.5 min
+  uniform seed 1 | Ep 17/50 | loss 1.6525 | held-out acc t1..t4 25.1 / 45.6 / 48.9 / 50.9 | 0.5 min
+  uniform seed 1 | Ep 18/50 | loss 1.5962 | held-out acc t1..t4 25.7 / 44.4 / 49.4 / 50.5 | 0.6 min
+  uniform seed 1 | Ep 19/50 | loss 1.5289 | held-out acc t1..t4 25.6 / 44.6 / 49.3 / 50.8 | 0.6 min
+  uniform seed 1 | Ep 20/50 | loss 1.4760 | held-out acc t1..t4 26.1 / 44.0 / 48.2 / 50.3 | 0.6 min
+  uniform seed 1 | Ep 21/50 | loss 1.4323 | held-out acc t1..t4 26.3 / 45.9 / 49.9 / 51.3 | 0.7 min
+  uniform seed 1 | Ep 22/50 | loss 1.3719 | held-out acc t1..t4 26.5 / 47.8 / 51.9 / 53.7 | 0.7 min
+  uniform seed 1 | Ep 23/50 | loss 1.3215 | held-out acc t1..t4 25.7 / 49.6 / 52.3 / 53.3 | 0.7 min
+  uniform seed 1 | Ep 24/50 | loss 1.2879 | held-out acc t1..t4 27.5 / 47.6 / 53.3 / 54.4 | 0.7 min
+  uniform seed 1 | Ep 25/50 | loss 1.2536 | held-out acc t1..t4 27.3 / 48.6 / 51.3 / 52.8 | 0.8 min
+  uniform seed 1 | Ep 26/50 | loss 1.2127 | held-out acc t1..t4 26.6 / 49.1 / 53.4 / 54.2 | 0.8 min
+  uniform seed 1 | Ep 27/50 | loss 1.1798 | held-out acc t1..t4 26.8 / 48.2 / 52.6 / 55.1 | 0.8 min
+  uniform seed 1 | Ep 28/50 | loss 1.1596 | held-out acc t1..t4 27.3 / 49.9 / 53.9 / 55.1 | 0.9 min
+  uniform seed 1 | Ep 29/50 | loss 1.1326 | held-out acc t1..t4 28.4 / 48.8 / 52.2 / 54.9 | 0.9 min
+  uniform seed 1 | Ep 30/50 | loss 1.1041 | held-out acc t1..t4 27.7 / 49.5 / 54.3 / 53.9 | 0.9 min
+  uniform seed 1 | Ep 31/50 | loss 1.0900 | held-out acc t1..t4 28.5 / 49.3 / 53.6 / 55.6 | 1.0 min
+  uniform seed 1 | Ep 32/50 | loss 1.0644 | held-out acc t1..t4 27.8 / 50.1 / 52.4 / 53.6 | 1.0 min
+  uniform seed 1 | Ep 33/50 | loss 1.0431 | held-out acc t1..t4 28.0 / 49.2 / 53.8 / 54.7 | 1.0 min
+  uniform seed 1 | Ep 34/50 | loss 1.0340 | held-out acc t1..t4 28.6 / 50.1 / 55.5 / 55.3 | 1.1 min
+  uniform seed 1 | Ep 35/50 | loss 1.0152 | held-out acc t1..t4 28.5 / 50.1 / 53.4 / 55.2 | 1.1 min
+  uniform seed 1 | Ep 36/50 | loss 0.9870 | held-out acc t1..t4 28.9 / 49.9 / 54.7 / 55.8 | 1.1 min
+  uniform seed 1 | Ep 37/50 | loss 0.9788 | held-out acc t1..t4 30.3 / 49.3 / 54.7 / 55.4 | 1.1 min
+  uniform seed 1 | Ep 38/50 | loss 0.9755 | held-out acc t1..t4 28.9 / 49.8 / 55.1 / 56.5 | 1.2 min
+  uniform seed 1 | Ep 39/50 | loss 0.9610 | held-out acc t1..t4 29.1 / 49.8 / 55.4 / 55.1 | 1.2 min
+  uniform seed 1 | Ep 40/50 | loss 0.9583 | held-out acc t1..t4 28.3 / 50.7 / 54.6 / 56.2 | 1.2 min
+  uniform seed 1 | Ep 41/50 | loss 0.9410 | held-out acc t1..t4 27.8 / 50.3 / 55.7 / 56.2 | 1.2 min
+  uniform seed 1 | Ep 42/50 | loss 0.9422 | held-out acc t1..t4 29.0 / 50.4 / 55.2 / 56.6 | 1.3 min
+  uniform seed 1 | Ep 43/50 | loss 0.9335 | held-out acc t1..t4 29.8 / 49.9 / 55.8 / 55.8 | 1.3 min
+  uniform seed 1 | Ep 44/50 | loss 0.9243 | held-out acc t1..t4 28.7 / 50.2 / 56.2 / 56.6 | 1.3 min
+  uniform seed 1 | Ep 45/50 | loss 0.9242 | held-out acc t1..t4 28.1 / 50.1 / 55.4 / 57.0 | 1.4 min
+  uniform seed 1 | Ep 46/50 | loss 0.9256 | held-out acc t1..t4 28.5 / 49.9 / 55.8 / 57.0 | 1.4 min
+  uniform seed 1 | Ep 47/50 | loss 0.9140 | held-out acc t1..t4 28.7 / 50.5 / 55.4 / 57.6 | 1.4 min
+  uniform seed 1 | Ep 48/50 | loss 0.9070 | held-out acc t1..t4 28.4 / 50.5 / 55.5 / 57.5 | 1.5 min
+  uniform seed 1 | Ep 49/50 | loss 0.9238 | held-out acc t1..t4 28.6 / 50.6 / 55.4 / 57.5 | 1.5 min
+  uniform seed 1 | Ep 50/50 | loss 0.9177 | held-out acc t1..t4 28.6 / 50.9 / 55.4 / 57.5 | 1.5 min
+  [Done] uniform seed 1 (mean-selected): test acc t1..t4 33.40 / 52.31 / 57.08 / 58.58 | AUC t4 0.9005 | ECE t4 0.0868
+
+[run] increasing (1, 2, 3, 4) seed 1 -> C:\Users\palag\New folder\SpikingResformer-cbm\anytime\runs\increasing_seed1
+  increasing seed 1 | Ep  1/50 | loss 5.5526 | held-out acc t1..t4 1.2 / 2.4 / 2.6 / 2.4 | 0.0 min
+  increasing seed 1 | Ep  2/50 | loss 4.8414 | held-out acc t1..t4 3.0 / 5.6 / 6.3 / 6.5 | 0.1 min
+  increasing seed 1 | Ep  3/50 | loss 4.2416 | held-out acc t1..t4 5.6 / 12.3 / 13.1 / 15.1 | 0.1 min
+  increasing seed 1 | Ep  4/50 | loss 3.7802 | held-out acc t1..t4 8.3 / 16.6 / 18.5 / 18.9 | 0.1 min
+  increasing seed 1 | Ep  5/50 | loss 3.3911 | held-out acc t1..t4 12.2 / 24.2 / 27.6 / 28.5 | 0.2 min
+  increasing seed 1 | Ep  6/50 | loss 3.0924 | held-out acc t1..t4 15.1 / 26.1 / 29.4 / 31.0 | 0.2 min
+  increasing seed 1 | Ep  7/50 | loss 2.8371 | held-out acc t1..t4 16.5 / 32.1 / 34.8 / 35.9 | 0.2 min
+  increasing seed 1 | Ep  8/50 | loss 2.6184 | held-out acc t1..t4 18.5 / 32.6 / 36.8 / 38.2 | 0.2 min
+  increasing seed 1 | Ep  9/50 | loss 2.4041 | held-out acc t1..t4 20.6 / 34.3 / 39.3 / 40.7 | 0.3 min
+  increasing seed 1 | Ep 10/50 | loss 2.2371 | held-out acc t1..t4 20.8 / 36.5 / 41.2 / 41.6 | 0.3 min
+  increasing seed 1 | Ep 11/50 | loss 2.0844 | held-out acc t1..t4 19.2 / 38.7 / 43.7 / 45.9 | 0.3 min
+  increasing seed 1 | Ep 12/50 | loss 1.9536 | held-out acc t1..t4 23.0 / 39.2 / 44.4 / 46.4 | 0.4 min
+  increasing seed 1 | Ep 13/50 | loss 1.8514 | held-out acc t1..t4 20.6 / 40.4 / 44.9 / 46.6 | 0.4 min
+  increasing seed 1 | Ep 14/50 | loss 1.7376 | held-out acc t1..t4 23.6 / 42.0 / 46.7 / 48.5 | 0.4 min
+  increasing seed 1 | Ep 15/50 | loss 1.6394 | held-out acc t1..t4 23.0 / 43.2 / 47.9 / 49.9 | 0.5 min
+  increasing seed 1 | Ep 16/50 | loss 1.5533 | held-out acc t1..t4 22.7 / 42.8 / 48.7 / 49.2 | 0.5 min
+  increasing seed 1 | Ep 17/50 | loss 1.4729 | held-out acc t1..t4 24.4 / 45.3 / 50.4 / 51.8 | 0.5 min
+  increasing seed 1 | Ep 18/50 | loss 1.4171 | held-out acc t1..t4 24.8 / 45.2 / 50.5 / 52.3 | 0.5 min
+  increasing seed 1 | Ep 19/50 | loss 1.3474 | held-out acc t1..t4 24.2 / 44.7 / 50.2 / 52.4 | 0.6 min
+  increasing seed 1 | Ep 20/50 | loss 1.2916 | held-out acc t1..t4 24.6 / 45.2 / 51.1 / 52.5 | 0.6 min
+  increasing seed 1 | Ep 21/50 | loss 1.2534 | held-out acc t1..t4 24.6 / 46.3 / 50.1 / 51.9 | 0.6 min
+  increasing seed 1 | Ep 22/50 | loss 1.1887 | held-out acc t1..t4 24.5 / 47.4 / 52.9 / 54.3 | 0.7 min
+  increasing seed 1 | Ep 23/50 | loss 1.1385 | held-out acc t1..t4 24.5 / 48.5 / 53.8 / 54.4 | 0.7 min
+  increasing seed 1 | Ep 24/50 | loss 1.1044 | held-out acc t1..t4 25.0 / 46.9 / 53.1 / 53.9 | 0.7 min
+  increasing seed 1 | Ep 25/50 | loss 1.0664 | held-out acc t1..t4 26.0 / 48.9 / 54.5 / 53.9 | 0.8 min
+  increasing seed 1 | Ep 26/50 | loss 1.0264 | held-out acc t1..t4 25.8 / 48.4 / 53.7 / 55.6 | 0.8 min
+  increasing seed 1 | Ep 27/50 | loss 0.9939 | held-out acc t1..t4 25.8 / 48.6 / 54.8 / 56.7 | 0.8 min
+  increasing seed 1 | Ep 28/50 | loss 0.9746 | held-out acc t1..t4 24.9 / 49.1 / 53.9 / 54.9 | 0.9 min
+  increasing seed 1 | Ep 29/50 | loss 0.9484 | held-out acc t1..t4 25.8 / 48.3 / 54.2 / 54.5 | 0.9 min
+  increasing seed 1 | Ep 30/50 | loss 0.9199 | held-out acc t1..t4 26.7 / 49.3 / 54.2 / 55.7 | 0.9 min
+  increasing seed 1 | Ep 31/50 | loss 0.9036 | held-out acc t1..t4 26.6 / 48.6 / 55.1 / 55.5 | 0.9 min
+  increasing seed 1 | Ep 32/50 | loss 0.8796 | held-out acc t1..t4 25.6 / 48.1 / 53.4 / 54.6 | 1.0 min
+  increasing seed 1 | Ep 33/50 | loss 0.8623 | held-out acc t1..t4 26.4 / 49.6 / 55.6 / 57.0 | 1.0 min
+  increasing seed 1 | Ep 34/50 | loss 0.8444 | held-out acc t1..t4 26.4 / 48.4 / 55.5 / 55.6 | 1.0 min
+  increasing seed 1 | Ep 35/50 | loss 0.8317 | held-out acc t1..t4 27.1 / 49.1 / 54.3 / 56.7 | 1.1 min
+  increasing seed 1 | Ep 36/50 | loss 0.8052 | held-out acc t1..t4 27.5 / 50.7 / 55.8 / 55.7 | 1.1 min
+  increasing seed 1 | Ep 37/50 | loss 0.7933 | held-out acc t1..t4 27.5 / 49.4 / 55.4 / 56.4 | 1.1 min
+  increasing seed 1 | Ep 38/50 | loss 0.7905 | held-out acc t1..t4 25.6 / 50.5 / 55.4 / 56.5 | 1.2 min
+  increasing seed 1 | Ep 39/50 | loss 0.7774 | held-out acc t1..t4 26.6 / 48.9 / 54.6 / 56.1 | 1.2 min
+  increasing seed 1 | Ep 40/50 | loss 0.7704 | held-out acc t1..t4 25.8 / 50.6 / 55.2 / 56.1 | 1.2 min
+  increasing seed 1 | Ep 41/50 | loss 0.7563 | held-out acc t1..t4 25.8 / 49.8 / 56.0 / 57.2 | 1.2 min
+  increasing seed 1 | Ep 42/50 | loss 0.7552 | held-out acc t1..t4 26.6 / 50.4 / 56.2 / 56.2 | 1.3 min
+  increasing seed 1 | Ep 43/50 | loss 0.7493 | held-out acc t1..t4 26.8 / 50.3 / 55.6 / 56.4 | 1.3 min
+  increasing seed 1 | Ep 44/50 | loss 0.7398 | held-out acc t1..t4 26.0 / 50.8 / 56.4 / 56.3 | 1.3 min
+  increasing seed 1 | Ep 45/50 | loss 0.7381 | held-out acc t1..t4 26.7 / 50.6 / 55.5 / 56.5 | 1.4 min
+  increasing seed 1 | Ep 46/50 | loss 0.7383 | held-out acc t1..t4 26.5 / 50.7 / 56.1 / 56.5 | 1.4 min
+  increasing seed 1 | Ep 47/50 | loss 0.7306 | held-out acc t1..t4 26.9 / 50.7 / 56.7 / 56.4 | 1.4 min
+  increasing seed 1 | Ep 48/50 | loss 0.7243 | held-out acc t1..t4 26.8 / 50.5 / 56.4 / 56.7 | 1.5 min
+  increasing seed 1 | Ep 49/50 | loss 0.7373 | held-out acc t1..t4 26.9 / 50.8 / 56.4 / 56.8 | 1.5 min
+  increasing seed 1 | Ep 50/50 | loss 0.7297 | held-out acc t1..t4 26.9 / 50.8 / 56.4 / 56.8 | 1.5 min
+  [Done] increasing seed 1 (mean-selected): test acc t1..t4 29.60 / 52.11 / 58.03 / 59.27 | AUC t4 0.9087 | ECE t4 0.0820
+
+[run] final (0, 0, 0, 1) seed 2 -> C:\Users\palag\New folder\SpikingResformer-cbm\anytime\runs\final_seed2
+  final seed 2 | Ep  1/50 | loss 5.4918 | held-out acc t1..t4 0.3 / 1.3 / 1.9 / 1.7 | 0.0 min
+  final seed 2 | Ep  2/50 | loss 4.7043 | held-out acc t1..t4 1.9 / 5.7 / 9.2 / 9.5 | 0.1 min
+  final seed 2 | Ep  3/50 | loss 4.0859 | held-out acc t1..t4 2.2 / 9.9 / 14.8 / 16.2 | 0.1 min
+  final seed 2 | Ep  4/50 | loss 3.6115 | held-out acc t1..t4 2.6 / 14.2 / 22.7 / 23.9 | 0.1 min
+  final seed 2 | Ep  5/50 | loss 3.2233 | held-out acc t1..t4 4.2 / 16.9 / 25.9 / 25.0 | 0.1 min
+  final seed 2 | Ep  6/50 | loss 2.9013 | held-out acc t1..t4 3.4 / 23.0 / 28.0 / 30.1 | 0.1 min
+  final seed 2 | Ep  7/50 | loss 2.6229 | held-out acc t1..t4 2.6 / 27.9 / 34.9 / 38.5 | 0.2 min
+  final seed 2 | Ep  8/50 | loss 2.3786 | held-out acc t1..t4 4.2 / 30.5 / 39.7 / 41.6 | 0.2 min
+  final seed 2 | Ep  9/50 | loss 2.1840 | held-out acc t1..t4 4.4 / 33.5 / 41.3 / 45.2 | 0.2 min
+  final seed 2 | Ep 10/50 | loss 1.9944 | held-out acc t1..t4 2.8 / 30.4 / 43.5 / 45.9 | 0.2 min
+  final seed 2 | Ep 11/50 | loss 1.8263 | held-out acc t1..t4 3.3 / 32.1 / 44.0 / 48.8 | 0.3 min
+  final seed 2 | Ep 12/50 | loss 1.6836 | held-out acc t1..t4 4.7 / 32.4 / 46.5 / 49.4 | 0.3 min
+  final seed 2 | Ep 13/50 | loss 1.5770 | held-out acc t1..t4 4.4 / 30.8 / 44.7 / 50.4 | 0.3 min
+  final seed 2 | Ep 14/50 | loss 1.4613 | held-out acc t1..t4 3.8 / 33.4 / 44.3 / 48.6 | 0.3 min
+  final seed 2 | Ep 15/50 | loss 1.3573 | held-out acc t1..t4 4.6 / 31.8 / 47.8 / 51.8 | 0.3 min
+  final seed 2 | Ep 16/50 | loss 1.2790 | held-out acc t1..t4 2.4 / 28.4 / 46.6 / 52.5 | 0.4 min
+  final seed 2 | Ep 17/50 | loss 1.2047 | held-out acc t1..t4 2.6 / 30.9 / 47.1 / 53.4 | 0.4 min
+  final seed 2 | Ep 18/50 | loss 1.1437 | held-out acc t1..t4 2.8 / 28.7 / 43.9 / 50.7 | 0.4 min
+  final seed 2 | Ep 19/50 | loss 1.0592 | held-out acc t1..t4 4.0 / 32.7 / 49.5 / 54.5 | 0.4 min
+  final seed 2 | Ep 20/50 | loss 1.0069 | held-out acc t1..t4 3.4 / 32.4 / 49.9 / 56.0 | 0.5 min
+  final seed 2 | Ep 21/50 | loss 0.9513 | held-out acc t1..t4 2.9 / 30.8 / 49.1 / 52.8 | 0.5 min
+  final seed 2 | Ep 22/50 | loss 0.9196 | held-out acc t1..t4 3.1 / 33.4 / 51.1 / 54.3 | 0.5 min
+  final seed 2 | Ep 23/50 | loss 0.8569 | held-out acc t1..t4 3.1 / 28.6 / 50.2 / 55.2 | 0.5 min
+  final seed 2 | Ep 24/50 | loss 0.8251 | held-out acc t1..t4 2.6 / 27.7 / 47.8 / 52.6 | 0.5 min
+  final seed 2 | Ep 25/50 | loss 0.7890 | held-out acc t1..t4 3.1 / 29.6 / 48.3 / 54.7 | 0.6 min
+  final seed 2 | Ep 26/50 | loss 0.7443 | held-out acc t1..t4 2.6 / 29.0 / 49.3 / 55.1 | 0.6 min
+  final seed 2 | Ep 27/50 | loss 0.7192 | held-out acc t1..t4 2.7 / 26.9 / 49.1 / 56.8 | 0.6 min
+  final seed 2 | Ep 28/50 | loss 0.6852 | held-out acc t1..t4 2.7 / 31.0 / 48.8 / 53.3 | 0.6 min
+  final seed 2 | Ep 29/50 | loss 0.6521 | held-out acc t1..t4 2.2 / 28.1 / 50.4 / 55.6 | 0.7 min
+  final seed 2 | Ep 30/50 | loss 0.6350 | held-out acc t1..t4 2.6 / 28.8 / 49.3 / 56.6 | 0.7 min
+  final seed 2 | Ep 31/50 | loss 0.6112 | held-out acc t1..t4 2.3 / 29.4 / 48.7 / 55.5 | 0.7 min
+  final seed 2 | Ep 32/50 | loss 0.5918 | held-out acc t1..t4 2.4 / 29.6 / 50.7 / 55.5 | 0.7 min
+  final seed 2 | Ep 33/50 | loss 0.5767 | held-out acc t1..t4 2.0 / 27.9 / 50.5 / 56.7 | 0.7 min
+  final seed 2 | Ep 34/50 | loss 0.5593 | held-out acc t1..t4 2.2 / 26.0 / 49.4 / 55.4 | 0.8 min
+  final seed 2 | Ep 35/50 | loss 0.5446 | held-out acc t1..t4 2.2 / 27.1 / 49.4 / 56.6 | 0.8 min
+  final seed 2 | Ep 36/50 | loss 0.5320 | held-out acc t1..t4 1.8 / 27.4 / 49.4 / 57.6 | 0.8 min
+  final seed 2 | Ep 37/50 | loss 0.5205 | held-out acc t1..t4 2.3 / 28.5 / 50.5 / 57.6 | 0.8 min
+  final seed 2 | Ep 38/50 | loss 0.5035 | held-out acc t1..t4 2.6 / 27.7 / 50.4 / 57.3 | 0.9 min
+  final seed 2 | Ep 39/50 | loss 0.4994 | held-out acc t1..t4 2.4 / 27.3 / 52.2 / 57.6 | 0.9 min
+  final seed 2 | Ep 40/50 | loss 0.4827 | held-out acc t1..t4 2.4 / 27.6 / 49.8 / 58.2 | 0.9 min
+  final seed 2 | Ep 41/50 | loss 0.4850 | held-out acc t1..t4 2.3 / 27.3 / 50.2 / 57.7 | 0.9 min
+  final seed 2 | Ep 42/50 | loss 0.4711 | held-out acc t1..t4 2.4 / 28.4 / 50.6 / 58.3 | 0.9 min
+  final seed 2 | Ep 43/50 | loss 0.4676 | held-out acc t1..t4 2.3 / 27.4 / 51.4 / 58.1 | 1.0 min
+  final seed 2 | Ep 44/50 | loss 0.4592 | held-out acc t1..t4 2.4 / 26.6 / 50.8 / 57.5 | 1.0 min
+  final seed 2 | Ep 45/50 | loss 0.4595 | held-out acc t1..t4 2.3 / 27.8 / 50.6 / 57.2 | 1.0 min
+  final seed 2 | Ep 46/50 | loss 0.4520 | held-out acc t1..t4 2.4 / 27.5 / 50.9 / 57.5 | 1.0 min
+  final seed 2 | Ep 47/50 | loss 0.4537 | held-out acc t1..t4 2.4 / 27.3 / 50.8 / 57.3 | 1.1 min
+  final seed 2 | Ep 48/50 | loss 0.4545 | held-out acc t1..t4 2.4 / 27.4 / 51.4 / 57.7 | 1.1 min
+  final seed 2 | Ep 49/50 | loss 0.4476 | held-out acc t1..t4 2.4 / 27.5 / 51.1 / 57.5 | 1.1 min
+  final seed 2 | Ep 50/50 | loss 0.4498 | held-out acc t1..t4 2.4 / 27.5 / 51.2 / 57.6 | 1.1 min
+  [Done] final seed 2 (final-selected): test acc t1..t4 3.31 / 30.46 / 52.80 / 58.65 | AUC t4 0.9180 | ECE t4 0.0769
+
+[run] uniform (1, 1, 1, 1) seed 2 -> C:\Users\palag\New folder\SpikingResformer-cbm\anytime\runs\uniform_seed2
+  uniform seed 2 | Ep  1/50 | loss 5.5787 | held-out acc t1..t4 0.8 / 1.3 / 1.1 / 1.4 | 0.0 min
+  uniform seed 2 | Ep  2/50 | loss 4.9129 | held-out acc t1..t4 4.4 / 6.8 / 6.6 / 6.2 | 0.1 min
+  uniform seed 2 | Ep  3/50 | loss 4.3310 | held-out acc t1..t4 6.3 / 11.5 / 11.9 / 13.5 | 0.1 min
+  uniform seed 2 | Ep  4/50 | loss 3.8828 | held-out acc t1..t4 9.5 / 16.9 / 19.2 / 19.6 | 0.1 min
+  uniform seed 2 | Ep  5/50 | loss 3.5281 | held-out acc t1..t4 14.1 / 21.4 / 24.8 / 24.8 | 0.2 min
+  uniform seed 2 | Ep  6/50 | loss 3.2261 | held-out acc t1..t4 14.7 / 23.9 / 25.1 / 26.8 | 0.2 min
+  uniform seed 2 | Ep  7/50 | loss 2.9751 | held-out acc t1..t4 18.4 / 32.0 / 33.1 / 34.7 | 0.2 min
+  uniform seed 2 | Ep  8/50 | loss 2.7460 | held-out acc t1..t4 20.5 / 31.9 / 36.8 / 36.0 | 0.2 min
+  uniform seed 2 | Ep  9/50 | loss 2.5705 | held-out acc t1..t4 21.5 / 36.8 / 40.7 / 42.0 | 0.3 min
+  uniform seed 2 | Ep 10/50 | loss 2.3965 | held-out acc t1..t4 20.7 / 36.7 / 40.6 / 40.8 | 0.3 min
+  uniform seed 2 | Ep 11/50 | loss 2.2413 | held-out acc t1..t4 21.5 / 37.2 / 41.9 / 44.3 | 0.3 min
+  uniform seed 2 | Ep 12/50 | loss 2.1063 | held-out acc t1..t4 23.5 / 40.4 / 43.6 / 46.1 | 0.4 min
+  uniform seed 2 | Ep 13/50 | loss 2.0044 | held-out acc t1..t4 23.5 / 40.5 / 44.5 / 45.6 | 0.4 min
+  uniform seed 2 | Ep 14/50 | loss 1.8949 | held-out acc t1..t4 24.2 / 40.2 / 44.2 / 47.1 | 0.4 min
+  uniform seed 2 | Ep 15/50 | loss 1.8015 | held-out acc t1..t4 24.8 / 43.8 / 48.1 / 50.7 | 0.5 min
+  uniform seed 2 | Ep 16/50 | loss 1.7252 | held-out acc t1..t4 24.9 / 43.7 / 45.3 / 48.4 | 0.5 min
+  uniform seed 2 | Ep 17/50 | loss 1.6494 | held-out acc t1..t4 24.6 / 44.9 / 49.3 / 52.2 | 0.5 min
+  uniform seed 2 | Ep 18/50 | loss 1.5889 | held-out acc t1..t4 26.0 / 44.0 / 48.7 / 51.9 | 0.5 min
+  uniform seed 2 | Ep 19/50 | loss 1.5201 | held-out acc t1..t4 25.4 / 45.3 / 50.2 / 51.1 | 0.6 min
+  uniform seed 2 | Ep 20/50 | loss 1.4694 | held-out acc t1..t4 25.5 / 47.6 / 49.6 / 52.1 | 0.6 min
+  uniform seed 2 | Ep 21/50 | loss 1.4258 | held-out acc t1..t4 25.7 / 45.9 / 48.8 / 50.4 | 0.6 min
+  uniform seed 2 | Ep 22/50 | loss 1.3763 | held-out acc t1..t4 26.3 / 47.6 / 52.1 / 52.4 | 0.7 min
+  uniform seed 2 | Ep 23/50 | loss 1.3171 | held-out acc t1..t4 27.7 / 48.2 / 52.3 / 51.9 | 0.7 min
+  uniform seed 2 | Ep 24/50 | loss 1.2858 | held-out acc t1..t4 27.5 / 45.6 / 50.9 / 52.2 | 0.7 min
+  uniform seed 2 | Ep 25/50 | loss 1.2494 | held-out acc t1..t4 27.1 / 47.4 / 52.2 / 53.2 | 0.8 min
+  uniform seed 2 | Ep 26/50 | loss 1.2179 | held-out acc t1..t4 27.5 / 47.6 / 53.5 / 53.4 | 0.8 min
+  uniform seed 2 | Ep 27/50 | loss 1.1852 | held-out acc t1..t4 27.0 / 48.3 / 52.6 / 54.3 | 0.8 min
+  uniform seed 2 | Ep 28/50 | loss 1.1495 | held-out acc t1..t4 27.6 / 46.7 / 52.1 / 52.9 | 0.9 min
+  uniform seed 2 | Ep 29/50 | loss 1.1230 | held-out acc t1..t4 27.4 / 48.8 / 54.3 / 54.2 | 0.9 min
+  uniform seed 2 | Ep 30/50 | loss 1.0964 | held-out acc t1..t4 28.7 / 47.7 / 53.9 / 54.9 | 0.9 min
+  uniform seed 2 | Ep 31/50 | loss 1.0839 | held-out acc t1..t4 28.1 / 48.4 / 52.8 / 53.6 | 1.0 min
+  uniform seed 2 | Ep 32/50 | loss 1.0585 | held-out acc t1..t4 27.6 / 48.4 / 53.5 / 53.6 | 1.0 min
+  uniform seed 2 | Ep 33/50 | loss 1.0426 | held-out acc t1..t4 28.0 / 48.4 / 53.4 / 53.4 | 1.0 min
+  uniform seed 2 | Ep 34/50 | loss 1.0294 | held-out acc t1..t4 28.1 / 49.2 / 54.1 / 54.5 | 1.0 min
+  uniform seed 2 | Ep 35/50 | loss 1.0167 | held-out acc t1..t4 27.3 / 50.5 / 55.6 / 56.3 | 1.1 min
+  uniform seed 2 | Ep 36/50 | loss 0.9924 | held-out acc t1..t4 26.8 / 49.4 / 54.4 / 55.8 | 1.1 min
+  uniform seed 2 | Ep 37/50 | loss 0.9902 | held-out acc t1..t4 28.3 / 50.2 / 54.8 / 56.6 | 1.1 min
+  uniform seed 2 | Ep 38/50 | loss 0.9701 | held-out acc t1..t4 28.1 / 49.2 / 55.6 / 55.7 | 1.2 min
+  uniform seed 2 | Ep 39/50 | loss 0.9598 | held-out acc t1..t4 28.3 / 49.4 / 54.8 / 56.2 | 1.2 min
+  uniform seed 2 | Ep 40/50 | loss 0.9481 | held-out acc t1..t4 27.6 / 49.2 / 54.3 / 55.4 | 1.2 min
+  uniform seed 2 | Ep 41/50 | loss 0.9476 | held-out acc t1..t4 28.7 / 49.1 / 54.7 / 56.1 | 1.3 min
+  uniform seed 2 | Ep 42/50 | loss 0.9328 | held-out acc t1..t4 28.6 / 49.3 / 54.2 / 55.8 | 1.3 min
+  uniform seed 2 | Ep 43/50 | loss 0.9393 | held-out acc t1..t4 28.8 / 48.7 / 54.8 / 55.6 | 1.3 min
+  uniform seed 2 | Ep 44/50 | loss 0.9201 | held-out acc t1..t4 27.6 / 49.8 / 54.9 / 56.5 | 1.4 min
+  uniform seed 2 | Ep 45/50 | loss 0.9204 | held-out acc t1..t4 28.7 / 48.6 / 54.8 / 56.2 | 1.4 min
+  uniform seed 2 | Ep 46/50 | loss 0.9159 | held-out acc t1..t4 28.5 / 49.6 / 54.9 / 56.5 | 1.4 min
+  uniform seed 2 | Ep 47/50 | loss 0.9113 | held-out acc t1..t4 27.9 / 49.4 / 55.4 / 56.5 | 1.5 min
+  uniform seed 2 | Ep 48/50 | loss 0.9180 | held-out acc t1..t4 28.1 / 49.7 / 55.3 / 56.2 | 1.5 min
+  uniform seed 2 | Ep 49/50 | loss 0.9107 | held-out acc t1..t4 28.0 / 49.4 / 55.2 / 56.3 | 1.5 min
+  uniform seed 2 | Ep 50/50 | loss 0.9069 | held-out acc t1..t4 27.8 / 49.7 / 55.4 / 56.6 | 1.5 min
+  [Done] uniform seed 2 (mean-selected): test acc t1..t4 31.88 / 52.24 / 56.06 / 57.66 | AUC t4 0.9000 | ECE t4 0.0907
+
+[run] increasing (1, 2, 3, 4) seed 2 -> C:\Users\palag\New folder\SpikingResformer-cbm\anytime\runs\increasing_seed2
+  increasing seed 2 | Ep  1/50 | loss 5.5506 | held-out acc t1..t4 1.1 / 1.3 / 1.2 / 1.6 | 0.0 min
+  increasing seed 2 | Ep  2/50 | loss 4.8406 | held-out acc t1..t4 4.2 / 7.0 / 7.3 / 7.7 | 0.1 min
+  increasing seed 2 | Ep  3/50 | loss 4.2387 | held-out acc t1..t4 5.9 / 12.0 / 13.2 / 15.8 | 0.1 min
+  increasing seed 2 | Ep  4/50 | loss 3.7748 | held-out acc t1..t4 9.2 / 17.8 / 21.8 / 21.6 | 0.1 min
+  increasing seed 2 | Ep  5/50 | loss 3.4021 | held-out acc t1..t4 10.7 / 22.2 / 25.9 / 26.5 | 0.2 min
+  increasing seed 2 | Ep  6/50 | loss 3.0886 | held-out acc t1..t4 13.5 / 27.0 / 27.4 / 30.7 | 0.2 min
+  increasing seed 2 | Ep  7/50 | loss 2.8237 | held-out acc t1..t4 17.5 / 32.6 / 34.8 / 36.8 | 0.2 min
+  increasing seed 2 | Ep  8/50 | loss 2.5887 | held-out acc t1..t4 18.2 / 33.8 / 37.5 / 38.6 | 0.3 min
+  increasing seed 2 | Ep  9/50 | loss 2.4013 | held-out acc t1..t4 20.0 / 38.6 / 41.8 / 42.9 | 0.3 min
+  increasing seed 2 | Ep 10/50 | loss 2.2260 | held-out acc t1..t4 19.4 / 37.6 / 41.8 / 42.6 | 0.3 min
+  increasing seed 2 | Ep 11/50 | loss 2.0687 | held-out acc t1..t4 20.6 / 39.5 / 44.7 / 47.9 | 0.4 min
+  increasing seed 2 | Ep 12/50 | loss 1.9325 | held-out acc t1..t4 21.5 / 39.7 / 46.4 / 48.9 | 0.4 min
+  increasing seed 2 | Ep 13/50 | loss 1.8286 | held-out acc t1..t4 21.8 / 41.3 / 45.9 / 49.2 | 0.4 min
+  increasing seed 2 | Ep 14/50 | loss 1.7163 | held-out acc t1..t4 21.9 / 41.4 / 45.2 / 47.9 | 0.5 min
+  increasing seed 2 | Ep 15/50 | loss 1.6237 | held-out acc t1..t4 23.0 / 42.7 / 48.7 / 51.7 | 0.5 min
+  increasing seed 2 | Ep 16/50 | loss 1.5489 | held-out acc t1..t4 22.2 / 43.2 / 46.7 / 49.9 | 0.5 min
+  increasing seed 2 | Ep 17/50 | loss 1.4720 | held-out acc t1..t4 23.7 / 44.2 / 50.1 / 52.9 | 0.5 min
+  increasing seed 2 | Ep 18/50 | loss 1.4095 | held-out acc t1..t4 25.0 / 44.5 / 49.3 / 52.3 | 0.6 min
+  increasing seed 2 | Ep 19/50 | loss 1.3409 | held-out acc t1..t4 23.8 / 44.4 / 50.7 / 52.4 | 0.6 min
+  increasing seed 2 | Ep 20/50 | loss 1.2901 | held-out acc t1..t4 24.2 / 46.8 / 51.4 / 52.6 | 0.6 min
+  increasing seed 2 | Ep 21/50 | loss 1.2404 | held-out acc t1..t4 23.9 / 43.7 / 50.2 / 52.6 | 0.7 min
+  increasing seed 2 | Ep 22/50 | loss 1.1961 | held-out acc t1..t4 25.1 / 46.4 / 52.8 / 54.4 | 0.7 min
+  increasing seed 2 | Ep 23/50 | loss 1.1380 | held-out acc t1..t4 25.6 / 47.1 / 52.7 / 54.3 | 0.7 min
+  increasing seed 2 | Ep 24/50 | loss 1.1063 | held-out acc t1..t4 25.1 / 45.6 / 52.4 / 53.7 | 0.8 min
+  increasing seed 2 | Ep 25/50 | loss 1.0704 | held-out acc t1..t4 24.9 / 45.1 / 51.9 / 54.6 | 0.8 min
+  increasing seed 2 | Ep 26/50 | loss 1.0382 | held-out acc t1..t4 25.8 / 46.7 / 52.8 / 54.5 | 0.8 min
+  increasing seed 2 | Ep 27/50 | loss 1.0065 | held-out acc t1..t4 24.9 / 47.3 / 52.7 / 56.1 | 0.9 min
+  increasing seed 2 | Ep 28/50 | loss 0.9700 | held-out acc t1..t4 26.9 / 47.2 / 51.2 / 53.5 | 0.9 min
+  increasing seed 2 | Ep 29/50 | loss 0.9434 | held-out acc t1..t4 26.1 / 47.6 / 52.6 / 55.6 | 0.9 min
+  increasing seed 2 | Ep 30/50 | loss 0.9201 | held-out acc t1..t4 25.3 / 46.4 / 54.5 / 55.3 | 0.9 min
+  increasing seed 2 | Ep 31/50 | loss 0.9018 | held-out acc t1..t4 25.9 / 47.1 / 53.7 / 54.5 | 1.0 min
+  increasing seed 2 | Ep 32/50 | loss 0.8794 | held-out acc t1..t4 25.8 / 47.7 / 53.5 / 55.4 | 1.0 min
+  increasing seed 2 | Ep 33/50 | loss 0.8647 | held-out acc t1..t4 27.1 / 47.1 / 52.8 / 54.9 | 1.0 min
+  increasing seed 2 | Ep 34/50 | loss 0.8487 | held-out acc t1..t4 25.1 / 46.3 / 53.5 / 55.6 | 1.1 min
+  increasing seed 2 | Ep 35/50 | loss 0.8360 | held-out acc t1..t4 26.7 / 47.3 / 53.9 / 56.4 | 1.1 min
+  increasing seed 2 | Ep 36/50 | loss 0.8126 | held-out acc t1..t4 25.4 / 47.2 / 54.1 / 56.0 | 1.1 min
+  increasing seed 2 | Ep 37/50 | loss 0.8082 | held-out acc t1..t4 26.3 / 48.8 / 54.7 / 57.0 | 1.2 min
+  increasing seed 2 | Ep 38/50 | loss 0.7901 | held-out acc t1..t4 25.9 / 47.8 / 54.3 / 56.7 | 1.2 min
+  increasing seed 2 | Ep 39/50 | loss 0.7820 | held-out acc t1..t4 26.3 / 48.9 / 54.8 / 57.2 | 1.2 min
+  increasing seed 2 | Ep 40/50 | loss 0.7702 | held-out acc t1..t4 26.8 / 49.4 / 54.8 / 57.5 | 1.3 min
+  increasing seed 2 | Ep 41/50 | loss 0.7677 | held-out acc t1..t4 26.4 / 47.9 / 54.8 / 57.2 | 1.3 min
+  increasing seed 2 | Ep 42/50 | loss 0.7554 | held-out acc t1..t4 26.1 / 48.7 / 54.6 / 56.1 | 1.3 min
+  increasing seed 2 | Ep 43/50 | loss 0.7583 | held-out acc t1..t4 26.8 / 48.9 / 55.5 / 57.0 | 1.3 min
+  increasing seed 2 | Ep 44/50 | loss 0.7421 | held-out acc t1..t4 26.0 / 48.5 / 55.5 / 57.5 | 1.4 min
+  increasing seed 2 | Ep 45/50 | loss 0.7435 | held-out acc t1..t4 26.8 / 48.9 / 55.1 / 56.5 | 1.4 min
+  increasing seed 2 | Ep 46/50 | loss 0.7352 | held-out acc t1..t4 26.8 / 49.1 / 55.2 / 57.1 | 1.4 min
+  increasing seed 2 | Ep 47/50 | loss 0.7353 | held-out acc t1..t4 27.1 / 48.6 / 55.7 / 57.2 | 1.5 min
+  increasing seed 2 | Ep 48/50 | loss 0.7406 | held-out acc t1..t4 26.5 / 48.7 / 55.6 / 57.5 | 1.5 min
+  increasing seed 2 | Ep 49/50 | loss 0.7302 | held-out acc t1..t4 26.5 / 49.2 / 55.8 / 57.4 | 1.5 min
+  increasing seed 2 | Ep 50/50 | loss 0.7310 | held-out acc t1..t4 26.7 / 48.9 / 56.1 / 57.2 | 1.6 min
+  [Done] increasing seed 2 (mean-selected): test acc t1..t4 29.41 / 51.86 / 57.16 / 58.72 | AUC t4 0.9079 | ECE t4 0.0818
+# Anytime spiking CBM (Track 1): per-step supervision and early exit on CUB
+
+Seeds [0, 1, 2]; lambda_c = 1.0; same data, views, recipe as aug_views. Accuracy in %, mean ± std over seeds. t = number of backbone time steps used.
+
+## 1. Accuracy, concept AUC and ECE at each step (test, headline selection rule)
+
+| Variant | Rule | Seeds | acc t=1 | acc t=2 | acc t=3 | acc t=4 | t2 - t4 | AUC t=4 | ECE t=4 |
+|---|---|---|---|---|---|---|---|---|---|
+| final (0, 0, 0, 1) | final | 3 | 3.38 ± 0.98 | 30.93 ± 0.58 | 53.00 ± 0.52 | 58.60 ± 0.20 | -27.67 ± 0.77 | 0.9174 | 0.0803 |
+| uniform (1, 1, 1, 1) | mean | 3 | 32.51 ± 0.79 | 52.06 ± 0.38 | 56.55 ± 0.51 | 58.07 ± 0.47 | -6.01 ± 0.51 | 0.8999 | 0.0894 |
+| increasing (1, 2, 3, 4) | mean | 3 | 29.42 ± 0.18 | 51.90 ± 0.18 | 57.44 ± 0.50 | 58.97 ± 0.28 | -7.06 ± 0.18 | 0.9082 | 0.0818 |
+
+Reference: existing GRU (final-step only) 58.60; static decoder retrained at T = 2 is -7.61 pt vs T = 4 (timesteps/). The 'final' row is a reproduction check of the existing recipe; its early steps were never trained, so they are expected to be poor.
+
+## 2. Early exit (test; tau chosen on held-out: fewest steps with <= 0.5 pt held-out loss vs t = 4)
+
+| Variant | Exit rule | tau (per seed) | Test acc t=4 | Test acc with exit | Loss (pt) | Mean steps | Steps saved |
+|---|---|---|---|---|---|---|---|
+| final | maxprob | 0.41, 0.44, 0.34 | 58.60 ± 0.21 | 57.63 ± 0.53 | +0.97 | 3.52 | 12% |
+| final | concepts | 0.84, 0.82, 0.83 | 58.60 ± 0.21 | 58.20 ± 0.28 | +0.40 | 3.89 | 3% |
+| uniform | maxprob | 0.71, 0.62, 0.68 | 58.07 ± 0.47 | 57.79 ± 0.52 | +0.28 | 3.49 | 13% |
+| uniform | concepts | 0.83, 0.86, 0.83 | 58.07 ± 0.47 | 57.60 ± 0.77 | +0.47 | 3.70 | 7% |
+| increasing | maxprob | 0.64, 0.64, 0.61 | 58.97 ± 0.28 | 58.60 ± 0.42 | +0.38 | 3.36 | 16% |
+| increasing | concepts | 0.82, 0.81, 0.85 | 58.97 ± 0.28 | 57.91 ± 0.55 | +1.06 | 3.52 | 12% |
+
+## 3. Gate G1 (pre-registered)
+
+Headline variant (chosen on held-out mean-over-steps accuracy): **uniform**
+
+- (a) t2 - t4 = -6.01 pt (need >= -2.0; static baseline -7.61): **FAIL**
+- (b) early exit (max prob): loss +0.28 pt (need <= 0.5), mean steps 3.49 (need <= 3.0): **FAIL**
+- (c) t4 accuracy 58.07 (need >= 57.60): **pass**
+
+**G1: FAIL**
+
+Reproduction check: 'final' variant t = 4 accuracy 58.60 vs existing GRU 58.60 (should agree within about 0.3 pt).
+
+[Guard] PROTECTED FILES UNCHANGED: all 1492 pre-existing files verified.
+========================================================================

@@ -1,0 +1,17 @@
+model,set,k,mean,std
+SNN improved,A,1,62.2851,0.7027
+SNN improved,A,2,66.9796,0.5231
+SNN improved,A,4,69.7687,0.4554
+SNN improved,A,8,71.253,0.5122
+SNN improved,B,1,62.7856,0.501
+SNN improved,B,2,67.0349,0.4561
+SNN improved,B,4,69.5961,0.3574
+SNN improved,B,8,70.9596,0.4321
+ResNet-34 improved,A,1,61.3186,0.5574
+ResNet-34 improved,A,2,64.9051,0.2869
+ResNet-34 improved,A,4,66.845,0.5983
+ResNet-34 improved,A,8,67.9013,0.5895
+ResNet-34 improved,B,1,60.4211,0.7905
+ResNet-34 improved,B,2,64.1284,0.5045
+ResNet-34 improved,B,4,66.2099,0.489
+ResNet-34 improved,B,8,67.6044,0.7435

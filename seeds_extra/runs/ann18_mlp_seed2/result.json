@@ -1,0 +1,23 @@
+{
+  "model": "ann18_mlp",
+  "seed": 2,
+  "selected_epoch": 11,
+  "held_out_class_acc": 51.94660734149055,
+  "held_out_concept_auc": 0.9043837151323721,
+  "test_acc": 52.05384880911288,
+  "test_concept_auc": 0.905551544005012,
+  "test_concept_ece": 0.12772331820380614,
+  "train_minutes": 0.6597458362579346,
+  "config": {
+    "model": "ann18_mlp",
+    "seed": 2,
+    "epochs": 50,
+    "batch": 32,
+    "lr": 0.001,
+    "wd": 0.0001,
+    "grad_clip": 5.0,
+    "concept_dropout": 0.25,
+    "augmentation": "none (cached EVAL_TF)",
+    "hidden": 1841
+  }
+}

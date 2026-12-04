@@ -1,0 +1,37 @@
+{
+  "model": "ann_fair",
+  "seed": 2,
+  "train_minutes": 0.7633717695871989,
+  "config": {
+    "model": "ann_fair",
+    "seed": 2,
+    "epochs": 50,
+    "batch": 32,
+    "lr": 0.001,
+    "wd": 0.0001,
+    "grad_clip": 5.0,
+    "concept_dropout": 0.25,
+    "augmentation": "cached TRAIN_TF views: K=8, one drawn per image per epoch",
+    "view_param_seed": 20260929,
+    "view_draw_seed": 2000005,
+    "hidden": null,
+    "time_shuffle_train": false,
+    "selection": "dual: best held-out ClassAcc (best_acc.pth) and best held-out concept AUC (best_auc.pth)"
+  },
+  "acc": {
+    "selected_epoch": 39,
+    "held_out_class_acc": 55.72858731924361,
+    "held_out_concept_auc": 0.8484137041543184,
+    "test_acc": 56.351397997928885,
+    "test_concept_auc": 0.8504581734420882,
+    "test_concept_ece": 0.11833631348726079
+  },
+  "auc": {
+    "selected_epoch": 3,
+    "held_out_class_acc": 25.806451612903224,
+    "held_out_concept_auc": 0.8614405842947852,
+    "test_acc": 31.567138419054192,
+    "test_concept_auc": 0.8607462761664202,
+    "test_concept_ece": 0.13120097781039114
+  }
+}

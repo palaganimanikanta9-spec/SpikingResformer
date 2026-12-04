@@ -1,0 +1,102 @@
+========================================================================
+  SPIKE_RATE READOUT, FAIR RECIPE  (review fix #3b)
+  Standalone -- existing files are read, never written.
+========================================================================
+[Guard] Fingerprinted 149 existing files; all writes confined to C:\Users\palag\New folder\SpikingResformer-cbm\spike_rate_fair
+[Env] device=cuda  seed=0
+============================================================
+SpikingResformerCBM Summary
+============================================================
+  Readout type        : spike_rate
+  Lambda concept      : 1.0
+  Lambda task         : 1.0
+  Backbone params     : 11,180,992  [FROZEN]
+  CBL params          : 172,144  [trainable]
+  Head params         : 22,600  [trainable]
+  Total trainable     : 194,744
+============================================================
+[Data] Train(fit): 5095  Val(held-out): 899  Concepts: 112
+[Data] Checkpoint selection uses the held-out rows only. Test split not loaded yet.
+
+[Train] 50 epoch(s), AdamW lr=0.001 wd=0.0001, batch 32, cosine LR, grad clip 5.0, concept dropout 0.25, backbone frozen (eval)
+
+  Ep 1/50 | Batch 50/159 | Loss=5.8578 | LR=1.00e-03 | 0.9min
+  Ep 1/50 | Batch 100/159 | Loss=5.7133 | LR=1.00e-03 | 1.8min
+  Ep 1/50 | Batch 150/159 | Loss=5.6512 | LR=1.00e-03 | 2.6min
+Epoch   1/50 | TrainLoss=5.7334 | ValLoss=5.7169 | ConceptAUC=0.6568 | ClassAcc=0.11% | LR=1.00e-03 | Elapsed=3.2min
+  [Checkpoint] Best (held-out ClassAcc) saved: 0.11% -> C:\Users\palag\New folder\SpikingResformer-cbm\spike_rate_fair\ckpts\best_classacc_spike_rate_fair.pth
+  Ep 2/50 | Batch 50/159 | Loss=5.5613 | LR=9.99e-04 | 4.1min
+  Ep 2/50 | Batch 100/159 | Loss=5.5022 | LR=9.99e-04 | 4.9min
+  Ep 2/50 | Batch 150/159 | Loss=5.4502 | LR=9.99e-04 | 5.8min
+Epoch   2/50 | TrainLoss=5.4990 | ValLoss=5.6395 | ConceptAUC=0.7408 | ClassAcc=0.67% | LR=9.99e-04 | Elapsed=6.3min
+  [Checkpoint] Best (held-out ClassAcc) saved: 0.67% -> C:\Users\palag\New folder\SpikingResformer-cbm\spike_rate_fair\ckpts\best_classacc_spike_rate_fair.pth
+  Ep 3/50 | Batch 50/159 | Loss=5.3277 | LR=9.96e-04 | 7.2min
+  Ep 3/50 | Batch 100/159 | Loss=5.2591 | LR=9.96e-04 | 8.0min
+  Ep 3/50 | Batch 150/159 | Loss=5.1848 | LR=9.96e-04 | 8.9min
+Epoch   3/50 | TrainLoss=5.2497 | ValLoss=5.4630 | ConceptAUC=0.7826 | ClassAcc=1.22% | LR=9.96e-04 | Elapsed=9.5min
+  [Checkpoint] Best (held-out ClassAcc) saved: 1.22% -> C:\Users\palag\New folder\SpikingResformer-cbm\spike_rate_fair\ckpts\best_classacc_spike_rate_fair.pth
+  Ep 4/50 | Batch 50/159 | Loss=5.0332 | LR=9.91e-04 | 10.3min
+  Ep 4/50 | Batch 100/159 | Loss=4.9601 | LR=9.91e-04 | 11.2min
+  Ep 4/50 | Batch 150/159 | Loss=4.8470 | LR=9.91e-04 | 12.0min
+Epoch   4/50 | TrainLoss=4.9372 | ValLoss=5.2210 | ConceptAUC=0.8056 | ClassAcc=3.45% | LR=9.91e-04 | Elapsed=12.6min
+  [Checkpoint] Best (held-out ClassAcc) saved: 3.45% -> C:\Users\palag\New folder\SpikingResformer-cbm\spike_rate_fair\ckpts\best_classacc_spike_rate_fair.pth
+  Ep 5/50 | Batch 50/159 | Loss=4.7209 | LR=9.84e-04 | 13.5min
+  Ep 5/50 | Batch 100/159 | Loss=4.6118 | LR=9.84e-04 | 14.4min
+  Ep 5/50 | Batch 150/159 | Loss=4.5260 | LR=9.84e-04 | 15.2min
+Epoch   5/50 | TrainLoss=4.6097 | ValLoss=4.9571 | ConceptAUC=0.8204 | ClassAcc=5.34% | LR=9.84e-04 | Elapsed=15.8min
+  [Checkpoint] Best (held-out ClassAcc) saved: 5.34% -> C:\Users\palag\New folder\SpikingResformer-cbm\spike_rate_fair\ckpts\best_classacc_spike_rate_fair.pth
+  Ep 6/50 | Batch 50/159 | Loss=4.3797 | LR=9.76e-04 | 16.7min
+  Ep 6/50 | Batch 100/159 | Loss=4.3105 | LR=9.76e-04 | 17.5min
+  Ep 6/50 | Batch 150/159 | Loss=4.2319 | LR=9.76e-04 | 18.4min
+Epoch   6/50 | TrainLoss=4.2991 | ValLoss=4.7197 | ConceptAUC=0.8296 | ClassAcc=7.90% | LR=9.76e-04 | Elapsed=19.0min
+  [Checkpoint] Best (held-out ClassAcc) saved: 7.90% -> C:\Users\palag\New folder\SpikingResformer-cbm\spike_rate_fair\ckpts\best_classacc_spike_rate_fair.pth
+  Ep 7/50 | Batch 50/159 | Loss=4.0883 | LR=9.65e-04 | 19.8min
+  Ep 7/50 | Batch 100/159 | Loss=4.0429 | LR=9.65e-04 | 20.7min
+  Ep 7/50 | Batch 150/159 | Loss=3.9385 | LR=9.65e-04 | 21.5min
+Epoch   7/50 | TrainLoss=4.0176 | ValLoss=4.5180 | ConceptAUC=0.8361 | ClassAcc=9.45% | LR=9.65e-04 | Elapsed=22.1min
+  [Checkpoint] Best (held-out ClassAcc) saved: 9.45% -> C:\Users\palag\New folder\SpikingResformer-cbm\spike_rate_fair\ckpts\best_classacc_spike_rate_fair.pth
+  Ep 8/50 | Batch 50/159 | Loss=3.8150 | LR=9.52e-04 | 23.0min
+  Ep 8/50 | Batch 100/159 | Loss=3.7767 | LR=9.52e-04 | 23.9min
+  Ep 8/50 | Batch 150/159 | Loss=3.7382 | LR=9.52e-04 | 24.7min
+Epoch   8/50 | TrainLoss=3.7722 | ValLoss=4.3348 | ConceptAUC=0.8411 | ClassAcc=13.68% | LR=9.52e-04 | Elapsed=25.3min
+  [Checkpoint] Best (held-out ClassAcc) saved: 13.68% -> C:\Users\palag\New folder\SpikingResformer-cbm\spike_rate_fair\ckpts\best_classacc_spike_rate_fair.pth
+  Ep 9/50 | Batch 50/159 | Loss=3.5912 | LR=9.38e-04 | 26.1min
+  Ep 9/50 | Batch 100/159 | Loss=3.5735 | LR=9.38e-04 | 26.9min
+  Ep 9/50 | Batch 150/159 | Loss=3.4980 | LR=9.38e-04 | 27.7min
+Epoch   9/50 | TrainLoss=3.5478 | ValLoss=4.1780 | ConceptAUC=0.8448 | ClassAcc=16.46% | LR=9.38e-04 | Elapsed=28.3min
+  [Checkpoint] Best (held-out ClassAcc) saved: 16.46% -> C:\Users\palag\New folder\SpikingResformer-cbm\spike_rate_fair\ckpts\best_classacc_spike_rate_fair.pth
+  Ep 10/50 | Batch 50/159 | Loss=3.3944 | LR=9.22e-04 | 29.1min
+  Ep 10/50 | Batch 100/159 | Loss=3.3509 | LR=9.22e-04 | 29.9min
+  Ep 10/50 | Batch 150/159 | Loss=3.3016 | LR=9.22e-04 | 30.7min
+Epoch  10/50 | TrainLoss=3.3465 | ValLoss=4.0428 | ConceptAUC=0.8474 | ClassAcc=18.58% | LR=9.22e-04 | Elapsed=31.3min
+  [Checkpoint] Best (held-out ClassAcc) saved: 18.58% -> C:\Users\palag\New folder\SpikingResformer-cbm\spike_rate_fair\ckpts\best_classacc_spike_rate_fair.pth
+  Ep 11/50 | Batch 50/159 | Loss=3.1968 | LR=9.05e-04 | 32.1min
+  Ep 11/50 | Batch 100/159 | Loss=3.1757 | LR=9.05e-04 | 32.9min
+  Ep 11/50 | Batch 150/159 | Loss=3.1537 | LR=9.05e-04 | 33.7min
+Epoch  11/50 | TrainLoss=3.1709 | ValLoss=3.9033 | ConceptAUC=0.8499 | ClassAcc=21.91% | LR=9.05e-04 | Elapsed=34.3min
+  [Checkpoint] Best (held-out ClassAcc) saved: 21.91% -> C:\Users\palag\New folder\SpikingResformer-cbm\spike_rate_fair\ckpts\best_classacc_spike_rate_fair.pth
+  Ep 12/50 | Batch 50/159 | Loss=3.0355 | LR=8.85e-04 | 35.1min
+  Ep 12/50 | Batch 100/159 | Loss=3.0138 | LR=8.85e-04 | 36.0min
+  Ep 12/50 | Batch 150/159 | Loss=2.9682 | LR=8.85e-04 | 36.8min
+Epoch  12/50 | TrainLoss=2.9986 | ValLoss=3.7871 | ConceptAUC=0.8518 | ClassAcc=24.25% | LR=8.85e-04 | Elapsed=37.4min
+  [Checkpoint] Best (held-out ClassAcc) saved: 24.25% -> C:\Users\palag\New folder\SpikingResformer-cbm\spike_rate_fair\ckpts\best_classacc_spike_rate_fair.pth
+  Ep 13/50 | Batch 50/159 | Loss=2.8895 | LR=8.65e-04 | 38.3min
+  Ep 13/50 | Batch 100/159 | Loss=2.8691 | LR=8.65e-04 | 39.2min
+  Ep 13/50 | Batch 150/159 | Loss=2.8104 | LR=8.65e-04 | 40.0min
+Epoch  13/50 | TrainLoss=2.8532 | ValLoss=3.6851 | ConceptAUC=0.8534 | ClassAcc=25.03% | LR=8.65e-04 | Elapsed=40.6min
+  [Checkpoint] Best (held-out ClassAcc) saved: 25.03% -> C:\Users\palag\New folder\SpikingResformer-cbm\spike_rate_fair\ckpts\best_classacc_spike_rate_fair.pth
+  Ep 14/50 | Batch 50/159 | Loss=2.7405 | LR=8.42e-04 | 41.5min
+  Ep 14/50 | Batch 100/159 | Loss=2.7083 | LR=8.42e-04 | 42.3min
+  Ep 14/50 | Batch 150/159 | Loss=2.7008 | LR=8.42e-04 | 43.2min
+Epoch  14/50 | TrainLoss=2.7146 | ValLoss=3.5915 | ConceptAUC=0.8546 | ClassAcc=26.36% | LR=8.42e-04 | Elapsed=43.8min
+  [Checkpoint] Best (held-out ClassAcc) saved: 26.36% -> C:\Users\palag\New folder\SpikingResformer-cbm\spike_rate_fair\ckpts\best_classacc_spike_rate_fair.pth
+  Ep 15/50 | Batch 50/159 | Loss=2.6102 | LR=8.19e-04 | 44.7min
+  Ep 15/50 | Batch 100/159 | Loss=2.5896 | LR=8.19e-04 | 45.5min
+  Ep 15/50 | Batch 150/159 | Loss=2.5491 | LR=8.19e-04 | 46.4min
+Epoch  15/50 | TrainLoss=2.5844 | ValLoss=3.5086 | ConceptAUC=0.8555 | ClassAcc=28.70% | LR=8.19e-04 | Elapsed=47.0min
+  [Checkpoint] Best (held-out ClassAcc) saved: 28.70% -> C:\Users\palag\New folder\SpikingResformer-cbm\spike_rate_fair\ckpts\best_classacc_spike_rate_fair.pth
+  Ep 16/50 | Batch 50/159 | Loss=2.5073 | LR=7.94e-04 | 47.8min
+  Ep 16/50 | Batch 100/159 | Loss=2.4876 | LR=7.94e-04 | 48.7min
+  Ep 16/50 | Batch 150/159 | Loss=2.4740 | LR=7.94e-04 | 49.5min
+Epoch  16/50 | TrainLoss=2.4863 | ValLoss=3.4325 | ConceptAUC=0.8564 | ClassAcc=29.92% | LR=7.94e-04 | Elapsed=50.1min
+  [Checkpoint] Best (held-out ClassAcc) saved: 29.92% -> C:\Users\palag\New folder\SpikingResformer-cbm\spike_rate_fair\ckpts\best_classacc_spike_rate_fair.pth

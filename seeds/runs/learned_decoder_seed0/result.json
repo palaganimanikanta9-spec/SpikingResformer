@@ -1,0 +1,22 @@
+{
+  "model": "learned_decoder",
+  "seed": 0,
+  "selected_epoch": 20,
+  "held_out_class_acc": 47.1635150166852,
+  "held_out_concept_auc": 0.890450855103683,
+  "test_acc": 47.94615119088713,
+  "test_concept_auc": 0.8951406746875171,
+  "test_concept_ece": 0.10834977852188428,
+  "train_minutes": 0.8607423941294352,
+  "config": {
+    "model": "learned_decoder",
+    "seed": 0,
+    "epochs": 50,
+    "batch": 32,
+    "lr": 0.001,
+    "wd": 0.0001,
+    "grad_clip": 5.0,
+    "concept_dropout": 0.25,
+    "augmentation": "none (cached EVAL_TF)"
+  }
+}

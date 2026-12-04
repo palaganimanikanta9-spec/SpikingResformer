@@ -1,0 +1,904 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\graphicspath{{./}{supplement/}} % figures are in supplement/figs
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\ci}[2]{[$#1$, $#2$]}
+\newcommand{\src}[1]{{\footnotesize\texttt{#1}}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\makeatletter
+\renewcommand{\@IEEEsectpunct}{.\ }
+\makeatother
+
+\begin{document}
+
+\title{Supplementary Report for ``Calibrated Concept Bottleneck Models on a Frozen Spiking Vision Backbone: A Controlled Comparison with Capacity-Matched ANNs''}
+
+\author{
+\IEEEauthorblockN{1\textsuperscript{st} P.~Manikanta}
+\IEEEauthorblockA{\textit{Artificial Intelligence and Data Science} \\
+\textit{Amrita School of Computing, Amrita Vishwa Vidyapeetham}\\
+Amritapuri, Kerala, India \\
+am.sc.u4aid24035@am.students.amrita.edu}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} K.~Deekshith}
+\IEEEauthorblockA{\textit{Artificial Intelligence and Data Science} \\
+\textit{Amrita School of Computing, Amrita Vishwa Vidyapeetham}\\
+Amritapuri, Kerala, India \\
+am.sc.u4aid24020@am.students.amrita.edu}
+\and
+\IEEEauthorblockN{3\textsuperscript{rd} G.~Govardhan Satya}
+\IEEEauthorblockA{\textit{Artificial Intelligence and Data Science} \\
+\textit{Amrita School of Computing, Amrita Vishwa Vidyapeetham}\\
+Amritapuri, Kerala, India \\
+am.sc.u4aid24015@am.students.amrita.edu}
+\and
+\IEEEauthorblockN{4\textsuperscript{th} CH.~S.~S.~Bhargav}
+\IEEEauthorblockA{\textit{Artificial Intelligence and Data Science} \\
+\textit{Amrita School of Computing, Amrita Vishwa Vidyapeetham}\\
+Amritapuri, Kerala, India \\
+am.sc.u4aid24009@am.students.amrita.edu}
+\and
+\IEEEauthorblockN{5\textsuperscript{th} Smriti Govind}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering} \\
+\textit{Amrita School of Computing, Amrita Vishwa Vidyapeetham}\\
+Amritapuri, Kerala, India \\
+smritigovind@am.amrita.edu}
+}
+
+\maketitle
+
+\begin{abstract}
+This report gives the details behind every result of the main paper: the registry of decision rules with the outcome of each, the data, models and compute, per-seed results, the ablations of the base and improved recipes, the full calibration, concept-validity, grounding and energy analyses, the AwA2 and SUN Attribute experiments, the complete reliability study, negative results, and the literature search. Tables and figures numbered with ``S'' belong to this report; all others refer to the main paper.
+\end{abstract}
+
+%% ================================================================================================
+\section{How to Read This Report}\label{sec:read}
+
+\textbf{Sources.} Every number is copied from a saved report of the project repository; the caption of each table names the report folder (for example \src{seeds10}). The registry \src{EXPERIMENTS.md} holds the decision rules, each written and dated before its run, and the logged outcomes. Nothing was recomputed for this report.
+
+\textbf{Terms.} \emph{SNN} or \emph{spiking CBM}: SpikingResformer-Ti with the GRU decoder. \emph{ResNet-34 + MLP}: the capacity-matched ANN control; ``linear'' marks controls without decoder. \emph{Base recipe}: $\lambda_c=1$ and spatial mean pooling. \emph{Improved recipe}: $\lambda_c=3$ and eight-head attention pooling. \emph{Main models}: the base-recipe models of seeds 0--2 used throughout the first study. Accuracy is test top-1 in percent; differences are in points (pt).
+
+\textbf{Statistics.} Unless stated otherwise, intervals are 95\% paired bootstrap intervals over test images (10,000 resamples, seeds pooled or averaged within each resample), ``$\pm$'' is the standard deviation over seeds, and TOST uses a margin of $\pm1$\,pt. A result is \emph{descriptive} when no decision rule was registered for it; descriptive differences are reported without claims.
+
+%% ================================================================================================
+\section{Registry of Decision Rules}\label{sec:prereg}
+
+Tables~\ref{tab:prereg1} and~\ref{tab:prereg2} list every test that had a rule registered before it ran, the rule in short form, the outcome and the verdict. Failed rules are reported in the main paper or below and are never re-tested with changed thresholds. The first base-recipe experiments (Table~I, base block) preceded the registry; their comparisons are tested post hoc with the same statistics.
+
+\begin{table*}[!t]
+\caption{Registered rules and outcomes (I): recipes, datasets, concepts and grounding. Source: \src{EXPERIMENTS.md} and the report named in each row.}
+\label{tab:prereg1}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}P{2.9cm}P{5.3cm}P{6.6cm}P{2.3cm}@{}}
+\toprule
+Test (report) & Rule, fixed before the run & Outcome & Verdict \\
+\midrule
+Concept-loss variants, CUB (\src{gonogo\_step1}) & Pass iff the SNN's trained concepts beat a random 112-feature layer at NEC\,=\,5 (CI\,$>0$) and SNN $-$ ResNet-34 + MLP has CI lower bound $>-1$\,pt & $\lambda_c=3$, five seeds: concepts $+3.14$ \ci{+2.44}{+3.87}; accuracy gap $+0.36$ \ci{-0.71}{+1.41} (57.65 vs.\ 57.29\%). Base: $-0.89$ \ci{-1.55}{-0.22} & $\lambda_c=3$ pass; base fails \\
+Attention readout, CUB (\src{gonogo\_step2}) & Pass iff attention gain CI\,$>0$, concepts beat random-112, and SNN $-$ ANN CI\,$>-1$ & Gain $+3.51$ \ci{+2.68}{+4.35}; concepts $+5.46$ \ci{+4.79}{+6.14}; SNN $-$ ANN $+0.87$ \ci{-0.10}{+1.85} & Pass \\
+Anytime CBM, gate G1 (\src{anytime}) & Per-step-trained model: $t=2$ within 2\,pt of $t=4$; early exit with $\le0.5$\,pt loss at $\le3.0$ mean steps; $t=4$ within 1\,pt of 58.60\% & $t2-t4=-6.01$; exit loss $+0.28$\,pt at 3.49 steps; $t=4$: 58.07\% & Fail; method dropped \\
+Ten seeds, CUB improved (\src{seeds10}) & S1 ``equivalent within $\pm1$'' iff 90\% CI inside $(-1,1)$; S2 ``SNN more accurate'' iff 95\% CI\,$>0$ and $\ge8/10$ seeds; S3 ``ResNet-50 more accurate'' iff upper bound\,$<0$; hierarchical bootstrap & SNN $-$ ResNet-34: $+0.60$ \ci{-0.45}{+1.70}, 90\% \ci{-0.28}{+1.51}, 8/10 seeds; SNN $-$ ResNet-50: $-2.10$ \ci{-3.15}{-1.05}, 0/10 & S1 no; S2 no; S3 yes \\
+AwA2 base recipe (\src{EXPERIMENTS.md}, T2.3) & Equivalence by TOST at $\pm1$\,pt & Five seeds, Tesla T4: $+0.30$ \ci{-0.45}{+1.05} & Equivalent \\
+AwA2 gate G2 (T2.4) & (a) SNN $-$ ResNet-34 (improved) CI lower bound $>-1$ or estimate $\ge0$; (b) NEC-5 trained minus 85 random directions CI\,$>0$ & (a) $+0.19$ \ci{-0.54}{+0.93}; (b) $+1.68$ \ci{+1.31}{+2.06} & Pass \\
+SUN Attribute (\src{sun\_cbm}) & S1 per model: 25\% per-image correction gain CI\,$>0$; S2 accuracy and S3 concept AUC: ``higher''/``lower'' iff CI excludes 0 & Gains $-2.13$, $-1.14$, $-3.78$ (all CIs $<0$); accuracy vs.\ ResNet-34 $+2.63$ \ci{+1.63}{+3.65}, vs.\ ResNet-50 $-5.51$ \ci{-6.54}{-4.46}; AUC vs.\ ResNet-34 $+0.0133$, vs.\ ResNet-50 $+0.0035$ \ci{+0.0002}{+0.0067} & S1 no (all); S2 higher / lower; S3 higher (marginal vs.\ ResNet-50) \\
+Per-image concepts, CUB (\src{perimage}, T4.1--4.2) & Interpretability claim upgraded only if per-image corrections of the image-trained model raise accuracy (CI\,$>0$) & Image-trained SNN: $+1.72$ \ci{+1.21}{+2.22}; class-trained: $+0.41$ \ci{-0.13}{+0.94} & Met (modest; also for ResNet-34) \\
+Concept emergence (\src{perimage}, T4.3) & Insight figure only if attribute groups clearly differ & Share of final above-chance AUC at $t=1$: 71--79\% for all groups & No; supplement \\
+Grounding (\src{grounding}) & G1 per model: own map beats another concept's map and the box center (CI\,$>0$); G2: SNN beats ResNet-34 at native resolution and pooled to $7\times7$ & G1: SNN $+1.8$ / $+10.7$, ResNet-34 $+5.4$ / $+6.6$, ResNet-50 $+6.8$ / $+4.8$; G2: $+4.1$ \ci{+3.4}{+4.8} and $+3.0$ \ci{+2.4}{+3.7} & G1 yes (all); G2 yes \\
+Qualitative gallery (\src{gallery}) & Twelve images, three per outcome group, drawn by a fixed random seed; illustration only & Generated as registered after a concept-name indexing bug was fixed (selection unchanged) & No statistic \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]
+\caption{Registered rules and outcomes (II): reliability and test-time averaging. Source: \src{EXPERIMENTS.md} and the report named in each row.}
+\label{tab:prereg2}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}P{2.9cm}P{5.3cm}P{6.6cm}P{2.3cm}@{}}
+\toprule
+Test (report) & Rule, fixed before the run & Outcome & Verdict \\
+\midrule
+Noise averaging vs.\ TTA, T5.1/T5.5 (\src{tta\_control}) & SNN averaged over 4 noisy passes beats ResNet-34 averaged over 4 augmented copies (CI\,$>0$, every seed) & $-0.19$ \ci{-1.10}{+0.71} & Not met \\
+Temporal uncertainty, T5.3 (\src{stability\_avg}) & A temporal score is claimed only if its AURC is below max-probability's (CI\,$<0$, every seed) & Temporal $+0.0066$ \ci{+0.0041}{+0.0093}; agreement $+0.0290$ \ci{+0.0247}{+0.0335} & Not met \\
+TTA confirmation, T5.6 (\src{tta\_confirm}) & At $k=8$ copies SNN $-$ ResNet-34 CI lower bound $>0$, pooled and for each of five seeds, in two independent copy sets & Set A $+3.35$ \ci{+2.47}{+4.24}, set B $+3.36$ \ci{+2.46}{+4.22}; every per-seed lower bound $>0$ & Pass (CUB only) \\
+Noise dose--response, T5.7 (\src{noise\_dose}) & Figure if SNN and ResNet-34 CIs separate and curves are monotone within 1\,pt & Separated at every $\epsilon\ge10^{-7}$; monotone & Figure \\
+Cross-precision, T5.8 (\src{precision\_deploy}) & ``Aggregate stable'': $|\Delta$acc$|\le1.0$ for every seed and both modes; ``per-image unstable'': $>10\%$ of classes change; ``calibration does not transfer'': Platt ECE rises $>0.01$ & SNN: largest seed change 1.26\,pt; 31--33\% change; Platt ECE $\le0.0179$. ResNet-34: stable, $\le0.1\%$ & SNN not aggregate stable, per-image unstable, calibration transfers \\
+TTA mechanism, T5.10 (\src{tta\_mechanism}) & Claim iff $\rho_{\mathrm{SNN}}(u,g)$ lower bound $>0$ and $\rho_{\mathrm{SNN}}-\rho_{\mathrm{ResNet}}$ lower bound $>0$ & $\rho_{\mathrm{SNN}}=+0.107$ \ci{+0.092}{+0.123}; difference $+0.004$ \ci{-0.017}{+0.024} & No mechanism claim \\
+Ten-crop TTA, T5.11 (\src{tta\_tencrop}) & SNN $-$ ResNet-34 at ten crops: lower bound $>0$, pooled and per seed & $+3.34$ \ci{+2.45}{+4.20}; per-seed lower bounds 1.61--2.73 & Pass \\
+AwA2 TTA, T2.5 & As T5.6, eight copies, two sets & A $+0.68$ \ci{+0.06}{+1.29}, B $+0.70$ \ci{+0.04}{+1.33}; per-seed bound $>0$ for 1 of 5 seeds in each set & Not met \\
+AwA2 noise, T2.7 & Replicated iff CIs separate at every $\epsilon\ge10^{-7}$ and curves monotone within 1\,pt & SNN 11.7\% vs.\ 0.0\% at $10^{-6}$; separated from $10^{-7}$ & Replicated \\
+Layer divergence, R3-A (\src{layer\_chaos}) & ``Grows with depth'' iff Spearman $\ge0.8$; ``fp32 modes equally far from fp64 as from each other'' iff all ratios $\le2$ at the last layer & GPU: $\rho=0.682$, ratios 1.00 / 1.87 / 1.00. CPU (thread count instead of TF32): $\rho=0.681$, factor 3.8 & Depth: no (both); equidistance: GPU yes, CPU no \\
+Noise-augmented head, R3-B (\src{noise\_aug}) & Method claim iff noise flips and precision changes both fall by $\ge30\%$ (relative, CI excludes 0) and accuracy is non-inferior (bound $>-0.5$) & Reductions 4\% and 4\%; accuracy $+0.81$ \ci{+0.47}{+1.16} & No method claim \\
+Another GPU, R3-C (\src{cross\_hardware}) & As R3-B (b) with laptop vs.\ Tesla T4 features & 31.8\% $\to$ 30.7\% changed, relative 3\%; T4 accuracy $+0.52$ \ci{+0.16}{+0.87} & Not met \\
+Confidence bins, R3-E (\src{confidence\_bins}) & Sentence iff lowest-bin change rate $\ge3\times$ the top bin with separate CIs and rates non-increasing (2\,pt tolerance) & Ratios 15.0, 16.6 and 20.8 for TF32 off, TF32 on and noise & Allowed for all three \\
+Larger SNNs, R3-D & Registered (``instability persists across sizes'', ``larger SNNs close the gap to ResNet-50'') & Not run (tooling tested on a CPU only) & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+%% ================================================================================================
+\section{Data, Models and Compute}\label{sec:data}
+
+\textbf{Datasets.} Table~\ref{tab:data} summarizes the three datasets. CUB uses the 112 attributes and the class-level majority vote of Koh \emph{et al.}~\cite{koh2020concept}; its per-image annotations (with a visibility flag) serve for evaluation and for the per-image training variant. The AwA2 subset keeps at most 300 images per class (smallest classes: mole 100, blue whale 174). SUN Attribute marks an attribute present when at least two of three annotators voted for it; the per-category split uses a fixed random seed.
+
+\begin{table}[!t]
+\caption{Datasets as used. Views: precomputed augmented views per training image.}
+\label{tab:data}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & CUB-200-2011 & AwA2 (subset) & SUN Attribute \\
+\midrule
+Classes & 200 species & 50 animals & 717 scenes \\
+Attributes & 112 & 85 & 102 \\
+Concept labels & class-level & class-level & per image \\
+Train / held-out / test & 5,095 / 899 / 5,794 & 7,815 / 1,420 / 4,974 & 8,604 / 1,434 / 4,302 \\
+Views & 8 & 4 & 4 \\
+GPU & RTX 3050 (laptop) & Tesla T4 & RTX 3050 (laptop) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Spike readout check.} A patched LIF step records the spikes of the tapped layer \texttt{layers.2.6.down.0}; on 32 test images all $3.85\times10^7$ recorded spike values equal those of the native SpikingJelly neuron. Computing the stateless stem once for the four time steps changes nothing: on all 5,794 test images 0 of $6.98\times10^9$ tap spikes and 0 predictions differ (\src{energy\_audit\_v2}).
+
+\textbf{Trainable parameters.} On CUB (\src{energy\_audit\_v2}): SNN + GRU 1,967,288; ResNet-18/34 + MLP 1,967,593; ResNet-50 + MLP 1,966,682; ResNet-18/34 linear 80,056; ResNet-50 linear 252,088. The attention readout adds 12,296 parameters to the SNN and 4,104 to ResNet-34 + MLP. On AwA2 the SNN + GRU has 1,907,489 and ResNet-34 + MLP 1,907,767 parameters.
+
+\textbf{Training and selection.} Training views use a random resized crop (scale 0.7--1.0), horizontal flip and color jitter (0.3/0.3/0.2); held-out and test images are only resized to $224\times224$. AdamW (learning rate $10^{-3}$, weight decay $10^{-4}$), batch size 32, 50 epochs with a cosine schedule, gradient clipping at 5 and concept dropout 0.25. The epoch with the best held-out class accuracy is kept; selection by held-out concept AUC gives the same conclusions for all decoder models (\src{equivalence\_5seed}, \src{timesteps}).
+
+\textbf{Compute.} CUB and SUN ran on an NVIDIA RTX 3050 6\,GB laptop GPU (PyTorch 2.6.0, CUDA 12.4); AwA2 and the cross-GPU features on a Kaggle Tesla T4. Extracting features on the T4 ran at 50--52 images/s for the SNN and 630--754 images/s for ResNet-34; on the laptop the full spiking CBM takes 24.0\,ms per image (dense GPU execution, not an energy measurement). Training the 15 new models of the ten-seed study took 31.7\,min, the SUN feature cache 33\,min and its 15 models about 40\,min; the TTA confirmation took 180\,min, the ten-crop test 27\,min and the grounding test 7.3\,min.
+
+%% ================================================================================================
+\section{CUB, Base Recipe}\label{sec:base}
+
+\textbf{Paired comparisons.} Table~\ref{tab:paired} gives the paired differences behind Table~I. McNemar $p$ for SNN vs.\ ResNet-34 + MLP is 0.61, 0.73 and 0.20 on the three seeds; equivalence within $\pm1$\,pt is not established with three seeds (TOST $p=0.054$; the 90\% interval supports a margin of 1.02\,pt over images and 1.32\,pt over seeds). The SNN beats ResNet-18 + MLP with McNemar $p\le0.007$ on every seed. Without augmentation the decoder models overfit (SNN + GRU 48.03\%, ResNet-34 + MLP 55.25\%) while linear heads barely change, which made the ANNs look 5--10\,pt better in our earliest runs.
+
+\begin{table}[!t]
+\caption{Paired differences, base recipe (three seeds pooled). Accuracy in points; AUC and ECE raw. All AUC and ECE intervals exclude zero and are narrower than $\pm0.0021$. Source: first study.}
+\label{tab:paired}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Comparison & $\Delta$Acc [95\% CI] & $\Delta$AUC & $\Delta$ECE \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{SNN + GRU minus ANN control}}\\
+\quad ResNet-34 + MLP & $-0.10$ \ci{-1.20}{+1.01} & $-0.0150$ & $+0.0195$ \\
+\quad ResNet-18 + MLP & $+2.36$ \ci{+1.24}{+3.46} & $-0.0049$ & $+0.0045$ \\
+\quad ResNet-34, linear & $-0.47$ \ci{-1.64}{+0.68} & $+0.0604$ & $-0.0408$ \\
+\quad ResNet-50, linear & $-3.90$ \ci{-5.11}{-2.73} & $+0.0442$ & $-0.0255$ \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{SNN + GRU minus SNN ablation}}\\
+\quad time-shuffled GRU & $+1.14$ \ci{+0.61}{+1.66} & $+0.0032$ & $-0.0028$ \\
+\quad \quad live augmentation & $+0.99$ \ci{+0.49}{+1.50} & $+0.0031$ & $-0.0038$ \\
+\quad time-averaged MLP & $+2.13$ \ci{+1.35}{+2.91} & $+0.0399$ & $-0.0259$ \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Fewer time steps (GRU retrained) minus $T=4$}}\\
+\quad $T=3$ & $-2.34$ \ci{-3.01}{-1.66} & $-0.0136$ & $+0.0079$ \\
+\quad $T=2$ & $-7.61$ \ci{-8.53}{-6.67} & $-0.0408$ & $+0.0252$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Five seeds.} Table~\ref{tab:equiv5} repeats the equivalence test with seeds 3 and 4 added (same recipe and views). Over seeds the gap is inside $\pm1$\,pt; over test images it misses narrowly with class-accuracy selection and holds with concept-AUC selection, so the main paper claims only that no difference was detected.
+
+\begin{table}[!t]
+\caption{SNN + GRU minus ResNet-34 + MLP, base recipe: equivalence within $\pm1$\,pt by TOST over test images (bootstrap) and over seeds ($t$-test), and the smallest margin each supports. TOST $p$ with five seeds: 0.052 / 0.015 (class-accuracy selection), 0.038 / 0.015 (concept-AUC selection). Source: \src{equivalence\_5seed}.}
+\label{tab:equiv5}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Selection & Seeds & Gap [95\% CI] & \makecell{Equivalent?\\images / seeds} & \makecell{Margin (pt)\\images / seeds} \\
+\midrule
+class acc. & 0--2 & $-0.10$ \ci{-1.20}{+1.01} & no / no & 1.02 / 1.32 \\
+class acc. & 0--4 & $+0.12$ \ci{-0.92}{+1.17} & no / yes & 1.01 / 0.69 \\
+concept AUC & 0--2 & $+0.09$ \ci{-1.04}{+1.22} & no / no & 1.04 / 1.37 \\
+concept AUC & 0--4 & $-0.05$ \ci{-1.10}{+1.01} & yes / yes & 0.93 / 0.66 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Live augmentation.} With a fresh random view in every epoch instead of eight cached views, reading the steps in order still beats the time-shuffled GRU by 0.99\,pt \ci{+0.49}{+1.50} (60.06\% vs.\ 59.07\%; McNemar $p=0.026$, 0.026 and 0.008). ResNet-34 + MLP trained with the same live views reaches 58.08\% (seeds 56.01, 58.73, 59.51; 58.69\% with cached views), so the SNN leads by 1.98\,pt \ci{+0.86}{+3.08} under live augmentation (\src{live\_aug\_ann}); with concept-AUC selection the lead is 1.02\,pt \ci{-0.08}{+2.13}. Live augmentation therefore does not favor the ANN.
+
+\textbf{Time steps.} Table~\ref{tab:steps} lists the GRU retrained on the first $t$ steps of the frozen backbone. Fewer steps cost accuracy, concept AUC and raw calibration; only the Platt-calibrated ECE stays within $\pm0.01$.
+
+\begin{table}[!t]
+\caption{Fewer time steps (GRU retrained, three seeds, class-accuracy selection). Source: \src{timesteps}.}
+\label{tab:steps}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$T$ & Accuracy & Concept AUC & ECE raw & ECE Platt \\
+\midrule
+4 & 58.60 $\pm$ 0.20 & 0.9174 & 0.0803 & 0.0177 \\
+3 & 56.26 $\pm$ 0.50 & 0.9038 & 0.0882 & 0.0189 \\
+2 & 50.99 $\pm$ 0.23 & 0.8766 & 0.1055 & 0.0201 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Anytime decoder (negative result).} A causal GRU trained with a loss at every step could stop early on easy images. Table~\ref{tab:anytime} shows why the registered gate G1 failed: the frozen backbone was pretrained at $T=4$, so its early-step features are weak. One anytime model matches the separately trained $T=2$ and $T=3$ decoders within about 1\,pt (52.06 vs.\ 50.99\%; 56.55 vs.\ 56.26\%) without losing $T=4$ accuracy, an observation that is not a gate pass.
+
+\begin{table}[!t]
+\caption{Anytime decoder: test accuracy after $t$ steps (three seeds) and early exit with the threshold chosen on held-out images. Source: \src{anytime}.}
+\label{tab:anytime}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Step weights & $t=1$ & $t=2$ & $t=3$ & $t=4$ & \makecell{Exit (max-prob)\\acc.\,/\,steps} \\
+\midrule
+final only (0,0,0,1) & 3.38 & 30.93 & 53.00 & 58.60 & 57.63 / 3.52 \\
+uniform (1,1,1,1) & 32.51 & 52.06 & 56.55 & 58.07 & 57.79 / 3.49 \\
+increasing (1,2,3,4) & 29.42 & 51.90 & 57.44 & 58.97 & 58.60 / 3.36 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figs/base_calib_interv_nec.pdf}
+\caption{Base recipe (main models). (a) Reliability of the SNN's concept probabilities (seed 0, all 112 concepts $\times$ 5,794 test images pooled); raw scores over-predict presence, per-concept Platt scaling removes most of the gap; ECE is the mean over concepts. (b) Accuracy when a fraction of the head's concept inputs is replaced by \emph{class-level} true values, head retrained on raw or calibrated concepts (three seeds). (c) Sparse elastic-net final layer at a controlled number of effective concepts per class (VLG-CBM protocol); ``random CBL'': 512 random features instead of the trained concept layer.}
+\label{fig:basecalib}
+\end{figure*}
+
+%% ================================================================================================
+\section{Improved Recipe}\label{sec:improved}
+
+\textbf{Motivation.} Under VLG-CBM's sparse-layer protocol~\cite{srivastava2024vlgcbm} the base-recipe concepts lose to random features (Table~\ref{tab:nec}). True class-level attributes reach 100\% at NEC\,=\,5 (56.3\% with 10\% of the labels flipped), so the attribute set is not the limit; the base SNN concepts get 12.5\% of the binary decisions wrong because the class term dominates the joint loss. Six variants were therefore trained (Table~\ref{tab:lambda}) and judged by the rule in Table~\ref{tab:prereg1}; only $\lambda_c=3$ met both conditions. On two new seeds its concept advantage held but was smaller ($+1.90$ \ci{+0.96}{+2.81}).
+
+\begin{table}[!t]
+\caption{Sparse final layer (VLG-CBM protocol): accuracy at NEC\,=\,5 and averaged over NEC 5--30 (three seeds). Top: reported by VLG-CBM with a ResNet-18 fine-tuned on CUB, not like-for-like. Random ($n$): $n$ random features. Source: \src{nec\_sparse}.}
+\label{tab:nec}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Concept layer & ANEC-5 & ANEC-avg & Dense head \\
+\midrule
+VLG-CBM (reported) & 75.79 & 75.82 & -- \\
+LF-CBM (reported) & 53.51 & 69.11 & -- \\
+Random baseline (reported) & 68.91 & 73.44 & -- \\
+\midrule
+SNN + GRU & 42.52 $\pm$ 0.74 & 55.58 $\pm$ 0.06 & 58.60 \\
+SNN + GRU, random (512) & 44.25 $\pm$ 1.59 & 55.87 $\pm$ 0.65 & -- \\
+SNN + GRU, random (112) & 43.91 $\pm$ 0.56 & -- & -- \\
+ResNet-34 + MLP & 44.82 $\pm$ 0.95 & 54.50 $\pm$ 0.35 & 58.69 \\
+ResNet-34 + MLP, random (512) & 48.56 $\pm$ 1.43 & 55.73 $\pm$ 0.25 & -- \\
+ResNet-34 + MLP, random (112) & 47.78 $\pm$ 0.63 & -- & -- \\
+ResNet-18 + MLP & 41.43 $\pm$ 1.23 & 52.66 $\pm$ 0.51 & 56.24 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\caption{Concept-loss variants (three seeds; last row five seeds). Gap: trained concepts minus random-112 at NEC\,=\,5. Err.: wrong binary concept decisions of the SNN (\%). Seq.: sequential CBM; pw: rare-concept weighting. Source: first study, \src{gonogo\_step2}.}
+\label{tab:lambda}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Variant & \makecell{SNN\\acc.} & \makecell{ANN\\acc.} & \makecell{SNN\\$-$\,ANN} & Err. & \makecell{Gap\\SNN} & \makecell{Gap\\ANN} \\
+\midrule
+$\lambda_c=1$ (base) & 58.60 & 58.69 & $-0.10$ & 12.5 & $-1.39$ & $-2.96$ \\
+$\lambda_c=2$ & 57.31 & 58.05 & $-0.74$ & 10.3 & $+1.05$ & $+0.13$ \\
+$\lambda_c=3$ & 57.70 & 57.04 & $+0.66$ & 8.8 & $+3.97$ & $+4.02$ \\
+$\lambda_c=5$ & 55.62 & 56.90 & $-1.28$ & 8.5 & $+4.20$ & $+5.78$ \\
+$\lambda_c=20$ & 54.73 & 56.47 & $-1.74$ & 8.0 & $+4.68$ & $+6.01$ \\
+$\lambda_c=5$, pw & 55.65 & 57.56 & $-1.91$ & 9.3 & $+5.76$ & $+6.81$ \\
+Seq. & 53.80 & 55.68 & $-1.88$ & 7.8 & $+5.22$ & $+5.76$ \\
+\midrule
+$\lambda_c=3$ + attention & 61.16 & 60.29 & $+0.87$ & 7.2 & $+5.46$ & $+2.83$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Attention $\times$ $\lambda_c$.} Table~\ref{tab:ablation} crosses the readout with the concept-loss weight (three seeds). Attention raises SNN accuracy by 3.2--5.2\,pt at every $\lambda_c$, while $\lambda_c$ mainly controls concept fidelity: the NEC-5 gap to random-112 rises from $-1.39$ ($\lambda_c=1$) to $+4.20$ ($\lambda_c=5$) with mean pooling and from $+1.06$ to $+7.76$ with attention. The interaction (attention gain at $\lambda_c=3$ minus at $\lambda_c=1$) is $+0.74$ \ci{-0.09}{+1.56} for the SNN and $+0.72$ \ci{-0.12}{+1.56} for ResNet-34 + MLP. With attention the SNN is ahead of ResNet-34 + MLP in every cell of the three-seed grid ($+0.68$ to $+1.46$\,pt), but the registered five-seed and ten-seed comparisons are inconclusive (main paper, Table~II).
+
+\begin{table}[!t]
+\caption{Readout $\times$ concept-loss weight (three seeds). Acc.\ in \%; Gap: NEC-5 trained minus random-112 in points [95\% CI]. Source: \src{ablation\_att\_lambda}.}
+\label{tab:ablation}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{Mean pooling} & \multicolumn{2}{c}{Attention} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Model & $\lambda_c$ & Acc. & Gap & Acc. & Gap \\
+\midrule
+SNN & 1 & 58.60 & $-1.39$ \ci{-2.18}{-0.60} & 61.84 & $+1.06$ \ci{+0.30}{+1.80} \\
+ & 2 & 57.31 & $+1.05$ \ci{+0.25}{+1.86} & 61.60 & $+3.59$ \ci{+2.80}{+4.38} \\
+ & 3 & 57.70 & $+3.97$ \ci{+3.15}{+4.83} & 61.68 & $+4.80$ \ci{+4.01}{+5.60} \\
+ & 5 & 55.62 & $+4.20$ \ci{+3.39}{+5.05} & 60.78 & $+7.76$ \ci{+6.95}{+8.54} \\
+\midrule
+ResNet-34 & 1 & 58.69 & $-2.96$ \ci{-3.73}{-2.21} & 61.16 & $-3.46$ \ci{-4.19}{-2.74} \\
++ MLP & 2 & 58.05 & $+0.13$ \ci{-0.64}{+0.89} & 60.89 & $+1.86$ \ci{+1.15}{+2.58} \\
+ & 3 & 57.04 & $+4.02$ \ci{+3.27}{+4.78} & 60.23 & $+3.52$ \ci{+2.83}{+4.22} \\
+ & 5 & 56.90 & $+5.78$ \ci{+5.01}{+6.55} & 59.50 & $+3.83$ \ci{+3.15}{+4.52} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Other analyses of the improved models.} With a head retrained on calibrated concepts (five seeds, \src{improved\_analyses}), correcting 25\% of the concepts with class-level values gives 80.87\% for the SNN (raw head 76.33\%) and 78.90\% for ResNet-34 + MLP (73.85\%), 1.97\,pt \ci{+1.27}{+2.68} in favor of the SNN. Under the sparse head the trained concepts lead random-112 at every NEC: ANEC-5 53.51 vs.\ 48.04\% and ANEC-avg 60.38 vs.\ 58.38\% (ResNet-34 + MLP: 54.71 vs.\ 51.88\% and 58.52 vs.\ 57.46\%). At the measured tap spike density of 1.9\%, the attention readout costs 0.25\,$\mu$J per image (210,352 ACs and 12,544 MACs), so the compute ratio to ResNet-34 + MLP stays 5.66$\times$.
+
+\textbf{Ten seeds.} Table~\ref{tab:seeds10} lists every seed of the improved models. Seeds 0--4 and 5--9 agree (SNN 61.16 and 61.25\%); the SNN leads ResNet-34 + MLP in 8 of 10 seeds and trails ResNet-50 in all ten.
+
+\begin{table}[!t]
+\caption{Improved recipe, ten seeds: test accuracy (\%) per seed and concept AUC. Source: \src{seeds10}.}
+\label{tab:seeds10}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & Seeds 0--4 & Seeds 5--9 & Mean $\pm$ s.d. & AUC \\
+\midrule
+SNN + GRU & \makecell[l]{61.79, 61.60, 61.67,\\60.65, 60.11} & \makecell[l]{61.20, 61.18, 61.68,\\61.25, 60.93} & 61.21 $\pm$ 0.53 & 0.9552 \\[6pt]
+ResNet-34 + MLP & \makecell[l]{61.08, 59.18, 60.42,\\60.34, 60.42} & \makecell[l]{60.86, 60.49, 61.29,\\61.43, 60.51} & 60.60 $\pm$ 0.63 & 0.9555 \\[6pt]
+ResNet-50, linear & \makecell[l]{64.10, 63.58, 63.20,\\64.03, 63.15} & \makecell[l]{63.36, 63.70, 62.81,\\62.51, 62.62} & 63.31 $\pm$ 0.56 & 0.9291 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{ResNet-50 with the improved recipe.} The recipe raises the linear ResNet-50 from 62.50\% (seeds 0--2) to 63.61\% (seeds 0--4), a paired gain of $+1.13$ \ci{+0.29}{+1.98} on seeds 0--2; its concept AUC is 0.9288 and its per-concept ECE falls from 0.0434 to 0.0147. Its trained concepts beat random-112 by 23.50\,pt \ci{+22.61}{+24.40} at NEC\,=\,5 (46.21 vs.\ 22.71\%). ResNet-50 keeps its linear head and is therefore not capacity-matched (\src{resnet50\_improved}).
+
+%% ================================================================================================
+\section{Calibration}\label{sec:calib}
+
+\textbf{Concepts.} Table~\ref{tab:conceptcal} summarizes the distribution of per-concept ECE before and after Platt scaling. Calibration holds per concept, not only on average: after scaling the 90th percentile and the worst concept of the base SNN reach 0.025 and 0.032, and the 36 rare concepts (training prevalence below 10\%) fall from 0.093 to 0.019. Platt scaling leaves AUC unchanged (largest change $2\times10^{-6}$). A single global Platt map reaches only 0.043 (base SNN), so per-concept parameters are needed. The held-out images that selected the epoch (by class accuracy) also fit Platt (on concept labels); fitting on either half of them gives 0.023 and 0.026 instead of 0.018, so the fit benefits from all 899 images but does not depend on reusing them.
+
+\begin{table*}[!t]
+\caption{Concept calibration on the CUB test set: per-concept 15-bin ECE (mean, 90th percentile, worst concept), pooled ECE over all concept--image pairs, Brier score, the 36 rare concepts (training prevalence below 10\%), and Platt fitted on either half of the 899 held-out images. Base: three seeds; improved: five seeds. Source: \src{concept\_evidence}.}
+\label{tab:conceptcal}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Model & \makecell{Raw ECE\\mean / p90 / max} & \makecell{Platt ECE\\mean / p90 / max} & \makecell{Pooled ECE\\raw $\to$ Platt} & \makecell{Brier\\raw $\to$ Platt} & \makecell{Rare concepts\\ECE raw $\to$ Platt} & \makecell{Platt fitted on\\half A / half B / all} \\
+\midrule
+SNN + GRU, base & 0.0803 / 0.1089 / 0.1397 & 0.0177 / 0.0249 / 0.0316 & 0.0709 $\to$ 0.0105 & 0.0915 $\to$ 0.0716 & 0.0925 $\to$ 0.0191 & 0.0231 / 0.0258 / 0.0177 \\
+ResNet-34 + MLP, base & 0.0608 / 0.0833 / 0.1052 & 0.0168 / 0.0230 / 0.0355 & 0.0530 $\to$ 0.0096 & 0.0741 $\to$ 0.0624 & 0.0635 $\to$ 0.0167 & 0.0202 / 0.0230 / 0.0168 \\
+SNN + GRU, improved & 0.0441 / 0.0792 / 0.1112 & 0.0124 / 0.0184 / 0.0267 & 0.0416 $\to$ 0.0034 & 0.0577 $\to$ 0.0520 & 0.0241 $\to$ 0.0101 & 0.0140 / 0.0143 / 0.0124 \\
+ResNet-34 + MLP, improved & 0.0407 / 0.0726 / 0.1005 & 0.0143 / 0.0206 / 0.0303 & 0.0371 $\to$ 0.0077 & 0.0552 $\to$ 0.0503 & 0.0238 $\to$ 0.0115 & 0.0168 / 0.0156 / 0.0143 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Classes.} Table~\ref{tab:classcal} extends Fig.~2a. Without post-hoc scaling the SNN's mean confidence is within 0.8\,pt of its accuracy; ResNet-34 + MLP is over-confident and ResNet-50 strongly under-confident. Temperature scaling (fitted on held-out negative log-likelihood) helps ResNet-50 most. No significance test was registered for these numbers.
+
+\begin{table}[!t]
+\caption{Class calibration, improved recipe, ten seeds (mean). Conf.: mean top-class probability (\%). $T$: fitted temperature. Source: \src{reliability}.}
+\label{tab:classcal}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Model & Acc. & Conf. & ECE raw $\to$ $T$ & Brier raw $\to$ $T$ & NLL raw $\to$ $T$ & $T$ \\
+\midrule
+SNN + GRU & 61.21 & 61.99 & .023 $\to$ .020 & .512 $\to$ .512 & 1.54 $\to$ 1.54 & 1.04 \\
+ResNet-34 + MLP & 60.60 & 65.30 & .050 $\to$ .019 & .522 $\to$ .518 & 1.62 $\to$ 1.61 & 1.11 \\
+ResNet-50 & 63.31 & 48.54 & .148 $\to$ .033 & .518 $\to$ .487 & 1.44 $\to$ 1.35 & 0.77 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Transfer of calibration.} Platt parameters fitted at the default floating-point mode keep their quality when the backbone is rerun with TF32 off or on (base SNN 0.0177 $\to$ 0.0179 / 0.0177; improved 0.0124 $\to$ 0.0122 / 0.0123; \src{precision\_deploy}). Averaging eight augmented copies of a test image improves raw concept scores (AUC 0.9574 $\to$ 0.9724, raw ECE 0.0427 $\to$ 0.0157 for the improved SNN), but the Platt parameters fitted on single copies no longer fit them (0.0126 $\to$ 0.0306; ResNet-34 + MLP 0.0153 $\to$ 0.0309; \src{tta\_mechanism}): calibration must be refitted if test-time averaging is used.
+
+%% ================================================================================================
+\section{What the Concepts Mean}\label{sec:meaning}
+
+\textbf{Per-image validity.} Table~\ref{tab:validity} compares the concepts with CUB's per-image annotations (visible entries). The species vector itself agrees with these annotations on 81.67\% of the pairs, so the annotations are noisy; where they disagree with the species vector (105,805 pairs), all models mostly predict the species' value. The improved recipe brings the SNN's per-image concept accuracy level with ResNet-34 + MLP ($+0.03$\,pt \ci{-0.06}{+0.12}), after a deficit of $-1.01$\,pt \ci{-1.13}{-0.90} with the base recipe.
+
+\begin{table}[!t]
+\caption{Concepts against CUB's per-image annotations (visible pairs). Follows photo: share of disagreeing pairs where the model predicts the photo's value. Source: \src{concept\_evidence}.}
+\label{tab:validity}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model & AUC & Concept acc.\ (\%) & Follows photo (\%) \\
+\midrule
+SNN, base & 0.7443 & 77.82 & 22.92 \\
+ResNet-34 + MLP, base & 0.7269 & 78.84 & 18.43 \\
+SNN, improved & 0.7553 & 80.55 & 16.04 \\
+ResNet-34 + MLP, improved & 0.7368 & 80.52 & 15.16 \\
+Species vector (reference) & -- & 81.67 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Corrections.} Table~\ref{tab:corr} contrasts corrections with class-level and per-image values. With class-level values every corrected concept also reveals part of the species (each species has its own 112-concept vector), so accuracy climbs towards 100\%; with per-image values it barely moves and falls at 50\%. Two protocols give the same picture: correcting a random share of \emph{all} concepts (own head, \src{concept\_evidence}) and correcting only concepts annotated as visible (\src{perimage}, the protocol of the main paper). With heads retrained on class-level concepts (Fig.~\ref{fig:basecalib}b), correcting 25\% raises accuracy from 75.37\% to 81.69\% when the head reads calibrated instead of raw concepts ($+6.32$ \ci{+6.04}{+6.59}; ResNet-34 + MLP $+5.80$), and calibration costs no accuracy without corrections ($-0.12$ \ci{-0.45}{+0.21}). Feeding calibrated concepts to the jointly trained head without retraining costs 1.8\,pt, so calibration should be display-only unless the head is retrained.
+
+\begin{table}[!t]
+\caption{Accuracy (\%) after correcting a share of the concepts with class-level (cls) or per-image (img) values. Top: own head, any concept (base, three seeds; \src{concept\_evidence}). Bottom: visible concepts only, including models trained on per-image labels (three seeds; \src{perimage}).}
+\label{tab:corr}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & None & 10\% cls / img & 25\% cls / img & 50\% cls / img \\
+\midrule
+SNN, base & 58.60 & 66.11 / 59.19 & 75.90 / 58.43 & 92.35 / 53.47 \\
+ResNet-34 + MLP, base & 58.69 & 64.70 / 59.44 & 72.92 / 59.43 & 90.89 / 55.03 \\
+SNN, improved & 61.16 & 67.08 / 61.52 & 76.12 / 60.97 & 93.74 / 55.49 \\
+ResNet-34 + MLP, impr. & 60.29 & 65.39 / 60.77 & 73.53 / 60.55 & 92.74 / 56.12 \\
+\midrule
+SNN, class-trained & 58.60 & 65.82 / 59.29 & 77.06 / 59.00 & 91.70 / 53.67 \\
+SNN, image-trained & 59.66 & 62.60 / 60.61 & 67.17 / 61.38 & 74.19 / 58.89 \\
+ResNet-34, class-trained & 58.69 & 64.35 / 59.26 & 74.27 / 59.26 & 90.26 / 54.62 \\
+ResNet-34, image-trained & 58.18 & 60.66 / 59.02 & 64.77 / 59.85 & 71.14 / 58.70 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Faithfulness and leakage.} Table~\ref{tab:faith} shows that the class follows the concepts named as most important: deleting the top-contributing concepts changes the class far more often than deleting random ones, and replacing all concepts by another species' vector yields that species for 95--99\% of images. Thresholding the concepts at 0.5 costs 2.4\,pt with the trained head and 2.7\,pt with a retrained head for the base SNN (ResNet-34 + MLP: 1.8 and 2.2\,pt), so leakage through soft scores is small on CUB. On SUN, where hard per-image corrections lower accuracy, the raw concept probabilities over-predict presence about threefold (seed 0: mean probability 0.21 against a label prevalence of 0.066; 0.18 where the label is 0 and 0.70 where it is 1), which is consistent with, but does not test, leakage there.
+
+\begin{table}[!t]
+\caption{Faithfulness on CUB: class changed (\%) after deleting the top-$k$ or $k$ random concepts, hard-concept accuracy and counterfactual success. Source: \src{concept\_evidence}.}
+\label{tab:faith}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & \makecell{Top-1 /\\rand.-1} & \makecell{Top-3 /\\rand.-3} & \makecell{Top-5 /\\rand.-5} & \makecell{Hard, own /\\retrained} & \makecell{Counter-\\factual} \\
+\midrule
+SNN, base & 32.8 / 2.1 & 64.7 / 5.1 & 81.2 / 7.3 & 56.17 / 55.86 & 96.4 \\
+ResNet-34, base & 25.9 / 1.5 & 52.7 / 3.9 & 69.0 / 5.4 & 56.86 / 56.53 & 95.5 \\
+SNN, improved & 28.6 / 1.3 & 56.9 / 3.2 & 74.3 / 5.3 & 59.53 / 59.45 & 99.0 \\
+ResNet-34, impr. & 24.8 / 1.2 & 49.8 / 3.3 & 66.4 / 4.7 & 58.97 / 58.96 & 98.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Concept emergence over time.} Linear probes on the cumulative spike rate after $t$ steps (Fig.~\ref{fig:emerge}) show that most concept information is present after one or two steps: at $t=1$ the four attribute groups already reach 71--79\% of their final above-chance AUC, and 89--92\% at $t=2$. The groups do not differ clearly, so, as registered, this is reported only here.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_emergence.pdf}
+\caption{Concept emergence: test AUC of linear probes on the spike rate accumulated over the first $t$ steps, by CUB attribute group (color 82, shape 9, pattern 16, size/length 5 attributes). Source: \src{perimage}.}
+\label{fig:emerge}
+\end{figure}
+
+%% ================================================================================================
+\section{Visual Grounding and Examples}\label{sec:ground}
+
+\textbf{Pointing game.} Table~\ref{tab:tau} gives the hit rates at three tolerances and Fig.~\ref{fig:parts} per body part. The SNN's ranking above ResNet-34 and ResNet-50 holds at every tolerance, and pooling its map to the ResNets' $7\times7$ grid costs 0.9--1.5\,pt. Per part, the SNN has the highest rate of the three models for 12 of the 15 part groups (not for back, leg and tail); for wings the box center (72.2\%) is better than every map, and tail concepts are rarely hit by any model.
+
+\begin{table}[!t]
+\caption{Pointing game on 21,552 concept--image pairs (101 concepts, 1,000 CUB test images, improved models, five seeds pooled). Hit rate (\%) at tolerance $\tau\sqrt{wh}$. Source: \src{grounding}.}
+\label{tab:tau}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Map & $\tau=0.1$ & $\tau=0.2$ [95\% CI] & $\tau=0.3$ \\
+\midrule
+SNN + GRU & 10.0 & 29.9 \ci{29.3}{30.6} & 50.1 \\
+\quad pooled to $7\times7$ & 9.1 & 28.9 \ci{28.2}{29.6} & 48.6 \\
+\quad another concept's map & 9.4 & 28.1 \ci{27.5}{28.7} & 47.8 \\
+ResNet-34 + MLP & 8.1 & 25.9 \ci{25.2}{26.5} & 44.6 \\
+\quad another concept's map & 6.3 & 20.5 \ci{19.9}{21.0} & 37.5 \\
+ResNet-50, linear & 7.7 & 24.0 \ci{23.4}{24.7} & 41.2 \\
+\quad another concept's map & 5.3 & 17.2 \ci{16.8}{17.7} & 31.4 \\
+Box center & 4.9 & 19.2 \ci{18.4}{20.0} & 39.3 \\
+Random point in box & 3.7 & 12.7 \ci{12.6}{12.8} & 24.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_grounding_parts.pdf}
+\caption{Pointing-game hit rate per body part ($\tau=0.2$; number of pairs in brackets; parts sorted by the SNN's rate). Source: \src{grounding}.}
+\label{fig:parts}
+\end{figure*}
+
+\textbf{Qualitative gallery.} Twelve test images were drawn by a fixed random seed, three from each outcome group of the seed-0 improved models (both right, only the SNN right, only ResNet-34 right, both wrong). Figs.~\ref{fig:gallery1} and~\ref{fig:gallery2} show one image per group. Across the twelve images, of the 96 top-contributing concepts shown, 45 are present in the photo according to its annotation, 37 absent and 14 not visible; deleting the top-1 concept changed the class in 1 of 12 images and deleting the top-3 in 6 of 12. The examples illustrate the quantitative findings and support no statistic of their own: concepts often follow the predicted species' typical attributes even when the photo's annotation disagrees, and a concept's map does not always sit on the named part.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figs/gallery_ex01.jpg}\\[2pt]
+\includegraphics[width=\textwidth]{figs/gallery_ex05.jpg}
+\caption{Gallery (improved models, seed 0). Top: both models right. Bottom: only the SNN right. Columns: input; SNN attention (eight heads, four steps); SNN gradient $\times$ input map of the SNN's top concept; ResNet-34 attention; ResNet-34 map of the same concept. Below each row: the SNN's eight top-contributing concepts with probability and per-image annotation (\checkmark\ present, $\times$ absent, ? not visible), and the class after deleting the top-1 and top-3 concepts. Source: \src{gallery}.}
+\label{fig:gallery1}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figs/gallery_ex07.jpg}\\[2pt]
+\includegraphics[width=\textwidth]{figs/gallery_ex11.jpg}
+\caption{Gallery, continued. Top: only ResNet-34 right. Bottom: both models wrong. Layout as in Fig.~\ref{fig:gallery1}.}
+\label{fig:gallery2}
+\end{figure*}
+
+%% ================================================================================================
+\section{AwA2 and SUN Attribute}\label{sec:datasets}
+
+\textbf{AwA2.} Table~\ref{tab:awa2} collects the AwA2 results (Tesla T4; \src{EXPERIMENTS.md}). With the base recipe, five seeds, the SNN and ResNet-34 + MLP are equivalent within $\pm1$\,pt; an equal-size time-averaged MLP on the SNN features is as accurate as the GRU ($-0.05$ \ci{-0.47}{+0.38}), so spike order gives no accuracy benefit here, only a concept-AUC advantage of about 0.004 that appears in every seed. The improved recipe passes gate G2 but is 0.7--0.9\,pt less accurate than the base recipe on AwA2 and has a higher raw ECE (0.0219 vs.\ 0.0186); the attention-off controls that would separate the effects of attention and $\lambda_c$ were not run. An earlier three-seed base run on a CPU gave $-0.31$ \ci{-1.11}{+0.47} and the T4 run $+0.31$ on the same three seeds, so run-to-run and machine-to-machine variation is about 0.3\,pt.
+
+\begin{table}[!t]
+\caption{AwA2 (4,974 test images, 50 classes, 85 class-level attributes). Source: \src{EXPERIMENTS.md} (T2.3--T2.7).}
+\label{tab:awa2}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & SNN + GRU & ResNet-34 + MLP & \makecell{SNN time-\\avg.\ MLP} \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Base recipe, five seeds}}\\
+Accuracy (\%) & 88.87 $\pm$ 0.33 & 88.56 $\pm$ 0.32 & 88.91 $\pm$ 0.12 \\
+Concept AUC & 0.9936 & 0.9938 & 0.9892 \\
+ECE raw $\to$ Platt & .0186 $\to$ .0070 & .0165 $\to$ .0071 & .0159 $\to$ .0085 \\
+\multicolumn{4}{@{}l}{\emph{Improved recipe, five seeds}}\\
+Accuracy (\%) & 88.02 $\pm$ 0.34 & 87.82 $\pm$ 0.29 & -- \\
+NEC-5: trained / random & 88.03 / 86.35 & 87.10 / 85.48 & -- \\
+TTA, $k=1/8$ (set A) & 88.83 / 91.16 & 88.05 / 90.48 & -- \\
+TTA, $k=1/8$ (set B) & 88.66 / 91.19 & 88.35 / 90.48 & -- \\
+Noise flips at $10^{-7}$ / $10^{-6}$ (\%) & 2.8 / 11.7 & 0.0 / 0.0 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{SUN Attribute.} Table~\ref{tab:sun} gives all SUN results (\src{sun\_cbm}). Accuracies are low for all models, as expected in advance for 717 classes with 12 training images each. Per-concept Platt scaling works as on CUB, but every model loses accuracy when its concepts are corrected with true per-image labels, more so the larger the corrected share.
+
+\begin{table}[!t]
+\caption{SUN Attribute (4,302 test images, 717 classes, 102 per-image attributes, improved recipe, five seeds). Source: \src{sun\_cbm}.}
+\label{tab:sun}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & SNN + GRU & ResNet-34 + MLP & ResNet-50 \\
+\midrule
+Accuracy (\%) & 31.92 $\pm$ 0.66 & 29.29 $\pm$ 0.90 & 37.43 $\pm$ 0.58 \\
+Concept AUC & 0.8715 & 0.8582 & 0.8680 \\
+Concept ECE raw $\to$ Platt & .148 $\to$ .018 & .146 $\to$ .018 & .143 $\to$ .018 \\
+Class ECE (raw) & 0.031 & 0.047 & 0.050 \\
+Corrected 10 / 25 / 50\% & \makecell{31.27 / 29.79 /\\25.94} & \makecell{28.93 / 28.15 /\\24.72} & \makecell{36.14 / 33.64 /\\27.84} \\
+Gain at 25\% & $-2.13$ & $-1.14$ & $-3.78$ \\
+\quad [95\% CI] & \ci{-2.70}{-1.55} & \ci{-1.64}{-0.65} & \ci{-4.41}{-3.17} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ================================================================================================
+\section{Energy}\label{sec:energy}
+
+\textbf{Compute.} Table~\ref{tab:compute} lists the operation-count energy (45\,nm; 4.6\,pJ per MAC, 0.9\,pJ per AC) of every baseline. The SNN needs 2.978\,mJ with the stem computed once and 4.607\,mJ with the stem recomputed at every step; normalization, residual additions, pooling, activations and neuron updates are not counted on either side, and the AC count assumes hardware that skips zero spikes.
+
+\begin{table}[!t]
+\caption{Compute energy per image and ratio ANN\,/\,SNN (stem once). Source: \src{energy\_audit\_v2}.}
+\label{tab:compute}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model & Backbone GMAC & Energy (mJ) & Ratio \\
+\midrule
+SNN + GRU (ours) & -- & 2.978 & 1 \\
+\quad same architecture, dense ANN & 3.912 & 18.021 & 6.05$\times$ \\
+ResNet-18 + linear / + MLP & 1.814 & 8.343 / 8.351 & 2.80$\times$ \\
+ResNet-34 + linear / + MLP & 3.663 & 16.851 / 16.860 & 5.66$\times$ \\
+ResNet-50 + linear / + MLP & 4.087 & 18.802 / 18.810 & 6.31 / 6.32$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Memory traffic.} Table~\ref{tab:bytes} breaks down the 282.25\,MB the SNN moves per image in the reference scenario (8-bit weights and activations, 1-bit spike maps, 16-bit membrane potentials read and written per neuron and step, stem once, weights read once). The membrane accounts for 60.0\%. The same architecture run densely moves 36.05\,MB and ResNet-34 + MLP 30.4\,MB. Fig.~\ref{fig:energy}a shows how the totals depend on the memory cost per byte.
+
+\begin{table}[!t]
+\caption{SNN memory traffic per image (MB), 8-bit reference scenario. Source: \src{energy\_memory}.}
+\label{tab:bytes}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Item & MB \\
+\midrule
+Weights, read once & 10.17 \\
+Spike operand reads & 5.50 \\
+Multi-bit operand reads (image, attention operands) & 2.66 \\
+Convolution and matrix-product output writes & 44.84 \\
+LIF input read and spike write (unfused) & 47.62 \\
+Membrane read and write, 16-bit & 169.32 \\
+Readout, GRU, concept layer and head & 2.14 \\
+\midrule
+Total & 282.25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.49\textwidth]{figs/base_energy_memory.pdf}\hfill
+\includegraphics[width=0.46\textwidth]{figs/base_acc_energy.pdf}
+\caption{(a) Energy per image as a function of the memory access energy per byte (8-bit reference scenario); the SNN is cheaper than ResNet-34 + MLP below 55.1\,pJ/B and more expensive at DRAM cost. (b) Base-recipe accuracy (three seeds, mean $\pm$ s.d.) against estimated compute energy. Sources: \src{energy\_memory}, \src{energy\_audit\_v2}.}
+\label{fig:energy}
+\end{figure*}
+
+\textbf{One precision for arithmetic and memory.} Table~\ref{tab:precision} recomputes the ratios when arithmetic and memory use the same precision. With 32-bit memory the SNN loses its advantage against ResNet-18 + MLP already at 1\,MB-SRAM cost; with 8-bit arithmetic (0.2\,pJ per multiply; 0.03\,pJ per 8-bit or 0.1\,pJ per 32-bit addition) the break-even falls to 0.9--3.9\,pJ/B (2.9--3.2 against ResNet-34 + MLP), below the cost of any memory large enough to hold the weights.
+
+\begin{table}[!t]
+\caption{Energy ratio ANN\,/\,SNN at one precision ($>1$: the SNN uses less). Columns: compute only, 1\,MB SRAM, DRAM 162.5 and 325\,pJ/B, break-even (pJ/B). Source: \src{energy\_precision}.}
+\label{tab:precision}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.7pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Precision & ANN & Comp. & SRAM & DRAM lo & DRAM hi & B.-even \\
+\midrule
+FP32 + 8-bit mem. & ResNet-34 + MLP & 5.66 & 2.65 & 0.45 & 0.28 & 55.1 \\
+(paper) & ResNet-18 + MLP & 2.80 & 1.32 & 0.23 & 0.15 & 20.3 \\
+ & ResNet-50 & 6.31 & 2.98 & 0.54 & 0.35 & 66.9 \\
+\midrule
+FP32 + 32-bit mem. & ResNet-34 + MLP & 5.66 & 1.78 & 0.37 & 0.29 & 29.8 \\
+ & ResNet-18 + MLP & 2.80 & 0.89 & 0.20 & 0.16 & 10.4 \\
+ & ResNet-50 & 6.31 & 2.04 & 0.49 & 0.40 & 39.0 \\
+\midrule
+INT8, 32-bit acc. & ResNet-34 + MLP & 3.61 & 0.39 & 0.13 & 0.12 & 3.2 \\
++ 8-bit mem. & ResNet-18 + MLP & 1.79 & 0.20 & 0.07 & 0.07 & 0.9 \\
+ & ResNet-50 & 4.02 & 0.47 & 0.19 & 0.17 & 3.9 \\
+\midrule
+INT8, 8-bit acc. & ResNet-34 + MLP & 7.75 & 0.34 & 0.13 & 0.12 & 2.9 \\
++ 8-bit mem. & ResNet-18 + MLP & 3.84 & 0.18 & 0.07 & 0.07 & 1.2 \\
+ & ResNet-50 & 8.64 & 0.42 & 0.18 & 0.17 & 3.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Can less membrane traffic close the gap?} Analysing the measured per-layer counts (\src{energy\_memory\_reduction}), 8-bit or 4-bit membranes and on-chip buffers of 1--8\,MiB raise the break-even against ResNet-34 + MLP from 55.1 to at most 161.9\,pJ/B at $T=4$, still below the DRAM range of 162.5--325\,pJ/B; removing all membrane traffic gives 168.3\,pJ/B. Only fewer time steps would move it further, and their accuracy cost (Table~\ref{tab:steps}) rules this out for the frozen backbone.
+
+\textbf{Accuracy at equal energy (descriptive).} Combining the TTA curves with the energy ratio $r$ per pass: with compute only ($r=5.66$) the SNN averaged over eight copies costs 1.41 ResNet-34 passes and is 10.2\,pt more accurate than a single ResNet-34 pass on CUB; with 1\,MB-SRAM memory ($r=2.65$) it costs 3.02 passes and is 6.6\,pt above ResNet-34 with two copies, the largest ResNet-34 average within that budget; at DRAM cost ($r=0.45$, 0.28) the comparison is a wash (SNN $k=1$ is 2.0\,pt below the affordable ResNet-34 $k=2$; SNN $k=2$ is 0.5\,pt above ResNet-34 $k=4$). On AwA2 the pattern is the same with smaller gaps ($+2.97$\,pt at compute-only cost, a wash at DRAM cost). These are point estimates with first-order energies.
+
+%% ================================================================================================
+\section{Per-Image Reliability}\label{sec:rel}
+
+\textbf{Noise on all test images.} Table~\ref{tab:broad} extends Table~V. The same input run twice never changes the class. Under relative input noise of $10^{-6}$, about one fifth of the SNN's predictions change in a single draw and about one third in at least one of two draws, and on average 4.3--5.7 of the 112 concept decisions per image change; ResNet-34 + MLP changes 0.1\% of its predictions and 0.01 concept decisions. Changes are four to five times more frequent below a confidence of 0.5. The SNN's paired excess over ResNet-34 is 31.3\,pt \ci{30.4}{32.2} (base) and 35.3\,pt \ci{34.3}{36.2} (improved); the improved SNN changes 4.0\,pt \ci{3.1}{4.9} more often than the base SNN.
+
+\begin{table}[!t]
+\caption{Class changes under relative input noise $10^{-6}$ (5,794 CUB test images, two draws). Source: \src{stability\_broad}.}
+\label{tab:broad}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Model (seeds) & \makecell{Per\\draw} & \makecell{${\ge}1$ of 2\\{[}95\% CI{]}} & \makecell{Concepts\\changed} & \makecell{Conf.\\${\ge}.5$ / ${<}.5$} & \makecell{Acc.\\clean / noisy} \\
+\midrule
+SNN, base (3) & 21.7 & 31.4 \ci{30.7}{32.1} & 5.65 & 10.6 / 55.4 & 58.60 / 59.19 \\
+ResNet-34, base (3) & 0.1 & 0.1 \ci{0.0}{0.1} & 0.01 & 0.0 / 0.2 & 58.69 / 58.69 \\
+SNN, improved (5) & 25.0 & 35.4 \ci{34.8}{35.9} & 4.33 & 16.6 / 65.7 & 61.16 / 61.33 \\
+ResNet-34, impr.\ (5) & 0.1 & 0.1 \ci{0.1}{0.1} & 0.01 & 0.0 / 0.2 & 60.28 / 60.28 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Dose--response.} Table~\ref{tab:dose} gives the curves of Fig.~3a. At $\epsilon=10^{-8}$ only 0.1\% of the float32 input values change at all; at $10^{-7}$, 65.8\%; at $10^{-6}$, 96.4\%. The SNN's change rate follows: predictions start to change once the input values do.
+
+\begin{table}[!t]
+\caption{Class changed in at least one of two draws (\%), 1,000 test images. CUB: base (three seeds) and improved (five seeds); AwA2: improved (five seeds). Sources: \src{noise\_dose}, \src{EXPERIMENTS.md} (T2.7).}
+\label{tab:dose}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$\epsilon$ & $10^{-9}$ & $10^{-8}$ & $10^{-7}$ & $10^{-6}$ & $10^{-5}$ & $10^{-4}$ & $10^{-3}$ \\
+\midrule
+CUB SNN, base & 0.0 & 0.1 & 9.8 & 34.1 & 42.7 & 43.9 & 45.4 \\
+CUB SNN, impr. & 0.0 & 0.1 & 11.6 & 35.5 & 44.6 & 45.0 & 45.1 \\
+CUB ResNet-34, base & 0.0 & 0.0 & 0.1 & 0.1 & 0.1 & 0.1 & 0.4 \\
+CUB ResNet-34, impr. & 0.0 & 0.0 & 0.1 & 0.1 & 0.1 & 0.1 & 0.4 \\
+AwA2 SNN & 0.0 & 0.0 & 2.8 & 11.7 & 14.2 & 14.4 & 13.9 \\
+AwA2 ResNet-34 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.1 \\
+\midrule
+Input values changed & 0.0 & 0.1 & 65.8 & 96.4 & 99.6 & 100 & 100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Floating-point modes and another GPU.} Table~\ref{tab:prec} shows what happens when the backbone is rerun with TF32 off (P1) or on (P2) instead of the default (P0), and when features extracted on a Tesla T4 are fed to heads trained on the laptop. The ResNet-34 features are identical in every mode; the SNN features correlate only 0.86 with the stored ones, and one third of the predictions change. Mean accuracy over seeds moves by at most 0.5\,pt (P1/P2: base $-0.21$ / $+0.47$; improved $-0.14$ / $+0.21$), but a single model moves by up to 1.26\,pt, so the registered ``aggregate stable'' rule fails for the SNN. On the T4, accuracy (58.54 vs.\ 58.53\%) and concept AUC (0.9174 vs.\ 0.9176) of the five base heads are unchanged while 31.8\% of their predictions change.
+
+\begin{table}[!t]
+\caption{Rerunning the backbone in another floating-point mode or on another GPU (CUB test set). Feature corr.: per-image correlation with the stored features, mean (minimum). Changed: \% of test predictions whose class differs. Sources: \src{precision\_deploy}, \src{cross\_hardware}.}
+\label{tab:prec}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Setting & Feature corr.\ SNN & SNN changed & ResNet-34 changed \\
+\midrule
+TF32 off (P1), base / impr. & 0.8649 (0.7576) & 31.8 / 33.3 & 0.1 / 0.1 \\
+TF32 on (P2), base / impr. & 0.8664 (0.7616) & 31.1 / 32.9 & 0.0 / 0.0 \\
+Tesla T4, base (5 seeds) & 0.8645 (0.7576) & 31.8 & n/m \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Origin in the network.} Table~\ref{tab:layers} lists the share of differing spikes at selected LIF layers. Noise and the float64 comparisons change spikes already in the first LIF layer, the float32 mode pairs from the second; the differences grow over the first half of the network and then fluctuate strongly from layer to layer, so the rise is not monotone. A CPU run of the same test, with the thread count instead of TF32 as the floating-point change, gives the same picture (Spearman 0.681); there the two float32 runs differ 3.8 times less from each other than from float64, so the equidistance sentence holds only for the GPU's TF32 changes. In 14 of 100 images the float64 and TF32-off runs never differ, and in 6 images differences present in earlier layers vanish by the last layer, so divergence is not irreversible.
+
+\begin{table}[!t]
+\caption{Spike entries that differ (\%) at selected LIF layers (100 CUB test images, RTX 3050). Pairs: mean over the three float32 mode pairs. Layers: 1 \texttt{layers.0.0.activation\_in}, 7 \texttt{layers.1.0.activation}, 14 \texttt{layers.1.3.activation\_in}, 20 \texttt{layers.2.0.activation}, 36 \texttt{layers.2.6.up.0}, 38 \texttt{layers.2.6.down.0} (the CBM tap). Source: \src{layer\_chaos}.}
+\label{tab:layers}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Layer & $10^{-7}$ & $10^{-6}$ & \makecell{fp64 vs.\\P0} & \makecell{fp64 vs.\\P1} & \makecell{fp64 vs.\\P2} & Pairs \\
+\midrule
+1 & ${<}0.01$ & ${<}0.01$ & ${<}0.01$ & ${<}0.01$ & ${<}0.01$ & 0 \\
+7 & 0.01 & 0.11 & 0.97 & 0.02 & 1.20 & 0.87 \\
+14 & 1.40 & 6.03 & 15.53 & 2.25 & 15.71 & 14.74 \\
+20 & 2.72 & 10.02 & 18.14 & 5.60 & 18.22 & 17.86 \\
+36 & 5.25 & 18.25 & 29.44 & 13.96 & 29.45 & 29.37 \\
+38 & 0.57 & 1.98 & 2.91 & 1.56 & 2.92 & 2.91 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Affected predictions.} Table~\ref{tab:bins} gives the change rate by confidence for the three registered measurements; the pattern is the same for all three.
+
+\begin{table}[!t]
+\caption{Change rate (\%) by the confidence of the clean prediction (five base-recipe heads; P0 vs.\ P1 and P0 vs.\ P2: 5,794 images; noise: 1,000 images, ${\ge}1$ of 2 draws). Share of pairs: precision measurements. Source: \src{confidence\_bins}.}
+\label{tab:bins}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Confidence & Share of pairs & TF32 off & TF32 on & Noise $10^{-6}$ \\
+\midrule
+$[0, 0.3)$ & 17.9 & 67.6 & 66.8 & 69.8 \\
+$[0.3, 0.5)$ & 28.7 & 46.3 & 44.7 & 49.4 \\
+$[0.5, 0.7)$ & 21.3 & 22.3 & 21.7 & 26.0 \\
+$[0.7, 1.0]$ & 32.2 & 4.5 & 4.0 & 3.4 \\
+\midrule
+${\ge}0.9$ & -- & 0.6 & 0.5 & 0.2 \\
+Changes from ${<}0.5$ & -- & 80.4 & 80.7 & 80.8 \\
+Overall & -- & 31.5 & 30.7 & 33.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Averaging and uncertainty.} Table~\ref{tab:avg} shows that averaging the predictions of $k$ noisy passes reduces the disagreement between two independent averaged predictions and raises accuracy, at $k$ times the compute; at $k=8$ the improved SNN reaches 65.57\%, 3.9\,pt above its clean single pass. Averaging is a mitigation, not a fix: 18.7\% of the averaged predictions still differ from the clean pass. The ResNet-34 does not gain from noise averaging ($+0.01$\,pt with four passes at $10^{-4}$; \src{tta\_control}). Using the variation over time steps as an uncertainty score does not beat the maximum probability for selective prediction (Table~\ref{tab:prereg2}).
+
+\begin{table}[!t]
+\caption{Averaging $k$ noisy passes at $\epsilon=10^{-6}$ (seeds 0--2). Disagree: two independent $k$-averaged predictions differ (\%). Source: \src{stability\_avg}.}
+\label{tab:avg}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & $k$ & Disagree & Changed vs.\ clean & Accuracy \\
+\midrule
+SNN, base (clean 58.60) & 1 & 24.33 & 21.74 & 58.94 \\
+ & 4 & 13.36 & 18.19 & 61.54 \\
+ & 8 & 9.55 & 17.01 & 61.74 \\
+SNN, improved (clean 61.68) & 1 & 27.15 & 24.60 & 61.25 \\
+ & 4 & 15.23 & 19.87 & 64.93 \\
+ & 8 & 11.47 & 18.71 & 65.57 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Noise-augmented head (negative result).} Table~\ref{tab:noiseaug} gives the registered evaluation of a head trained on clean and three noisy copies of every training view. It is slightly more accurate in a single pass, but this is descriptive (the method claim failed) and vanishes with test-time averaging; the change rates fall by only 3--4\% (relative).
+
+\begin{table}[!t]
+\caption{Standard vs.\ noise-augmented head (base recipe, five seeds). Changed: \% of test predictions whose class changes. Sources: \src{noise\_aug}, \src{cross\_hardware}.}
+\label{tab:noiseaug}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Standard & Noise-aug. & Difference [95\% CI] \\
+\midrule
+Accuracy, single pass & 58.53 & 59.34 & $+0.81$ \ci{+0.47}{+1.16} \\
+Accuracy, $k=8$ copies & 67.45 & 67.53 & -- \\
+Changed, noise $10^{-6}$ & 33.8 & 32.6 & $-1.2$ \ci{-2.4}{-0.0} \\
+Changed, TF32 off / on & 31.5 / 30.7 & 30.4 / 29.6 & $-1.1$ \ci{-1.6}{-0.6} \\
+Changed, Tesla T4 & 31.8 & 30.7 & $-1.1$ \ci{-1.6}{-0.6} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Test-time averaging.} Fig.~\ref{fig:tta} shows the absolute accuracies behind Fig.~3d. Both models gain from averaging augmented copies; the SNN gains more in both copy sets (gain $k=1\to8$ minus ResNet-34's: $+2.39$ \ci{+1.51}{+3.23} in set A and $+0.99$ \ci{+0.14}{+1.86} in set B; descriptive). The gains of both models likely include a train--test mismatch, since the heads were trained on augmented views while the single-pass protocol only resizes; the single-pass numbers therefore remain the headline. Under the standard protocols the SNN leads at every level of averaging: center crop 65.36 vs.\ 63.43\% ($+1.93$ \ci{+0.97}{+2.87}) and ten crops 71.94 vs.\ 68.60\% ($+3.34$ \ci{+2.45}{+4.20}). Averaging four augmented copies also beats averaging four noisy passes for the SNN (69.25 vs.\ 66.12\%). Splitting images by their instability across copies (\src{tta\_mechanism}) shows that the SNN gains more in every instability quartile, including images whose copies all agree ($+3.24$ vs.\ $+1.88$\,pt), so the extra gain is not explained by per-image instability.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_tta_abs.pdf}
+\caption{CUB accuracy when the class probabilities of $k$ augmented copies of each test image are averaged (improved recipe, mean $\pm$ s.d.\ over five seeds, two independent copy sets). Source: \src{tta\_confirm}.}
+\label{fig:tta}
+\end{figure}
+
+%% ================================================================================================
+\section{Literature Search}\label{sec:lit}
+
+\textbf{Protocol.} In October 2026 the authors searched arXiv, conference proceedings (PMLR, NeurIPS, CVF open access, OpenReview), publisher pages (IEEE, Springer, Elsevier, Frontiers, Nature) and ResearchGate with nine query strings: ``concept bottleneck model'' spiking neural network; ``spiking'' ``concept bottleneck'' arXiv; ``spiking'' ``concept bottleneck models''; SNN ``concept bottleneck'' CUB-200 attributes neuromorphic interpretable-by-design; interpretable spiking neural network concept-based explanation attributes; spiking neural network concept activation vectors TCAV explainability; spiking neural network prototype interpretable ProtoPNet; neuromorphic ``concept-based'' explanation spiking network; explainable spiking neural networks survey. A work counts as prior art if it places a layer of named, human-readable concepts between a spiking network and its class output. In December 2026 we repeated the search for 2025--2026 work with the queries ``concept bottleneck model'' spiking neural network 2025 2026; explainable interpretable spiking neural networks 2025 concept-based explanation; spiking neural network uncertainty calibration 2025; spiking neural network explainability attribution saliency 2025; and ``concept bottleneck'' 2026 robustness reliability calibration, plus searches for recent CBM results on CUB.
+
+\textbf{Result.} No work met this rule in either search. The hits were CBMs on ANN backbones; ``bottlenecks'' in SNNs in the information-theoretic or compression sense; post-hoc attribution maps for SNNs; and SNN work on single parts of our pipeline (Table~\ref{tab:prior}). A 2026 survey of more than 100 CBM works~\cite{knab2026bottle} groups their encoders as MLPs, CNNs, CLIP-like models, transformers, language and vision--language models, and a miscellaneous class, with no spiking category; we did not find ``spiking'', ``SNN'' or ``neuromorphic'' in the part of it we read (to Section~4.2). The 2025--2026 CBM work we found uses ANN or vision--language backbones and studies causal structure between concepts~\cite{defelice2025causally}, bypassing of the bottleneck~\cite{tapli2026rethinking}, where CUB accuracy comes from~\cite{saralajew2026auditing}, the quality of vision--language concept labels~\cite{debole2025concept}, the faithfulness of post-hoc CBMs~\cite{schmalwasser2026faithfulness}, annotation noise~\cite{park2025noisy}, and robustness to image corruptions~\cite{zhang2026wild} and other perturbations~\cite{zhang2026fragile}. Recent explanations of spiking networks are post hoc or neuron-level: SHAP on a surrogate ANN~\cite{jung2025surrogate}, abductive explanations of binary SNNs~\cite{kar2026causal} and neuron-level frequency summaries~\cite{choi2026fits}. The main paper compares these works with ours in Tables~VI and~VII.
+
+\textbf{Limits.} Absence of evidence is not proof of absence: unindexed or non-English work, or work using other terms (for example ``attribute-based'' or ``semantic'' SNNs), can be missed, and Google Scholar, IEEE Xplore and Scopus could not be queried with our tools. Being first is not by itself a contribution, because the components of our model are standard; the contribution is the controlled evidence.
+
+\begin{table}[!t]
+\caption{Closest prior work. S: spiking backbone; C: named concepts before the class; I: concept intervention; Cal: calibrated or uncertainty-aware probabilities; E: energy with memory traffic; (\checkmark): in some of the works.}
+\label{tab:prior}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}P{4.25cm}ccccc@{}}
+\toprule
+Work & S & C & I & Cal & E \\
+\midrule
+CBM~\cite{koh2020concept}, CEM~\cite{espinosa2022concept} & -- & \checkmark & \checkmark & -- & -- \\
+Post-hoc, label-free, VLG-CBM~\cite{yuksekgonul2023posthoc,oikarinen2023labelfree,srivastava2024vlgcbm} & -- & \checkmark & (\checkmark) & -- & -- \\
+Probabilistic CBM~\cite{kim2023probabilistic} & -- & \checkmark & \checkmark & \checkmark & -- \\
+Causally reliable CBM~\cite{defelice2025causally} & -- & \checkmark & \checkmark & -- & -- \\
+Leakage studies~\cite{margeloiu2021concept,mahinpei2021promises,havasi2022addressing} & -- & \checkmark & -- & -- & -- \\
+Spiking transformers~\cite{zhou2023spikformer,yao2023spike,shi2024spikingresformer,qiu2025quantized} & \checkmark & -- & -- & -- & -- \\
+SNN attribution maps~\cite{kim2021visual,bitar2023gradient,nguyen2023feature} & \checkmark & -- & -- & -- & -- \\
+Surrogate, logical and neuron-level SNN explanations~\cite{jung2025surrogate,kar2026causal,choi2026fits} & \checkmark & -- & -- & -- & -- \\
+SpikeCLIP (text alignment)~\cite{lv2023spikeclip} & \checkmark & -- & -- & -- & -- \\
+Learned spike decoding~\cite{skatchkovsky2021learning} & \checkmark & -- & -- & -- & -- \\
+SNN uncertainty, MC dropout~\cite{sun2023efficient} & \checkmark & -- & -- & \checkmark & -- \\
+Hardware-aware SNN energy~\cite{dampfhoffer2023snns} & \checkmark & -- & -- & -- & \checkmark \\
+\textbf{Ours} & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ================================================================================================
+\section{Reproducibility and Deviations}\label{sec:repro}
+
+\textbf{Code and records.} Each experiment is a standalone script that writes only its own output folder, refuses to overwrite existing results and checks that protected files are unchanged. The repository holds the scripts, the registry, every report cited here and the figure script of the paper (\texttt{make\_figures\_v2.py}, which reads only saved reports).
+
+\textbf{Deviations and fixes, all logged before results were used.} (i)~The layer-divergence test (R3-A) was first run on a CPU, which has no TF32 mode, with the thread count as the floating-point change; the GPU run with the registered TF32 modes followed, and both are reported. (ii)~The first gallery printed every concept name shifted by one attribute (1-based versus 0-based indices); labels and probabilities were correct, the names were fixed and the same twelve images regenerated. (iii)~The ten-seed report stage had a type error (boolean subtraction) that was fixed before the report was produced; no model was affected. (iv)~The first AwA2 improved-recipe run failed on a GPU tensor conversion; it was fixed and rerun with the same settings. (v)~The CUB concept-validity numbers of the first study were computed on a CPU; the GPU rerun (\src{concept\_evidence}) supersedes them and is used throughout.
+
+\textbf{Not done.} Fine-tuning the backbone, larger SpikingResformer variants (R3-D), the AwA2 attention-off controls, a membrane-quantization accuracy test and an additional CBM baseline were planned but not run, and no human study of interventions was made; none of the paper's claims depends on them.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

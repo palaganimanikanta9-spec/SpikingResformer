@@ -1,0 +1,24 @@
+{
+  "model": "ann50_linear",
+  "seed": 2,
+  "selected_epoch": 48,
+  "held_out_class_acc": 59.17686318131257,
+  "held_out_concept_auc": 0.8666206711785962,
+  "test_acc": 61.21850189851571,
+  "test_concept_auc": 0.8701014368921379,
+  "test_concept_ece": 0.10226557073835559,
+  "train_minutes": 0.47906521956125897,
+  "config": {
+    "model": "ann50_linear",
+    "seed": 2,
+    "epochs": 50,
+    "batch": 32,
+    "lr": 0.001,
+    "wd": 0.0001,
+    "grad_clip": 5.0,
+    "concept_dropout": 0.25,
+    "augmentation": "none (cached EVAL_TF)",
+    "hidden": null,
+    "time_shuffle_train": false
+  }
+}

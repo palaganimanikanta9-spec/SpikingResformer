@@ -1,0 +1,12 @@
+{
+ "n": 100,
+ "minutes": 1.3102615078290303,
+ "noise_seed": 20261105,
+ "default_tf32": {
+  "cudnn": true,
+  "matmul": false
+ },
+ "fp64_device": "cuda",
+ "torch": "2.6.0+cu124",
+ "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+}

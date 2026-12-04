@@ -1,0 +1,10 @@
+{
+ "n": 5794,
+ "set_seeds": {
+  "A": 20261151,
+  "B": 20261152
+ },
+ "copies": 8,
+ "minutes": 179.84614582459133,
+ "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+}

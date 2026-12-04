@@ -1,0 +1,8 @@
+{
+ "n": 5794,
+ "base_seed": 20261151,
+ "copies": 16,
+ "minutes": 52.55210747321447,
+ "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+ "torch": "2.6.0+cu124"
+}

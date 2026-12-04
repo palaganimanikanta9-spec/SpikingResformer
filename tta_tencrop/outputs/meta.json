@@ -1,0 +1,6 @@
+{
+ "n": 5794,
+ "minutes": 27.12663860321045,
+ "torch": "2.6.0+cu124",
+ "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+}

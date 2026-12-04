@@ -1,0 +1,14 @@
+{
+ "model": "learned_decoder",
+ "seed": 2,
+ "lambda_c": 5.0,
+ "heads": 8,
+ "selected_epoch": 41,
+ "held_out_acc": 60.51167964404895,
+ "test_acc": 60.76976182257508,
+ "test_concept_auc": 0.9581887806269798,
+ "concept_err_pct": 6.832961437940726,
+ "train_minutes": 3.253497282663981,
+ "extra_params": 12296,
+ "trainable_params": 1979584
+}

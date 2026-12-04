@@ -1,0 +1,14 @@
+{
+ "model": "ann50_linear",
+ "seed": 8,
+ "lambda_c": 3.0,
+ "heads": 8,
+ "selected_epoch": 23,
+ "held_out_acc": 61.40155728587319,
+ "test_acc": 62.51294442526751,
+ "test_concept_auc": 0.9268516328785857,
+ "concept_err_pct": 10.501935499778096,
+ "train_minutes": 1.5404348969459534,
+ "extra_params": 16392,
+ "trainable_params": 268480
+}

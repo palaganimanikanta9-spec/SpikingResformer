@@ -1,0 +1,29 @@
+{
+  "model": "gru_shuffled",
+  "seed": 1,
+  "selected_epoch": 27,
+  "held_out_class_acc": 49.61067853170189,
+  "held_out_concept_auc": 0.896872690179684,
+  "test_acc": 49.9309630652399,
+  "test_concept_auc": 0.9018476715740491,
+  "test_concept_ece": 0.09697983748791723,
+  "train_minutes": 0.8242279052734375,
+  "config": {
+    "model": "gru_shuffled",
+    "seed": 1,
+    "epochs": 50,
+    "batch": 32,
+    "lr": 0.001,
+    "wd": 0.0001,
+    "grad_clip": 5.0,
+    "concept_dropout": 0.25,
+    "augmentation": "none (cached EVAL_TF)",
+    "hidden": null,
+    "time_shuffle_train": true,
+    "time_perm_seed": 1000004
+  },
+  "perm_test_acc": 49.82740766309976,
+  "perm_test_concept_auc": 0.9054622223286247,
+  "perm_test_concept_ece": 0.09477366325713613,
+  "test_perm_seed": 20260928
+}

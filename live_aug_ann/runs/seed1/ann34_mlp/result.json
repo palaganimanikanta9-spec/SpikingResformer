@@ -1,0 +1,34 @@
+{
+  "model": "ann34_mlp",
+  "seed": 1,
+  "config": {
+    "model": "ann34_mlp",
+    "seed": 1,
+    "epochs": 50,
+    "batch": 32,
+    "lr": 0.001,
+    "wd": 0.0001,
+    "grad_clip": 5.0,
+    "concept_dropout": 0.25,
+    "time_shuffle_train": false,
+    "augmentation": "LIVE TRAIN_TF view per image per epoch, params seed 30000019 + 1000*seed + epoch, shared by both models of the seed; ResNet-34 features float16",
+    "selection": "dual: best held-out ClassAcc (best_acc) and best held-out concept AUC (best_auc)"
+  },
+  "train_minutes": 32.7641671816508,
+  "acc": {
+    "selected_epoch": 38,
+    "held_out_class_acc": 57.063403781979986,
+    "held_out_concept_auc": 0.9278237411583241,
+    "test_acc": 58.73317224715222,
+    "test_concept_auc": 0.9327932190058875,
+    "test_concept_ece": 0.0665713616550212
+  },
+  "auc": {
+    "selected_epoch": 44,
+    "held_out_class_acc": 56.284760845383765,
+    "held_out_concept_auc": 0.9281274355399419,
+    "test_acc": 58.802209181912325,
+    "test_concept_auc": 0.9336664790889344,
+    "test_concept_ece": 0.06258392063384197
+  }
+}

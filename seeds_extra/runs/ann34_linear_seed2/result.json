@@ -1,0 +1,23 @@
+{
+  "model": "ann34_linear",
+  "seed": 2,
+  "selected_epoch": 26,
+  "held_out_class_acc": 56.17352614015573,
+  "held_out_concept_auc": 0.8495044583162205,
+  "test_acc": 57.611322057300654,
+  "test_concept_auc": 0.8546587407801003,
+  "test_concept_ece": 0.12521029793012708,
+  "train_minutes": 0.4293996850649516,
+  "config": {
+    "model": "ann34_linear",
+    "seed": 2,
+    "epochs": 50,
+    "batch": 32,
+    "lr": 0.001,
+    "wd": 0.0001,
+    "grad_clip": 5.0,
+    "concept_dropout": 0.25,
+    "augmentation": "none (cached EVAL_TF)",
+    "hidden": null
+  }
+}

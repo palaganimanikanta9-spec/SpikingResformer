@@ -1,0 +1,229 @@
+layer_index,layer,comparison,flip_pct,any_image_pct
+1,layers.0.0.activation_in,noise eps 1e-7,1.74386e-05,5.0
+1,layers.0.0.activation_in,noise eps 1e-6,0.000173141,39.0
+1,layers.0.0.activation_in,fp64 vs fp32 P0 default,1.86842e-05,6.0
+1,layers.0.0.activation_in,fp64 vs fp32 P1 TF32 off,1.86842e-05,6.0
+1,layers.0.0.activation_in,fp64 vs fp32 P2 TF32 on,1.86842e-05,6.0
+1,layers.0.0.activation_in,fp32 vs fp32 (mean of 3 pairs),0.0,0.0
+2,layers.0.0.activation_attn,noise eps 1e-7,0.000157812,5.0
+2,layers.0.0.activation_attn,noise eps 1e-6,0.00158341,39.0
+2,layers.0.0.activation_attn,fp64 vs fp32 P0 default,0.00452896,100.0
+2,layers.0.0.activation_attn,fp64 vs fp32 P1 TF32 off,0.000306269,32.0
+2,layers.0.0.activation_attn,fp64 vs fp32 P2 TF32 on,0.0107552,100.0
+2,layers.0.0.activation_attn,fp32 vs fp32 (mean of 3 pairs),0.0080419,100.0
+3,layers.0.0.activation_out,noise eps 1e-7,0.000295211,5.0
+3,layers.0.0.activation_out,noise eps 1e-6,0.00274658,38.0
+3,layers.0.0.activation_out,fp64 vs fp32 P0 default,0.00849136,100.0
+3,layers.0.0.activation_out,fp64 vs fp32 P1 TF32 off,0.000478316,27.0
+3,layers.0.0.activation_out,fp64 vs fp32 P2 TF32 on,0.0148901,100.0
+3,layers.0.0.activation_out,fp32 vs fp32 (mean of 3 pairs),0.0110544,100.0
+4,layers.0.1.up.0,noise eps 1e-7,0.000529387,27.0
+4,layers.0.1.up.0,noise eps 1e-6,0.00488655,85.0
+4,layers.0.1.up.0,fp64 vs fp32 P0 default,0.0195487,100.0
+4,layers.0.1.up.0,fp64 vs fp32 P1 TF32 off,0.000671387,35.0
+4,layers.0.1.up.0,fp64 vs fp32 P2 TF32 on,0.0301389,100.0
+4,layers.0.1.up.0,fp32 vs fp32 (mean of 3 pairs),0.0224202,100.0
+5,layers.0.1.conv.0.0,noise eps 1e-7,0.00109676,27.0
+5,layers.0.1.conv.0.0,noise eps 1e-6,0.00953861,85.0
+5,layers.0.1.conv.0.0,fp64 vs fp32 P0 default,0.0489888,100.0
+5,layers.0.1.conv.0.0,fp64 vs fp32 P1 TF32 off,0.0013462,41.0
+5,layers.0.1.conv.0.0,fp64 vs fp32 P2 TF32 on,0.0692238,100.0
+5,layers.0.1.conv.0.0,fp32 vs fp32 (mean of 3 pairs),0.0507424,100.0
+6,layers.0.1.down.0,noise eps 1e-7,0.00325448,27.0
+6,layers.0.1.down.0,noise eps 1e-6,0.0285713,85.0
+6,layers.0.1.down.0,fp64 vs fp32 P0 default,0.181743,100.0
+6,layers.0.1.down.0,fp64 vs fp32 P1 TF32 off,0.00429613,47.0
+6,layers.0.1.down.0,fp64 vs fp32 P2 TF32 on,0.243344,100.0
+6,layers.0.1.down.0,fp32 vs fp32 (mean of 3 pairs),0.177683,100.0
+7,layers.1.0.activation,noise eps 1e-7,0.0136083,31.0
+7,layers.1.0.activation,noise eps 1e-6,0.1136,92.0
+7,layers.1.0.activation,fp64 vs fp32 P0 default,0.972725,100.0
+7,layers.1.0.activation,fp64 vs fp32 P1 TF32 off,0.0172842,51.0
+7,layers.1.0.activation,fp64 vs fp32 P2 TF32 on,1.19968,100.0
+7,layers.1.0.activation,fp32 vs fp32 (mean of 3 pairs),0.869063,100.0
+8,layers.1.1.activation_in,noise eps 1e-7,0.0235753,31.0
+8,layers.1.1.activation_in,noise eps 1e-6,0.188556,92.0
+8,layers.1.1.activation_in,fp64 vs fp32 P0 default,2.11014,100.0
+8,layers.1.1.activation_in,fp64 vs fp32 P1 TF32 off,0.0293816,54.0
+8,layers.1.1.activation_in,fp64 vs fp32 P2 TF32 on,2.40156,100.0
+8,layers.1.1.activation_in,fp32 vs fp32 (mean of 3 pairs),1.75275,100.0
+9,layers.1.1.activation_attn,noise eps 1e-7,0.0714524,31.0
+9,layers.1.1.activation_attn,noise eps 1e-6,0.527292,92.0
+9,layers.1.1.activation_attn,fp64 vs fp32 P0 default,5.7407,100.0
+9,layers.1.1.activation_attn,fp64 vs fp32 P1 TF32 off,0.0885075,60.0
+9,layers.1.1.activation_attn,fp64 vs fp32 P2 TF32 on,6.16748,100.0
+9,layers.1.1.activation_attn,fp32 vs fp32 (mean of 3 pairs),4.65926,100.0
+10,layers.1.1.activation_out,noise eps 1e-7,0.103911,31.0
+10,layers.1.1.activation_out,noise eps 1e-6,0.70088,92.0
+10,layers.1.1.activation_out,fp64 vs fp32 P0 default,5.03108,100.0
+10,layers.1.1.activation_out,fp64 vs fp32 P1 TF32 off,0.146127,60.0
+10,layers.1.1.activation_out,fp64 vs fp32 P2 TF32 on,5.32274,100.0
+10,layers.1.1.activation_out,fp32 vs fp32 (mean of 3 pairs),4.3014,100.0
+11,layers.1.2.up.0,noise eps 1e-7,0.209496,31.0
+11,layers.1.2.up.0,noise eps 1e-6,1.24432,92.0
+11,layers.1.2.up.0,fp64 vs fp32 P0 default,6.97861,100.0
+11,layers.1.2.up.0,fp64 vs fp32 P1 TF32 off,0.295012,63.0
+11,layers.1.2.up.0,fp64 vs fp32 P2 TF32 on,7.32818,100.0
+11,layers.1.2.up.0,fp32 vs fp32 (mean of 3 pairs),6.13442,100.0
+12,layers.1.2.conv.0.0,noise eps 1e-7,0.264166,31.0
+12,layers.1.2.conv.0.0,noise eps 1e-6,1.49208,92.0
+12,layers.1.2.conv.0.0,fp64 vs fp32 P0 default,6.4946,100.0
+12,layers.1.2.conv.0.0,fp64 vs fp32 P1 TF32 off,0.41257,63.0
+12,layers.1.2.conv.0.0,fp64 vs fp32 P2 TF32 on,6.68458,100.0
+12,layers.1.2.conv.0.0,fp32 vs fp32 (mean of 3 pairs),5.87506,100.0
+13,layers.1.2.down.0,noise eps 1e-7,0.405673,31.0
+13,layers.1.2.down.0,noise eps 1e-6,1.94173,92.0
+13,layers.1.2.down.0,fp64 vs fp32 P0 default,6.32977,100.0
+13,layers.1.2.down.0,fp64 vs fp32 P1 TF32 off,0.645373,65.0
+13,layers.1.2.down.0,fp64 vs fp32 P2 TF32 on,6.44405,100.0
+13,layers.1.2.down.0,fp32 vs fp32 (mean of 3 pairs),5.8673,100.0
+14,layers.1.3.activation_in,noise eps 1e-7,1.39746,31.0
+14,layers.1.3.activation_in,noise eps 1e-6,6.03034,92.0
+14,layers.1.3.activation_in,fp64 vs fp32 P0 default,15.5342,100.0
+14,layers.1.3.activation_in,fp64 vs fp32 P1 TF32 off,2.24999,66.0
+14,layers.1.3.activation_in,fp64 vs fp32 P2 TF32 on,15.7135,100.0
+14,layers.1.3.activation_in,fp32 vs fp32 (mean of 3 pairs),14.7389,100.0
+15,layers.1.3.activation_attn,noise eps 1e-7,2.10778,31.0
+15,layers.1.3.activation_attn,noise eps 1e-6,8.23417,92.0
+15,layers.1.3.activation_attn,fp64 vs fp32 P0 default,17.27,100.0
+15,layers.1.3.activation_attn,fp64 vs fp32 P1 TF32 off,3.46534,69.0
+15,layers.1.3.activation_attn,fp64 vs fp32 P2 TF32 on,17.3474,100.0
+15,layers.1.3.activation_attn,fp32 vs fp32 (mean of 3 pairs),16.7166,100.0
+16,layers.1.3.activation_out,noise eps 1e-7,1.64738,31.0
+16,layers.1.3.activation_out,noise eps 1e-6,6.51834,92.0
+16,layers.1.3.activation_out,fp64 vs fp32 P0 default,13.0267,100.0
+16,layers.1.3.activation_out,fp64 vs fp32 P1 TF32 off,2.82739,69.0
+16,layers.1.3.activation_out,fp64 vs fp32 P2 TF32 on,13.0983,100.0
+16,layers.1.3.activation_out,fp32 vs fp32 (mean of 3 pairs),12.6727,100.0
+17,layers.1.4.up.0,noise eps 1e-7,1.86192,31.0
+17,layers.1.4.up.0,noise eps 1e-6,7.53499,92.0
+17,layers.1.4.up.0,fp64 vs fp32 P0 default,17.2724,100.0
+17,layers.1.4.up.0,fp64 vs fp32 P1 TF32 off,3.16238,69.0
+17,layers.1.4.up.0,fp64 vs fp32 P2 TF32 on,17.4423,100.0
+17,layers.1.4.up.0,fp32 vs fp32 (mean of 3 pairs),16.5434,100.0
+18,layers.1.4.conv.0.0,noise eps 1e-7,1.13744,31.0
+18,layers.1.4.conv.0.0,noise eps 1e-6,4.39163,92.0
+18,layers.1.4.conv.0.0,fp64 vs fp32 P0 default,8.62154,100.0
+18,layers.1.4.conv.0.0,fp64 vs fp32 P1 TF32 off,2.06677,69.0
+18,layers.1.4.conv.0.0,fp64 vs fp32 P2 TF32 on,8.6707,100.0
+18,layers.1.4.conv.0.0,fp32 vs fp32 (mean of 3 pairs),8.40611,100.0
+19,layers.1.4.down.0,noise eps 1e-7,1.3969,31.0
+19,layers.1.4.down.0,noise eps 1e-6,5.11591,92.0
+19,layers.1.4.down.0,fp64 vs fp32 P0 default,9.28963,100.0
+19,layers.1.4.down.0,fp64 vs fp32 P1 TF32 off,2.6519,72.0
+19,layers.1.4.down.0,fp64 vs fp32 P2 TF32 on,9.32289,100.0
+19,layers.1.4.down.0,fp32 vs fp32 (mean of 3 pairs),9.11848,100.0
+20,layers.2.0.activation,noise eps 1e-7,2.71824,31.0
+20,layers.2.0.activation,noise eps 1e-6,10.0173,92.0
+20,layers.2.0.activation,fp64 vs fp32 P0 default,18.1438,100.0
+20,layers.2.0.activation,fp64 vs fp32 P1 TF32 off,5.59756,72.0
+20,layers.2.0.activation,fp64 vs fp32 P2 TF32 on,18.2179,100.0
+20,layers.2.0.activation,fp32 vs fp32 (mean of 3 pairs),17.8634,100.0
+21,layers.2.1.activation_in,noise eps 1e-7,2.51604,31.0
+21,layers.2.1.activation_in,noise eps 1e-6,9.13869,92.0
+21,layers.2.1.activation_in,fp64 vs fp32 P0 default,15.8965,100.0
+21,layers.2.1.activation_in,fp64 vs fp32 P1 TF32 off,5.49737,72.0
+21,layers.2.1.activation_in,fp64 vs fp32 P2 TF32 on,15.9291,100.0
+21,layers.2.1.activation_in,fp32 vs fp32 (mean of 3 pairs),15.7353,100.0
+22,layers.2.1.activation_attn,noise eps 1e-7,2.14916,31.0
+22,layers.2.1.activation_attn,noise eps 1e-6,7.93089,92.0
+22,layers.2.1.activation_attn,fp64 vs fp32 P0 default,14.0627,100.0
+22,layers.2.1.activation_attn,fp64 vs fp32 P1 TF32 off,5.09644,73.0
+22,layers.2.1.activation_attn,fp64 vs fp32 P2 TF32 on,14.1046,100.0
+22,layers.2.1.activation_attn,fp32 vs fp32 (mean of 3 pairs),14.0053,100.0
+23,layers.2.1.activation_out,noise eps 1e-7,2.16902,31.0
+23,layers.2.1.activation_out,noise eps 1e-6,7.91403,92.0
+23,layers.2.1.activation_out,fp64 vs fp32 P0 default,13.0222,100.0
+23,layers.2.1.activation_out,fp64 vs fp32 P1 TF32 off,5.15351,72.0
+23,layers.2.1.activation_out,fp64 vs fp32 P2 TF32 on,13.0851,100.0
+23,layers.2.1.activation_out,fp32 vs fp32 (mean of 3 pairs),12.9925,100.0
+24,layers.2.2.up.0,noise eps 1e-7,3.49947,31.0
+24,layers.2.2.up.0,noise eps 1e-6,12.5602,92.0
+24,layers.2.2.up.0,fp64 vs fp32 P0 default,21.1726,100.0
+24,layers.2.2.up.0,fp64 vs fp32 P1 TF32 off,8.07868,73.0
+24,layers.2.2.up.0,fp64 vs fp32 P2 TF32 on,21.2105,100.0
+24,layers.2.2.up.0,fp32 vs fp32 (mean of 3 pairs),21.0256,100.0
+25,layers.2.2.conv.0.0,noise eps 1e-7,1.53836,31.0
+25,layers.2.2.conv.0.0,noise eps 1e-6,5.55705,92.0
+25,layers.2.2.conv.0.0,fp64 vs fp32 P0 default,9.04751,100.0
+25,layers.2.2.conv.0.0,fp64 vs fp32 P1 TF32 off,3.74793,74.0
+25,layers.2.2.conv.0.0,fp64 vs fp32 P2 TF32 on,9.06041,100.0
+25,layers.2.2.conv.0.0,fp32 vs fp32 (mean of 3 pairs),9.00505,100.0
+26,layers.2.2.down.0,noise eps 1e-7,1.19251,31.0
+26,layers.2.2.down.0,noise eps 1e-6,4.29674,92.0
+26,layers.2.2.down.0,fp64 vs fp32 P0 default,7.08006,100.0
+26,layers.2.2.down.0,fp64 vs fp32 P1 TF32 off,2.99771,74.0
+26,layers.2.2.down.0,fp64 vs fp32 P2 TF32 on,7.09215,100.0
+26,layers.2.2.down.0,fp32 vs fp32 (mean of 3 pairs),7.05669,100.0
+27,layers.2.3.activation_in,noise eps 1e-7,4.31919,31.0
+27,layers.2.3.activation_in,noise eps 1e-6,15.2162,92.0
+27,layers.2.3.activation_in,fp64 vs fp32 P0 default,24.9682,100.0
+27,layers.2.3.activation_in,fp64 vs fp32 P1 TF32 off,10.7505,75.0
+27,layers.2.3.activation_in,fp64 vs fp32 P2 TF32 on,25.0012,100.0
+27,layers.2.3.activation_in,fp32 vs fp32 (mean of 3 pairs),24.8772,100.0
+28,layers.2.3.activation_attn,noise eps 1e-7,2.02909,31.0
+28,layers.2.3.activation_attn,noise eps 1e-6,7.46442,92.0
+28,layers.2.3.activation_attn,fp64 vs fp32 P0 default,12.7425,100.0
+28,layers.2.3.activation_attn,fp64 vs fp32 P1 TF32 off,5.55804,75.0
+28,layers.2.3.activation_attn,fp64 vs fp32 P2 TF32 on,12.7406,100.0
+28,layers.2.3.activation_attn,fp32 vs fp32 (mean of 3 pairs),12.7183,100.0
+29,layers.2.3.activation_out,noise eps 1e-7,2.20142,31.0
+29,layers.2.3.activation_out,noise eps 1e-6,7.78858,92.0
+29,layers.2.3.activation_out,fp64 vs fp32 P0 default,12.4398,100.0
+29,layers.2.3.activation_out,fp64 vs fp32 P1 TF32 off,5.81262,75.0
+29,layers.2.3.activation_out,fp64 vs fp32 P2 TF32 on,12.4344,100.0
+29,layers.2.3.activation_out,fp32 vs fp32 (mean of 3 pairs),12.3944,100.0
+30,layers.2.4.up.0,noise eps 1e-7,4.73089,31.0
+30,layers.2.4.up.0,noise eps 1e-6,16.573,92.0
+30,layers.2.4.up.0,fp64 vs fp32 P0 default,26.882,100.0
+30,layers.2.4.up.0,fp64 vs fp32 P1 TF32 off,11.9137,75.0
+30,layers.2.4.up.0,fp64 vs fp32 P2 TF32 on,26.9052,100.0
+30,layers.2.4.up.0,fp32 vs fp32 (mean of 3 pairs),26.7978,100.0
+31,layers.2.4.conv.0.0,noise eps 1e-7,1.27241,31.0
+31,layers.2.4.conv.0.0,noise eps 1e-6,4.48123,92.0
+31,layers.2.4.conv.0.0,fp64 vs fp32 P0 default,6.89103,100.0
+31,layers.2.4.conv.0.0,fp64 vs fp32 P1 TF32 off,3.3109,77.0
+31,layers.2.4.conv.0.0,fp64 vs fp32 P2 TF32 on,6.89071,100.0
+31,layers.2.4.conv.0.0,fp32 vs fp32 (mean of 3 pairs),6.87462,100.0
+32,layers.2.4.down.0,noise eps 1e-7,1.14844,31.0
+32,layers.2.4.down.0,noise eps 1e-6,4.00955,92.0
+32,layers.2.4.down.0,fp64 vs fp32 P0 default,6.17496,100.0
+32,layers.2.4.down.0,fp64 vs fp32 P1 TF32 off,3.0166,77.0
+32,layers.2.4.down.0,fp64 vs fp32 P2 TF32 on,6.17276,100.0
+32,layers.2.4.down.0,fp32 vs fp32 (mean of 3 pairs),6.15834,100.0
+33,layers.2.5.activation_in,noise eps 1e-7,4.94786,31.0
+33,layers.2.5.activation_in,noise eps 1e-6,17.2516,92.0
+33,layers.2.5.activation_in,fp64 vs fp32 P0 default,27.9752,100.0
+33,layers.2.5.activation_in,fp64 vs fp32 P1 TF32 off,13.0622,77.0
+33,layers.2.5.activation_in,fp64 vs fp32 P2 TF32 on,27.9972,100.0
+33,layers.2.5.activation_in,fp32 vs fp32 (mean of 3 pairs),27.9166,100.0
+34,layers.2.5.activation_attn,noise eps 1e-7,1.32617,31.0
+34,layers.2.5.activation_attn,noise eps 1e-6,4.97479,92.0
+34,layers.2.5.activation_attn,fp64 vs fp32 P0 default,8.46657,100.0
+34,layers.2.5.activation_attn,fp64 vs fp32 P1 TF32 off,3.95429,77.0
+34,layers.2.5.activation_attn,fp64 vs fp32 P2 TF32 on,8.49554,100.0
+34,layers.2.5.activation_attn,fp32 vs fp32 (mean of 3 pairs),8.45252,100.0
+35,layers.2.5.activation_out,noise eps 1e-7,0.649228,31.0
+35,layers.2.5.activation_out,noise eps 1e-6,2.14776,92.0
+35,layers.2.5.activation_out,fp64 vs fp32 P0 default,3.47487,100.0
+35,layers.2.5.activation_out,fp64 vs fp32 P1 TF32 off,1.72623,77.0
+35,layers.2.5.activation_out,fp64 vs fp32 P2 TF32 on,3.47753,100.0
+35,layers.2.5.activation_out,fp32 vs fp32 (mean of 3 pairs),3.46934,100.0
+36,layers.2.6.up.0,noise eps 1e-7,5.25437,31.0
+36,layers.2.6.up.0,noise eps 1e-6,18.2521,92.0
+36,layers.2.6.up.0,fp64 vs fp32 P0 default,29.4352,100.0
+36,layers.2.6.up.0,fp64 vs fp32 P1 TF32 off,13.9639,78.0
+36,layers.2.6.up.0,fp64 vs fp32 P2 TF32 on,29.4543,100.0
+36,layers.2.6.up.0,fp32 vs fp32 (mean of 3 pairs),29.3662,100.0
+37,layers.2.6.conv.0.0,noise eps 1e-7,1.30962,31.0
+37,layers.2.6.conv.0.0,noise eps 1e-6,4.66584,92.0
+37,layers.2.6.conv.0.0,fp64 vs fp32 P0 default,7.3056,100.0
+37,layers.2.6.conv.0.0,fp64 vs fp32 P1 TF32 off,3.6479,80.0
+37,layers.2.6.conv.0.0,fp64 vs fp32 P2 TF32 on,7.32356,100.0
+37,layers.2.6.conv.0.0,fp32 vs fp32 (mean of 3 pairs),7.29883,100.0
+38,layers.2.6.down.0,noise eps 1e-7,0.567262,31.0
+38,layers.2.6.down.0,noise eps 1e-6,1.98136,92.0
+38,layers.2.6.down.0,fp64 vs fp32 P0 default,2.91244,100.0
+38,layers.2.6.down.0,fp64 vs fp32 P1 TF32 off,1.55907,80.0
+38,layers.2.6.down.0,fp64 vs fp32 P2 TF32 on,2.91599,100.0
+38,layers.2.6.down.0,fp32 vs fp32 (mean of 3 pairs),2.90777,100.0

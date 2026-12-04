@@ -1,0 +1,38 @@
+{
+  "model": "gru_shuffled",
+  "seed": 1,
+  "train_minutes": 1.7842486302057903,
+  "config": {
+    "model": "gru_shuffled",
+    "seed": 1,
+    "epochs": 50,
+    "batch": 32,
+    "lr": 0.001,
+    "wd": 0.0001,
+    "grad_clip": 5.0,
+    "concept_dropout": 0.25,
+    "augmentation": "cached TRAIN_TF views: K=8, one drawn per image per epoch",
+    "view_param_seed": 20260929,
+    "view_draw_seed": 2000004,
+    "hidden": null,
+    "time_shuffle_train": true,
+    "time_perm_seed": 1000004,
+    "selection": "dual: best held-out ClassAcc (best_acc.pth) and best held-out concept AUC (best_auc.pth)"
+  },
+  "acc": {
+    "selected_epoch": 33,
+    "held_out_class_acc": 56.61846496106785,
+    "held_out_concept_auc": 0.9052930663804807,
+    "test_acc": 57.19710044874008,
+    "test_concept_auc": 0.9112641039438396,
+    "test_concept_ece": 0.0898003461013388
+  },
+  "auc": {
+    "selected_epoch": 39,
+    "held_out_class_acc": 56.61846496106785,
+    "held_out_concept_auc": 0.9102072825658759,
+    "test_acc": 57.317915084570245,
+    "test_concept_auc": 0.9159374099313448,
+    "test_concept_ece": 0.08285083608938974
+  }
+}

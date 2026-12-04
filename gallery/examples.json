@@ -1,0 +1,758 @@
+[
+ {
+  "example": 1,
+  "group": "both correct",
+  "test_index": 142,
+  "path": "006.Least_Auklet/Least_Auklet_0005_795119.jpg",
+  "true": "Least Auklet",
+  "snn_pred": "Least Auklet",
+  "snn_prob": 0.9659520983695984,
+  "r34_pred": "Least Auklet",
+  "r34_prob": 0.9940183162689209,
+  "top_concepts": [
+   {
+    "concept": "breast pattern: striped",
+    "prob": 0.9973747730255127,
+    "contribution": 0.5654119849205017,
+    "per_image": "✗"
+   },
+   {
+    "concept": "belly color: grey",
+    "prob": 0.9444513320922852,
+    "contribution": 0.46084246039390564,
+    "per_image": "✗"
+   },
+   {
+    "concept": "underparts color: grey",
+    "prob": 0.9333449006080627,
+    "contribution": 0.45346325635910034,
+    "per_image": "✗"
+   },
+   {
+    "concept": "forehead color: grey",
+    "prob": 0.9089415669441223,
+    "contribution": 0.4449518322944641,
+    "per_image": "✗"
+   },
+   {
+    "concept": "bill shape: cone",
+    "prob": 0.9999226331710815,
+    "contribution": 0.41852083802223206,
+    "per_image": "✓"
+   },
+   {
+    "concept": "tail shape: notched tail",
+    "prob": 0.9999607801437378,
+    "contribution": 0.41465887427330017,
+    "per_image": "✗"
+   },
+   {
+    "concept": "wing pattern: striped",
+    "prob": 0.9990652203559875,
+    "contribution": 0.41073790192604065,
+    "per_image": "✗"
+   },
+   {
+    "concept": "upperparts color: grey",
+    "prob": 0.9965394735336304,
+    "contribution": 0.3486669659614563,
+    "per_image": "✗"
+   }
+  ],
+  "delete_top1": "Least Auklet",
+  "delete_top3": "Least Auklet"
+ },
+ {
+  "example": 2,
+  "group": "both correct",
+  "test_index": 1087,
+  "path": "040.Olive_sided_Flycatcher/Olive_Sided_Flycatcher_0075_30712.jpg",
+  "true": "Olive sided Flycatcher",
+  "snn_pred": "Olive sided Flycatcher",
+  "snn_prob": 0.8757911324501038,
+  "r34_pred": "Olive sided Flycatcher",
+  "r34_prob": 0.8750221133232117,
+  "top_concepts": [
+   {
+    "concept": "breast pattern: multi-colored",
+    "prob": 0.9781378507614136,
+    "contribution": 0.6450930833816528,
+    "per_image": "✗"
+   },
+   {
+    "concept": "leg color: black",
+    "prob": 0.9999520778656006,
+    "contribution": 0.4991571307182312,
+    "per_image": "?"
+   },
+   {
+    "concept": "belly color: grey",
+    "prob": 0.8166052103042603,
+    "contribution": 0.4802946448326111,
+    "per_image": "✓"
+   },
+   {
+    "concept": "upper tail color: grey",
+    "prob": 0.8720316886901855,
+    "contribution": 0.43948543071746826,
+    "per_image": "✓"
+   },
+   {
+    "concept": "underparts color: grey",
+    "prob": 0.7612019181251526,
+    "contribution": 0.40958869457244873,
+    "per_image": "✓"
+   },
+   {
+    "concept": "breast color: white",
+    "prob": 0.9612255692481995,
+    "contribution": 0.40482521057128906,
+    "per_image": "✓"
+   },
+   {
+    "concept": "tail pattern: solid",
+    "prob": 0.9869128465652466,
+    "contribution": 0.33882594108581543,
+    "per_image": "✓"
+   },
+   {
+    "concept": "breast color: grey",
+    "prob": 0.5783172845840454,
+    "contribution": 0.3290358781814575,
+    "per_image": "✓"
+   }
+  ],
+  "delete_top1": "Olive sided Flycatcher",
+  "delete_top3": "Olive sided Flycatcher"
+ },
+ {
+  "example": 3,
+  "group": "both correct",
+  "test_index": 5028,
+  "path": "174.Palm_Warbler/Palm_Warbler_0005_169918.jpg",
+  "true": "Palm Warbler",
+  "snn_pred": "Palm Warbler",
+  "snn_prob": 0.638805627822876,
+  "r34_pred": "Palm Warbler",
+  "r34_prob": 0.8087347149848938,
+  "top_concepts": [
+   {
+    "concept": "wing pattern: striped",
+    "prob": 0.988810658454895,
+    "contribution": 0.730128824710846,
+    "per_image": "✓"
+   },
+   {
+    "concept": "throat color: yellow",
+    "prob": 0.8644894361495972,
+    "contribution": 0.5806495547294617,
+    "per_image": "✓"
+   },
+   {
+    "concept": "primary color: yellow",
+    "prob": 0.8986972570419312,
+    "contribution": 0.5430393815040588,
+    "per_image": "✓"
+   },
+   {
+    "concept": "underparts color: yellow",
+    "prob": 0.8635928630828857,
+    "contribution": 0.4859158992767334,
+    "per_image": "✗"
+   },
+   {
+    "concept": "bill shape: all-purpose",
+    "prob": 0.9961860775947571,
+    "contribution": 0.41871166229248047,
+    "per_image": "✓"
+   },
+   {
+    "concept": "wing shape: rounded-wings",
+    "prob": 0.9970759153366089,
+    "contribution": 0.3784465491771698,
+    "per_image": "?"
+   },
+   {
+    "concept": "bill length: shorter than head",
+    "prob": 0.999876856803894,
+    "contribution": 0.3126160502433777,
+    "per_image": "✓"
+   },
+   {
+    "concept": "shape: perching-like",
+    "prob": 1.0,
+    "contribution": 0.2700144946575165,
+    "per_image": "✓"
+   }
+  ],
+  "delete_top1": "Palm Warbler",
+  "delete_top3": "Palm Warbler"
+ },
+ {
+  "example": 4,
+  "group": "only SNN correct",
+  "test_index": 526,
+  "path": "021.Eastern_Towhee/Eastern_Towhee_0067_22142.jpg",
+  "true": "Eastern Towhee",
+  "snn_pred": "Eastern Towhee",
+  "snn_prob": 0.27839115262031555,
+  "r34_pred": "Winter Wren",
+  "r34_prob": 0.3801400065422058,
+  "top_concepts": [
+   {
+    "concept": "wing color: white",
+    "prob": 0.7519351243972778,
+    "contribution": 0.4201870560646057,
+    "per_image": "✗"
+   },
+   {
+    "concept": "wing pattern: multi-colored",
+    "prob": 0.9967214465141296,
+    "contribution": 0.4197744131088257,
+    "per_image": "✗"
+   },
+   {
+    "concept": "underparts color: white",
+    "prob": 0.9999998807907104,
+    "contribution": 0.33740612864494324,
+    "per_image": "✓"
+   },
+   {
+    "concept": "tail pattern: solid",
+    "prob": 0.9999984502792358,
+    "contribution": 0.3296710252761841,
+    "per_image": "?"
+   },
+   {
+    "concept": "belly color: white",
+    "prob": 0.9999940395355225,
+    "contribution": 0.3219136893749237,
+    "per_image": "✓"
+   },
+   {
+    "concept": "back pattern: solid",
+    "prob": 0.9999516010284424,
+    "contribution": 0.2804291844367981,
+    "per_image": "?"
+   },
+   {
+    "concept": "throat color: black",
+    "prob": 0.6906915903091431,
+    "contribution": 0.22127902507781982,
+    "per_image": "✗"
+   },
+   {
+    "concept": "primary color: black",
+    "prob": 0.8860787749290466,
+    "contribution": 0.18120655417442322,
+    "per_image": "✗"
+   }
+  ],
+  "delete_top1": "Eastern Towhee",
+  "delete_top3": "Bank Swallow"
+ },
+ {
+  "example": 5,
+  "group": "only SNN correct",
+  "test_index": 2224,
+  "path": "079.Belted_Kingfisher/Belted_Kingfisher_0063_70835.jpg",
+  "true": "Belted Kingfisher",
+  "snn_pred": "Belted Kingfisher",
+  "snn_prob": 0.9324720501899719,
+  "r34_pred": "Ringed Kingfisher",
+  "r34_prob": 0.8401121497154236,
+  "top_concepts": [
+   {
+    "concept": "breast pattern: multi-colored",
+    "prob": 0.9955542683601379,
+    "contribution": 0.6038802266120911,
+    "per_image": "✗"
+   },
+   {
+    "concept": "bill shape: dagger",
+    "prob": 0.9999401569366455,
+    "contribution": 0.5267449617385864,
+    "per_image": "✗"
+   },
+   {
+    "concept": "tail shape: notched tail",
+    "prob": 0.9868696331977844,
+    "contribution": 0.42218849062919617,
+    "per_image": "✗"
+   },
+   {
+    "concept": "back color: grey",
+    "prob": 0.9572947025299072,
+    "contribution": 0.3914470374584198,
+    "per_image": "✓"
+   },
+   {
+    "concept": "primary color: white",
+    "prob": 0.9802054166793823,
+    "contribution": 0.3638783097267151,
+    "per_image": "✗"
+   },
+   {
+    "concept": "nape color: white",
+    "prob": 0.9997908473014832,
+    "contribution": 0.33466434478759766,
+    "per_image": "✓"
+   },
+   {
+    "concept": "primary color: black",
+    "prob": 0.9987809062004089,
+    "contribution": 0.31479328870773315,
+    "per_image": "✗"
+   },
+   {
+    "concept": "throat color: white",
+    "prob": 0.9999995231628418,
+    "contribution": 0.280377060174942,
+    "per_image": "✓"
+   }
+  ],
+  "delete_top1": "Belted Kingfisher",
+  "delete_top3": "Belted Kingfisher"
+ },
+ {
+  "example": 6,
+  "group": "only SNN correct",
+  "test_index": 2937,
+  "path": "103.Sayornis/Sayornis_0108_98553.jpg",
+  "true": "Sayornis",
+  "snn_pred": "Sayornis",
+  "snn_prob": 0.6341636180877686,
+  "r34_pred": "Mockingbird",
+  "r34_prob": 0.2697584331035614,
+  "top_concepts": [
+   {
+    "concept": "head pattern: plain",
+    "prob": 0.94231778383255,
+    "contribution": 0.6463311910629272,
+    "per_image": "✗"
+   },
+   {
+    "concept": "upper tail color: black",
+    "prob": 0.9989994168281555,
+    "contribution": 0.5541245937347412,
+    "per_image": "?"
+   },
+   {
+    "concept": "leg color: black",
+    "prob": 0.9815678000450134,
+    "contribution": 0.526678740978241,
+    "per_image": "✗"
+   },
+   {
+    "concept": "under tail color: black",
+    "prob": 0.9207740426063538,
+    "contribution": 0.47141191363334656,
+    "per_image": "?"
+   },
+   {
+    "concept": "bill shape: all-purpose",
+    "prob": 0.9985268115997314,
+    "contribution": 0.4252394139766693,
+    "per_image": "✓"
+   },
+   {
+    "concept": "tail pattern: solid",
+    "prob": 0.9847074747085571,
+    "contribution": 0.38880497217178345,
+    "per_image": "✓"
+   },
+   {
+    "concept": "bill color: black",
+    "prob": 0.9714258313179016,
+    "contribution": 0.35591191053390503,
+    "per_image": "✗"
+   },
+   {
+    "concept": "shape: perching-like",
+    "prob": 0.9858453273773193,
+    "contribution": 0.2832689583301544,
+    "per_image": "✗"
+   }
+  ],
+  "delete_top1": "Sayornis",
+  "delete_top3": "Sayornis"
+ },
+ {
+  "example": 7,
+  "group": "only ResNet-34 correct",
+  "test_index": 4075,
+  "path": "142.Black_Tern/Black_Tern_0024_144039.jpg",
+  "true": "Black Tern",
+  "snn_pred": "Northern Fulmar",
+  "snn_prob": 0.20614857971668243,
+  "r34_pred": "Black Tern",
+  "r34_prob": 0.9796392917633057,
+  "top_concepts": [
+   {
+    "concept": "upper tail color: grey",
+    "prob": 0.8779088854789734,
+    "contribution": 0.5550214052200317,
+    "per_image": "✓"
+   },
+   {
+    "concept": "bill shape: hooked seabird",
+    "prob": 0.9666850566864014,
+    "contribution": 0.4232775866985321,
+    "per_image": "✗"
+   },
+   {
+    "concept": "tail pattern: solid",
+    "prob": 0.9893284440040588,
+    "contribution": 0.40461039543151855,
+    "per_image": "✓"
+   },
+   {
+    "concept": "head pattern: plain",
+    "prob": 0.9957612156867981,
+    "contribution": 0.3994896411895752,
+    "per_image": "✗"
+   },
+   {
+    "concept": "primary color: grey",
+    "prob": 0.9963186979293823,
+    "contribution": 0.39844298362731934,
+    "per_image": "✓"
+   },
+   {
+    "concept": "upperparts color: grey",
+    "prob": 0.994640588760376,
+    "contribution": 0.31665197014808655,
+    "per_image": "✓"
+   },
+   {
+    "concept": "back color: grey",
+    "prob": 0.9734999537467957,
+    "contribution": 0.2496754378080368,
+    "per_image": "✓"
+   },
+   {
+    "concept": "wing color: grey",
+    "prob": 0.7168319821357727,
+    "contribution": 0.23663745820522308,
+    "per_image": "✓"
+   }
+  ],
+  "delete_top1": "Long tailed Jaeger",
+  "delete_top3": "Long tailed Jaeger"
+ },
+ {
+  "example": 8,
+  "group": "only ResNet-34 correct",
+  "test_index": 4429,
+  "path": "154.Red_eyed_Vireo/Red_Eyed_Vireo_0054_157158.jpg",
+  "true": "Red eyed Vireo",
+  "snn_pred": "Least Flycatcher",
+  "snn_prob": 0.2676279544830322,
+  "r34_pred": "Red eyed Vireo",
+  "r34_prob": 0.5975666046142578,
+  "top_concepts": [
+   {
+    "concept": "underparts color: white",
+    "prob": 0.9919324517250061,
+    "contribution": 0.4191332757472992,
+    "per_image": "✓"
+   },
+   {
+    "concept": "upperparts color: grey",
+    "prob": 0.8537388443946838,
+    "contribution": 0.4163253605365753,
+    "per_image": "✗"
+   },
+   {
+    "concept": "throat color: white",
+    "prob": 0.7833391427993774,
+    "contribution": 0.4079796373844147,
+    "per_image": "✓"
+   },
+   {
+    "concept": "bill shape: all-purpose",
+    "prob": 0.9995703101158142,
+    "contribution": 0.36456233263015747,
+    "per_image": "✓"
+   },
+   {
+    "concept": "wing shape: rounded-wings",
+    "prob": 0.7551260590553284,
+    "contribution": 0.34233778715133667,
+    "per_image": "✗"
+   },
+   {
+    "concept": "back color: grey",
+    "prob": 0.7305095791816711,
+    "contribution": 0.34157270193099976,
+    "per_image": "✗"
+   },
+   {
+    "concept": "wing pattern: multi-colored",
+    "prob": 0.5603628158569336,
+    "contribution": 0.33679404854774475,
+    "per_image": "✓"
+   },
+   {
+    "concept": "breast pattern: solid",
+    "prob": 0.992387056350708,
+    "contribution": 0.2593621015548706,
+    "per_image": "✓"
+   }
+  ],
+  "delete_top1": "Least Flycatcher",
+  "delete_top3": "Yellow bellied Flycatcher"
+ },
+ {
+  "example": 9,
+  "group": "only ResNet-34 correct",
+  "test_index": 4670,
+  "path": "162.Canada_Warbler/Canada_Warbler_0051_162447.jpg",
+  "true": "Canada Warbler",
+  "snn_pred": "Yellow breasted Chat",
+  "snn_prob": 0.18880504369735718,
+  "r34_pred": "Canada Warbler",
+  "r34_prob": 0.46173593401908875,
+  "top_concepts": [
+   {
+    "concept": "upperparts color: brown",
+    "prob": 0.5049259066581726,
+    "contribution": 0.4065581262111664,
+    "per_image": "✗"
+   },
+   {
+    "concept": "underparts color: yellow",
+    "prob": 0.998813271522522,
+    "contribution": 0.34067830443382263,
+    "per_image": "✓"
+   },
+   {
+    "concept": "primary color: yellow",
+    "prob": 0.9982727766036987,
+    "contribution": 0.3403298556804657,
+    "per_image": "✓"
+   },
+   {
+    "concept": "breast color: yellow",
+    "prob": 0.9931265115737915,
+    "contribution": 0.3390011489391327,
+    "per_image": "✓"
+   },
+   {
+    "concept": "belly color: yellow",
+    "prob": 0.9983003735542297,
+    "contribution": 0.32995009422302246,
+    "per_image": "✓"
+   },
+   {
+    "concept": "wing shape: rounded-wings",
+    "prob": 0.9729191064834595,
+    "contribution": 0.2880606949329376,
+    "per_image": "✗"
+   },
+   {
+    "concept": "throat color: yellow",
+    "prob": 0.6033188700675964,
+    "contribution": 0.248698428273201,
+    "per_image": "✓"
+   },
+   {
+    "concept": "wing color: brown",
+    "prob": 0.25412726402282715,
+    "contribution": 0.2065654695034027,
+    "per_image": "✗"
+   }
+  ],
+  "delete_top1": "Yellow breasted Chat",
+  "delete_top3": "Yellow breasted Chat"
+ },
+ {
+  "example": 10,
+  "group": "both wrong",
+  "test_index": 1039,
+  "path": "039.Least_Flycatcher/Least_Flycatcher_0007_30339.jpg",
+  "true": "Least Flycatcher",
+  "snn_pred": "Western Wood Pewee",
+  "snn_prob": 0.3631901144981384,
+  "r34_pred": "Western Wood Pewee",
+  "r34_prob": 0.2320200800895691,
+  "top_concepts": [
+   {
+    "concept": "breast color: grey",
+    "prob": 0.8595297336578369,
+    "contribution": 0.48107966780662537,
+    "per_image": "✓"
+   },
+   {
+    "concept": "throat color: grey",
+    "prob": 0.7457567453384399,
+    "contribution": 0.4333931505680084,
+    "per_image": "✓"
+   },
+   {
+    "concept": "forehead color: grey",
+    "prob": 0.9349749088287354,
+    "contribution": 0.35763150453567505,
+    "per_image": "✓"
+   },
+   {
+    "concept": "nape color: grey",
+    "prob": 0.994186282157898,
+    "contribution": 0.2948835790157318,
+    "per_image": "✓"
+   },
+   {
+    "concept": "under tail color: grey",
+    "prob": 0.6761890053749084,
+    "contribution": 0.2940541207790375,
+    "per_image": "✓"
+   },
+   {
+    "concept": "back color: grey",
+    "prob": 0.9855995178222656,
+    "contribution": 0.29342585802078247,
+    "per_image": "✓"
+   },
+   {
+    "concept": "primary color: grey",
+    "prob": 0.9226890206336975,
+    "contribution": 0.2762007713317871,
+    "per_image": "✓"
+   },
+   {
+    "concept": "wing shape: rounded-wings",
+    "prob": 0.9812109470367432,
+    "contribution": 0.26734957098960876,
+    "per_image": "?"
+   }
+  ],
+  "delete_top1": "Western Wood Pewee",
+  "delete_top3": "Least Flycatcher"
+ },
+ {
+  "example": 11,
+  "group": "both wrong",
+  "test_index": 3738,
+  "path": "131.Vesper_Sparrow/Vesper_Sparrow_0004_125787.jpg",
+  "true": "Vesper Sparrow",
+  "snn_pred": "American Pipit",
+  "snn_prob": 0.3381580412387848,
+  "r34_pred": "Savannah Sparrow",
+  "r34_prob": 0.8182215690612793,
+  "top_concepts": [
+   {
+    "concept": "throat color: buff",
+    "prob": 0.9595867991447449,
+    "contribution": 0.5420370697975159,
+    "per_image": "?"
+   },
+   {
+    "concept": "nape color: buff",
+    "prob": 0.9972817897796631,
+    "contribution": 0.49180006980895996,
+    "per_image": "?"
+   },
+   {
+    "concept": "under tail color: buff",
+    "prob": 0.9978220462799072,
+    "contribution": 0.4346369504928589,
+    "per_image": "?"
+   },
+   {
+    "concept": "primary color: buff",
+    "prob": 0.9999359846115112,
+    "contribution": 0.41950181126594543,
+    "per_image": "✓"
+   },
+   {
+    "concept": "upper tail color: buff",
+    "prob": 0.8524349927902222,
+    "contribution": 0.39074093103408813,
+    "per_image": "?"
+   },
+   {
+    "concept": "breast color: brown",
+    "prob": 0.6185693144798279,
+    "contribution": 0.3463580310344696,
+    "per_image": "?"
+   },
+   {
+    "concept": "breast color: buff",
+    "prob": 0.9002187848091125,
+    "contribution": 0.33645227551460266,
+    "per_image": "?"
+   },
+   {
+    "concept": "breast pattern: striped",
+    "prob": 0.683886706829071,
+    "contribution": 0.3360198438167572,
+    "per_image": "?"
+   }
+  ],
+  "delete_top1": "American Pipit",
+  "delete_top3": "Lincoln Sparrow"
+ },
+ {
+  "example": 12,
+  "group": "both wrong",
+  "test_index": 4879,
+  "path": "169.Magnolia_Warbler/Magnolia_Warbler_0140_165543.jpg",
+  "true": "Magnolia Warbler",
+  "snn_pred": "Blue headed Vireo",
+  "snn_prob": 0.21824006736278534,
+  "r34_pred": "Nashville Warbler",
+  "r34_prob": 0.6767907738685608,
+  "top_concepts": [
+   {
+    "concept": "forehead color: grey",
+    "prob": 0.9988769888877869,
+    "contribution": 0.5186669230461121,
+    "per_image": "✗"
+   },
+   {
+    "concept": "crown color: grey",
+    "prob": 0.997703492641449,
+    "contribution": 0.46149054169654846,
+    "per_image": "✗"
+   },
+   {
+    "concept": "leg color: grey",
+    "prob": 0.9408181309700012,
+    "contribution": 0.4231695234775543,
+    "per_image": "✗"
+   },
+   {
+    "concept": "upperparts color: black",
+    "prob": 0.9890096783638,
+    "contribution": 0.407973051071167,
+    "per_image": "✓"
+   },
+   {
+    "concept": "back color: grey",
+    "prob": 0.9996953010559082,
+    "contribution": 0.37846052646636963,
+    "per_image": "✗"
+   },
+   {
+    "concept": "wing color: grey",
+    "prob": 0.9977895021438599,
+    "contribution": 0.33759939670562744,
+    "per_image": "✗"
+   },
+   {
+    "concept": "nape color: grey",
+    "prob": 0.9997318387031555,
+    "contribution": 0.2971082925796509,
+    "per_image": "✗"
+   },
+   {
+    "concept": "upperparts color: grey",
+    "prob": 0.9955801367759705,
+    "contribution": 0.291688472032547,
+    "per_image": "✗"
+   }
+  ],
+  "delete_top1": "Blue headed Vireo",
+  "delete_top3": "Nashville Warbler"
+ }
+]

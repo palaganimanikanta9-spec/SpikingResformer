@@ -1,0 +1,362 @@
+========================================================================
+  TRACK 4: per-image concepts + emergence  [2026-11-01 10:47:19]  full  device=cuda
+========================================================================
+[Guard] fingerprinted 1567 existing files; writes confined to C:\Users\palag\New folder\SpikingResformer-cbm\perimage
+[Labels] per-image: train visible 88.6% of pairs; agreement with class-level on visible pairs 83.0%
+  [class-trained] learned_decoder seed 0: acc 58.77 | AUC image 0.7451 | AUC class 0.9192 | 25% fix image/class 58.92 / 77.13
+
+[train] learned_decoder seed 0, per-image concept labels
+  learned_decoder seed 0 | Ep  1/50 | held-out acc 2.89% | 0.0 min
+  learned_decoder seed 0 | Ep  2/50 | held-out acc 8.68% | 0.1 min
+  learned_decoder seed 0 | Ep  3/50 | held-out acc 16.91% | 0.1 min
+  learned_decoder seed 0 | Ep  4/50 | held-out acc 23.03% | 0.1 min
+  learned_decoder seed 0 | Ep  5/50 | held-out acc 27.03% | 0.1 min
+  learned_decoder seed 0 | Ep  6/50 | held-out acc 30.48% | 0.2 min
+  learned_decoder seed 0 | Ep  7/50 | held-out acc 33.26% | 0.2 min
+  learned_decoder seed 0 | Ep  8/50 | held-out acc 35.37% | 0.2 min
+  learned_decoder seed 0 | Ep  9/50 | held-out acc 40.16% | 0.2 min
+  learned_decoder seed 0 | Ep 10/50 | held-out acc 41.49% | 0.2 min
+  learned_decoder seed 0 | Ep 11/50 | held-out acc 44.72% | 0.3 min
+  learned_decoder seed 0 | Ep 12/50 | held-out acc 46.72% | 0.3 min
+  learned_decoder seed 0 | Ep 13/50 | held-out acc 46.72% | 0.3 min
+  learned_decoder seed 0 | Ep 14/50 | held-out acc 46.94% | 0.3 min
+  learned_decoder seed 0 | Ep 15/50 | held-out acc 49.72% | 0.3 min
+  learned_decoder seed 0 | Ep 16/50 | held-out acc 48.94% | 0.4 min
+  learned_decoder seed 0 | Ep 17/50 | held-out acc 53.95% | 0.4 min
+  learned_decoder seed 0 | Ep 18/50 | held-out acc 53.50% | 0.4 min
+  learned_decoder seed 0 | Ep 19/50 | held-out acc 55.39% | 0.4 min
+  learned_decoder seed 0 | Ep 20/50 | held-out acc 54.17% | 0.4 min
+  learned_decoder seed 0 | Ep 21/50 | held-out acc 53.73% | 0.4 min
+  learned_decoder seed 0 | Ep 22/50 | held-out acc 53.17% | 0.5 min
+  learned_decoder seed 0 | Ep 23/50 | held-out acc 56.28% | 0.5 min
+  learned_decoder seed 0 | Ep 24/50 | held-out acc 55.17% | 0.5 min
+  learned_decoder seed 0 | Ep 25/50 | held-out acc 55.17% | 0.5 min
+  learned_decoder seed 0 | Ep 26/50 | held-out acc 57.84% | 0.5 min
+  learned_decoder seed 0 | Ep 27/50 | held-out acc 56.28% | 0.5 min
+  learned_decoder seed 0 | Ep 28/50 | held-out acc 56.84% | 0.6 min
+  learned_decoder seed 0 | Ep 29/50 | held-out acc 57.29% | 0.6 min
+  learned_decoder seed 0 | Ep 30/50 | held-out acc 57.29% | 0.6 min
+  learned_decoder seed 0 | Ep 31/50 | held-out acc 57.40% | 0.6 min
+  learned_decoder seed 0 | Ep 32/50 | held-out acc 57.17% | 0.6 min
+  learned_decoder seed 0 | Ep 33/50 | held-out acc 58.06% | 0.6 min
+  learned_decoder seed 0 | Ep 34/50 | held-out acc 57.06% | 0.7 min
+  learned_decoder seed 0 | Ep 35/50 | held-out acc 58.84% | 0.7 min
+  learned_decoder seed 0 | Ep 36/50 | held-out acc 57.73% | 0.7 min
+  learned_decoder seed 0 | Ep 37/50 | held-out acc 57.62% | 0.7 min
+  learned_decoder seed 0 | Ep 38/50 | held-out acc 56.51% | 0.7 min
+  learned_decoder seed 0 | Ep 39/50 | held-out acc 59.51% | 0.8 min
+  learned_decoder seed 0 | Ep 40/50 | held-out acc 58.29% | 0.8 min
+  learned_decoder seed 0 | Ep 41/50 | held-out acc 58.51% | 0.8 min
+  learned_decoder seed 0 | Ep 42/50 | held-out acc 58.18% | 0.8 min
+  learned_decoder seed 0 | Ep 43/50 | held-out acc 58.29% | 0.8 min
+  learned_decoder seed 0 | Ep 44/50 | held-out acc 58.51% | 0.8 min
+  learned_decoder seed 0 | Ep 45/50 | held-out acc 57.29% | 0.9 min
+  learned_decoder seed 0 | Ep 46/50 | held-out acc 58.73% | 0.9 min
+  learned_decoder seed 0 | Ep 47/50 | held-out acc 58.40% | 0.9 min
+  learned_decoder seed 0 | Ep 48/50 | held-out acc 58.29% | 0.9 min
+  learned_decoder seed 0 | Ep 49/50 | held-out acc 57.84% | 0.9 min
+  learned_decoder seed 0 | Ep 50/50 | held-out acc 58.18% | 0.9 min
+  [image-trained] learned_decoder seed 0: acc 59.41 | AUC image 0.7653 | AUC class 0.8495 | 25% fix image/class 60.84 / 66.59
+  [class-trained] learned_decoder seed 1: acc 58.37 | AUC image 0.7443 | AUC class 0.9150 | 25% fix image/class 58.91 / 76.82
+
+[train] learned_decoder seed 1, per-image concept labels
+  learned_decoder seed 1 | Ep  1/50 | held-out acc 2.34% | 0.0 min
+  learned_decoder seed 1 | Ep  2/50 | held-out acc 6.90% | 0.0 min
+  learned_decoder seed 1 | Ep  3/50 | held-out acc 16.13% | 0.1 min
+  learned_decoder seed 1 | Ep  4/50 | held-out acc 21.02% | 0.1 min
+  learned_decoder seed 1 | Ep  5/50 | held-out acc 26.47% | 0.1 min
+  learned_decoder seed 1 | Ep  6/50 | held-out acc 31.03% | 0.1 min
+  learned_decoder seed 1 | Ep  7/50 | held-out acc 34.93% | 0.1 min
+  learned_decoder seed 1 | Ep  8/50 | held-out acc 37.49% | 0.1 min
+  learned_decoder seed 1 | Ep  9/50 | held-out acc 41.82% | 0.2 min
+  learned_decoder seed 1 | Ep 10/50 | held-out acc 43.94% | 0.2 min
+  learned_decoder seed 1 | Ep 11/50 | held-out acc 44.94% | 0.2 min
+  learned_decoder seed 1 | Ep 12/50 | held-out acc 45.94% | 0.2 min
+  learned_decoder seed 1 | Ep 13/50 | held-out acc 48.61% | 0.2 min
+  learned_decoder seed 1 | Ep 14/50 | held-out acc 48.05% | 0.2 min
+  learned_decoder seed 1 | Ep 15/50 | held-out acc 49.17% | 0.3 min
+  learned_decoder seed 1 | Ep 16/50 | held-out acc 50.06% | 0.3 min
+  learned_decoder seed 1 | Ep 17/50 | held-out acc 51.28% | 0.3 min
+  learned_decoder seed 1 | Ep 18/50 | held-out acc 53.39% | 0.3 min
+  learned_decoder seed 1 | Ep 19/50 | held-out acc 52.95% | 0.3 min
+  learned_decoder seed 1 | Ep 20/50 | held-out acc 53.50% | 0.3 min
+  learned_decoder seed 1 | Ep 21/50 | held-out acc 52.28% | 0.4 min
+  learned_decoder seed 1 | Ep 22/50 | held-out acc 55.73% | 0.4 min
+  learned_decoder seed 1 | Ep 23/50 | held-out acc 52.95% | 0.4 min
+  learned_decoder seed 1 | Ep 24/50 | held-out acc 55.95% | 0.4 min
+  learned_decoder seed 1 | Ep 25/50 | held-out acc 55.73% | 0.4 min
+  learned_decoder seed 1 | Ep 26/50 | held-out acc 55.73% | 0.4 min
+  learned_decoder seed 1 | Ep 27/50 | held-out acc 56.40% | 0.5 min
+  learned_decoder seed 1 | Ep 28/50 | held-out acc 54.06% | 0.5 min
+  learned_decoder seed 1 | Ep 29/50 | held-out acc 56.40% | 0.5 min
+  learned_decoder seed 1 | Ep 30/50 | held-out acc 55.51% | 0.5 min
+  learned_decoder seed 1 | Ep 31/50 | held-out acc 56.95% | 0.5 min
+  learned_decoder seed 1 | Ep 32/50 | held-out acc 55.73% | 0.5 min
+  learned_decoder seed 1 | Ep 33/50 | held-out acc 57.29% | 0.6 min
+  learned_decoder seed 1 | Ep 34/50 | held-out acc 57.40% | 0.6 min
+  learned_decoder seed 1 | Ep 35/50 | held-out acc 57.29% | 0.6 min
+  learned_decoder seed 1 | Ep 36/50 | held-out acc 57.17% | 0.6 min
+  learned_decoder seed 1 | Ep 37/50 | held-out acc 55.73% | 0.6 min
+  learned_decoder seed 1 | Ep 38/50 | held-out acc 57.62% | 0.6 min
+  learned_decoder seed 1 | Ep 39/50 | held-out acc 57.40% | 0.7 min
+  learned_decoder seed 1 | Ep 40/50 | held-out acc 57.29% | 0.7 min
+  learned_decoder seed 1 | Ep 41/50 | held-out acc 57.62% | 0.7 min
+  learned_decoder seed 1 | Ep 42/50 | held-out acc 56.95% | 0.7 min
+  learned_decoder seed 1 | Ep 43/50 | held-out acc 57.84% | 0.7 min
+  learned_decoder seed 1 | Ep 44/50 | held-out acc 58.06% | 0.8 min
+  learned_decoder seed 1 | Ep 45/50 | held-out acc 57.51% | 0.8 min
+  learned_decoder seed 1 | Ep 46/50 | held-out acc 57.95% | 0.8 min
+  learned_decoder seed 1 | Ep 47/50 | held-out acc 58.29% | 0.8 min
+  learned_decoder seed 1 | Ep 48/50 | held-out acc 58.40% | 0.8 min
+  learned_decoder seed 1 | Ep 49/50 | held-out acc 58.40% | 0.8 min
+  learned_decoder seed 1 | Ep 50/50 | held-out acc 58.29% | 0.9 min
+  [image-trained] learned_decoder seed 1: acc 60.15 | AUC image 0.7645 | AUC class 0.8478 | 25% fix image/class 62.03 / 67.60
+  [class-trained] learned_decoder seed 2: acc 58.65 | AUC image 0.7435 | AUC class 0.9180 | 25% fix image/class 59.18 / 77.24
+
+[train] learned_decoder seed 2, per-image concept labels
+  learned_decoder seed 2 | Ep  1/50 | held-out acc 1.67% | 0.0 min
+  learned_decoder seed 2 | Ep  2/50 | held-out acc 8.90% | 0.0 min
+  learned_decoder seed 2 | Ep  3/50 | held-out acc 14.79% | 0.0 min
+  learned_decoder seed 2 | Ep  4/50 | held-out acc 22.02% | 0.1 min
+  learned_decoder seed 2 | Ep  5/50 | held-out acc 26.25% | 0.1 min
+  learned_decoder seed 2 | Ep  6/50 | held-out acc 30.37% | 0.1 min
+  learned_decoder seed 2 | Ep  7/50 | held-out acc 35.71% | 0.1 min
+  learned_decoder seed 2 | Ep  8/50 | held-out acc 37.37% | 0.1 min
+  learned_decoder seed 2 | Ep  9/50 | held-out acc 39.93% | 0.1 min
+  learned_decoder seed 2 | Ep 10/50 | held-out acc 43.27% | 0.2 min
+  learned_decoder seed 2 | Ep 11/50 | held-out acc 45.38% | 0.2 min
+  learned_decoder seed 2 | Ep 12/50 | held-out acc 45.49% | 0.2 min
+  learned_decoder seed 2 | Ep 13/50 | held-out acc 45.83% | 0.2 min
+  learned_decoder seed 2 | Ep 14/50 | held-out acc 48.28% | 0.2 min
+  learned_decoder seed 2 | Ep 15/50 | held-out acc 48.39% | 0.2 min
+  learned_decoder seed 2 | Ep 16/50 | held-out acc 50.95% | 0.3 min
+  learned_decoder seed 2 | Ep 17/50 | held-out acc 50.83% | 0.3 min
+  learned_decoder seed 2 | Ep 18/50 | held-out acc 52.28% | 0.3 min
+  learned_decoder seed 2 | Ep 19/50 | held-out acc 52.95% | 0.3 min
+  learned_decoder seed 2 | Ep 20/50 | held-out acc 53.84% | 0.3 min
+  learned_decoder seed 2 | Ep 21/50 | held-out acc 55.17% | 0.3 min
+  learned_decoder seed 2 | Ep 22/50 | held-out acc 54.39% | 0.4 min
+  learned_decoder seed 2 | Ep 23/50 | held-out acc 53.73% | 0.4 min
+  learned_decoder seed 2 | Ep 24/50 | held-out acc 53.84% | 0.4 min
+  learned_decoder seed 2 | Ep 25/50 | held-out acc 53.73% | 0.4 min
+  learned_decoder seed 2 | Ep 26/50 | held-out acc 54.95% | 0.4 min
+  learned_decoder seed 2 | Ep 27/50 | held-out acc 56.17% | 0.4 min
+  learned_decoder seed 2 | Ep 28/50 | held-out acc 54.51% | 0.5 min
+  learned_decoder seed 2 | Ep 29/50 | held-out acc 56.06% | 0.5 min
+  learned_decoder seed 2 | Ep 30/50 | held-out acc 56.51% | 0.5 min
+  learned_decoder seed 2 | Ep 31/50 | held-out acc 55.95% | 0.5 min
+  learned_decoder seed 2 | Ep 32/50 | held-out acc 58.18% | 0.5 min
+  learned_decoder seed 2 | Ep 33/50 | held-out acc 56.51% | 0.5 min
+  learned_decoder seed 2 | Ep 34/50 | held-out acc 56.17% | 0.6 min
+  learned_decoder seed 2 | Ep 35/50 | held-out acc 58.51% | 0.6 min
+  learned_decoder seed 2 | Ep 36/50 | held-out acc 57.17% | 0.6 min
+  learned_decoder seed 2 | Ep 37/50 | held-out acc 56.06% | 0.6 min
+  learned_decoder seed 2 | Ep 38/50 | held-out acc 57.17% | 0.6 min
+  learned_decoder seed 2 | Ep 39/50 | held-out acc 57.29% | 0.6 min
+  learned_decoder seed 2 | Ep 40/50 | held-out acc 57.06% | 0.7 min
+  learned_decoder seed 2 | Ep 41/50 | held-out acc 57.06% | 0.7 min
+  learned_decoder seed 2 | Ep 42/50 | held-out acc 57.17% | 0.7 min
+  learned_decoder seed 2 | Ep 43/50 | held-out acc 57.84% | 0.7 min
+  learned_decoder seed 2 | Ep 44/50 | held-out acc 58.06% | 0.7 min
+  learned_decoder seed 2 | Ep 45/50 | held-out acc 57.62% | 0.7 min
+  learned_decoder seed 2 | Ep 46/50 | held-out acc 57.95% | 0.8 min
+  learned_decoder seed 2 | Ep 47/50 | held-out acc 57.84% | 0.8 min
+  learned_decoder seed 2 | Ep 48/50 | held-out acc 58.06% | 0.8 min
+  learned_decoder seed 2 | Ep 49/50 | held-out acc 58.18% | 0.8 min
+  learned_decoder seed 2 | Ep 50/50 | held-out acc 57.95% | 0.8 min
+  [image-trained] learned_decoder seed 2: acc 59.42 | AUC image 0.7645 | AUC class 0.8472 | 25% fix image/class 61.27 / 67.33
+  [class-trained] ann34_mlp seed 0: acc 58.39 | AUC image 0.7290 | AUC class 0.9326 | 25% fix image/class 58.94 / 74.53
+
+[train] ann34_mlp seed 0, per-image concept labels
+  ann34_mlp seed 0 | Ep  1/50 | held-out acc 9.12% | 0.0 min
+  ann34_mlp seed 0 | Ep  2/50 | held-out acc 16.57% | 0.0 min
+  ann34_mlp seed 0 | Ep  3/50 | held-out acc 25.25% | 0.0 min
+  ann34_mlp seed 0 | Ep  4/50 | held-out acc 32.59% | 0.0 min
+  ann34_mlp seed 0 | Ep  5/50 | held-out acc 37.60% | 0.1 min
+  ann34_mlp seed 0 | Ep  6/50 | held-out acc 41.27% | 0.1 min
+  ann34_mlp seed 0 | Ep  7/50 | held-out acc 44.72% | 0.1 min
+  ann34_mlp seed 0 | Ep  8/50 | held-out acc 45.61% | 0.1 min
+  ann34_mlp seed 0 | Ep  9/50 | held-out acc 48.50% | 0.1 min
+  ann34_mlp seed 0 | Ep 10/50 | held-out acc 49.17% | 0.1 min
+  ann34_mlp seed 0 | Ep 11/50 | held-out acc 50.06% | 0.1 min
+  ann34_mlp seed 0 | Ep 12/50 | held-out acc 51.72% | 0.1 min
+  ann34_mlp seed 0 | Ep 13/50 | held-out acc 52.17% | 0.1 min
+  ann34_mlp seed 0 | Ep 14/50 | held-out acc 54.51% | 0.1 min
+  ann34_mlp seed 0 | Ep 15/50 | held-out acc 53.62% | 0.2 min
+  ann34_mlp seed 0 | Ep 16/50 | held-out acc 54.17% | 0.2 min
+  ann34_mlp seed 0 | Ep 17/50 | held-out acc 52.73% | 0.2 min
+  ann34_mlp seed 0 | Ep 18/50 | held-out acc 54.17% | 0.2 min
+  ann34_mlp seed 0 | Ep 19/50 | held-out acc 53.28% | 0.2 min
+  ann34_mlp seed 0 | Ep 20/50 | held-out acc 55.06% | 0.2 min
+  ann34_mlp seed 0 | Ep 21/50 | held-out acc 55.39% | 0.2 min
+  ann34_mlp seed 0 | Ep 22/50 | held-out acc 57.29% | 0.2 min
+  ann34_mlp seed 0 | Ep 23/50 | held-out acc 53.50% | 0.2 min
+  ann34_mlp seed 0 | Ep 24/50 | held-out acc 53.95% | 0.2 min
+  ann34_mlp seed 0 | Ep 25/50 | held-out acc 55.39% | 0.3 min
+  ann34_mlp seed 0 | Ep 26/50 | held-out acc 55.51% | 0.3 min
+  ann34_mlp seed 0 | Ep 27/50 | held-out acc 54.28% | 0.3 min
+  ann34_mlp seed 0 | Ep 28/50 | held-out acc 54.62% | 0.3 min
+  ann34_mlp seed 0 | Ep 29/50 | held-out acc 56.95% | 0.3 min
+  ann34_mlp seed 0 | Ep 30/50 | held-out acc 55.17% | 0.3 min
+  ann34_mlp seed 0 | Ep 31/50 | held-out acc 56.84% | 0.3 min
+  ann34_mlp seed 0 | Ep 32/50 | held-out acc 54.51% | 0.3 min
+  ann34_mlp seed 0 | Ep 33/50 | held-out acc 55.62% | 0.3 min
+  ann34_mlp seed 0 | Ep 34/50 | held-out acc 56.51% | 0.3 min
+  ann34_mlp seed 0 | Ep 35/50 | held-out acc 55.84% | 0.4 min
+  ann34_mlp seed 0 | Ep 36/50 | held-out acc 55.84% | 0.4 min
+  ann34_mlp seed 0 | Ep 37/50 | held-out acc 56.06% | 0.4 min
+  ann34_mlp seed 0 | Ep 38/50 | held-out acc 56.95% | 0.4 min
+  ann34_mlp seed 0 | Ep 39/50 | held-out acc 56.51% | 0.4 min
+  ann34_mlp seed 0 | Ep 40/50 | held-out acc 56.17% | 0.4 min
+  ann34_mlp seed 0 | Ep 41/50 | held-out acc 56.06% | 0.4 min
+  ann34_mlp seed 0 | Ep 42/50 | held-out acc 55.62% | 0.4 min
+  ann34_mlp seed 0 | Ep 43/50 | held-out acc 56.51% | 0.4 min
+  ann34_mlp seed 0 | Ep 44/50 | held-out acc 55.95% | 0.5 min
+  ann34_mlp seed 0 | Ep 45/50 | held-out acc 56.17% | 0.5 min
+  ann34_mlp seed 0 | Ep 46/50 | held-out acc 56.06% | 0.5 min
+  ann34_mlp seed 0 | Ep 47/50 | held-out acc 56.51% | 0.5 min
+  ann34_mlp seed 0 | Ep 48/50 | held-out acc 56.51% | 0.5 min
+  ann34_mlp seed 0 | Ep 49/50 | held-out acc 56.17% | 0.5 min
+  ann34_mlp seed 0 | Ep 50/50 | held-out acc 56.06% | 0.5 min
+  [image-trained] ann34_mlp seed 0: acc 57.68 | AUC image 0.7559 | AUC class 0.8503 | 25% fix image/class 59.25 / 64.46
+  [class-trained] ann34_mlp seed 1: acc 58.11 | AUC image 0.7258 | AUC class 0.9305 | 25% fix image/class 58.63 / 73.94
+
+[train] ann34_mlp seed 1, per-image concept labels
+  ann34_mlp seed 1 | Ep  1/50 | held-out acc 6.79% | 0.0 min
+  ann34_mlp seed 1 | Ep  2/50 | held-out acc 19.91% | 0.0 min
+  ann34_mlp seed 1 | Ep  3/50 | held-out acc 26.36% | 0.0 min
+  ann34_mlp seed 1 | Ep  4/50 | held-out acc 29.14% | 0.0 min
+  ann34_mlp seed 1 | Ep  5/50 | held-out acc 34.93% | 0.1 min
+  ann34_mlp seed 1 | Ep  6/50 | held-out acc 41.82% | 0.1 min
+  ann34_mlp seed 1 | Ep  7/50 | held-out acc 42.16% | 0.1 min
+  ann34_mlp seed 1 | Ep  8/50 | held-out acc 45.72% | 0.1 min
+  ann34_mlp seed 1 | Ep  9/50 | held-out acc 47.61% | 0.1 min
+  ann34_mlp seed 1 | Ep 10/50 | held-out acc 49.05% | 0.1 min
+  ann34_mlp seed 1 | Ep 11/50 | held-out acc 49.83% | 0.1 min
+  ann34_mlp seed 1 | Ep 12/50 | held-out acc 51.72% | 0.1 min
+  ann34_mlp seed 1 | Ep 13/50 | held-out acc 51.95% | 0.1 min
+  ann34_mlp seed 1 | Ep 14/50 | held-out acc 53.50% | 0.1 min
+  ann34_mlp seed 1 | Ep 15/50 | held-out acc 52.61% | 0.2 min
+  ann34_mlp seed 1 | Ep 16/50 | held-out acc 54.51% | 0.2 min
+  ann34_mlp seed 1 | Ep 17/50 | held-out acc 54.28% | 0.2 min
+  ann34_mlp seed 1 | Ep 18/50 | held-out acc 54.95% | 0.2 min
+  ann34_mlp seed 1 | Ep 19/50 | held-out acc 54.73% | 0.2 min
+  ann34_mlp seed 1 | Ep 20/50 | held-out acc 55.28% | 0.2 min
+  ann34_mlp seed 1 | Ep 21/50 | held-out acc 54.84% | 0.2 min
+  ann34_mlp seed 1 | Ep 22/50 | held-out acc 55.28% | 0.2 min
+  ann34_mlp seed 1 | Ep 23/50 | held-out acc 55.28% | 0.2 min
+  ann34_mlp seed 1 | Ep 24/50 | held-out acc 56.17% | 0.2 min
+  ann34_mlp seed 1 | Ep 25/50 | held-out acc 53.50% | 0.3 min
+  ann34_mlp seed 1 | Ep 26/50 | held-out acc 55.73% | 0.3 min
+  ann34_mlp seed 1 | Ep 27/50 | held-out acc 54.06% | 0.3 min
+  ann34_mlp seed 1 | Ep 28/50 | held-out acc 53.50% | 0.3 min
+  ann34_mlp seed 1 | Ep 29/50 | held-out acc 54.28% | 0.3 min
+  ann34_mlp seed 1 | Ep 30/50 | held-out acc 54.95% | 0.3 min
+  ann34_mlp seed 1 | Ep 31/50 | held-out acc 55.06% | 0.3 min
+  ann34_mlp seed 1 | Ep 32/50 | held-out acc 54.84% | 0.3 min
+  ann34_mlp seed 1 | Ep 33/50 | held-out acc 56.62% | 0.3 min
+  ann34_mlp seed 1 | Ep 34/50 | held-out acc 54.62% | 0.4 min
+  ann34_mlp seed 1 | Ep 35/50 | held-out acc 55.62% | 0.4 min
+  ann34_mlp seed 1 | Ep 36/50 | held-out acc 55.39% | 0.4 min
+  ann34_mlp seed 1 | Ep 37/50 | held-out acc 54.84% | 0.4 min
+  ann34_mlp seed 1 | Ep 38/50 | held-out acc 56.06% | 0.4 min
+  ann34_mlp seed 1 | Ep 39/50 | held-out acc 55.39% | 0.4 min
+  ann34_mlp seed 1 | Ep 40/50 | held-out acc 54.73% | 0.4 min
+  ann34_mlp seed 1 | Ep 41/50 | held-out acc 55.39% | 0.4 min
+  ann34_mlp seed 1 | Ep 42/50 | held-out acc 55.62% | 0.4 min
+  ann34_mlp seed 1 | Ep 43/50 | held-out acc 55.51% | 0.4 min
+  ann34_mlp seed 1 | Ep 44/50 | held-out acc 55.06% | 0.5 min
+  ann34_mlp seed 1 | Ep 45/50 | held-out acc 56.28% | 0.5 min
+  ann34_mlp seed 1 | Ep 46/50 | held-out acc 55.39% | 0.5 min
+  ann34_mlp seed 1 | Ep 47/50 | held-out acc 55.28% | 0.5 min
+  ann34_mlp seed 1 | Ep 48/50 | held-out acc 55.84% | 0.5 min
+  ann34_mlp seed 1 | Ep 49/50 | held-out acc 55.62% | 0.5 min
+  ann34_mlp seed 1 | Ep 50/50 | held-out acc 55.73% | 0.5 min
+  [image-trained] ann34_mlp seed 1: acc 58.49 | AUC image 0.7541 | AUC class 0.8485 | 25% fix image/class 60.37 / 65.34
+  [class-trained] ann34_mlp seed 2: acc 59.58 | AUC image 0.7259 | AUC class 0.9339 | 25% fix image/class 60.22 / 74.34
+
+[train] ann34_mlp seed 2, per-image concept labels
+  ann34_mlp seed 2 | Ep  1/50 | held-out acc 6.12% | 0.0 min
+  ann34_mlp seed 2 | Ep  2/50 | held-out acc 18.80% | 0.0 min
+  ann34_mlp seed 2 | Ep  3/50 | held-out acc 26.03% | 0.0 min
+  ann34_mlp seed 2 | Ep  4/50 | held-out acc 33.70% | 0.0 min
+  ann34_mlp seed 2 | Ep  5/50 | held-out acc 36.37% | 0.1 min
+  ann34_mlp seed 2 | Ep  6/50 | held-out acc 42.16% | 0.1 min
+  ann34_mlp seed 2 | Ep  7/50 | held-out acc 42.05% | 0.1 min
+  ann34_mlp seed 2 | Ep  8/50 | held-out acc 47.39% | 0.1 min
+  ann34_mlp seed 2 | Ep  9/50 | held-out acc 50.06% | 0.1 min
+  ann34_mlp seed 2 | Ep 10/50 | held-out acc 49.39% | 0.1 min
+  ann34_mlp seed 2 | Ep 11/50 | held-out acc 49.50% | 0.1 min
+  ann34_mlp seed 2 | Ep 12/50 | held-out acc 51.61% | 0.1 min
+  ann34_mlp seed 2 | Ep 13/50 | held-out acc 51.06% | 0.1 min
+  ann34_mlp seed 2 | Ep 14/50 | held-out acc 52.73% | 0.1 min
+  ann34_mlp seed 2 | Ep 15/50 | held-out acc 52.50% | 0.1 min
+  ann34_mlp seed 2 | Ep 16/50 | held-out acc 52.17% | 0.1 min
+  ann34_mlp seed 2 | Ep 17/50 | held-out acc 55.28% | 0.2 min
+  ann34_mlp seed 2 | Ep 18/50 | held-out acc 52.84% | 0.2 min
+  ann34_mlp seed 2 | Ep 19/50 | held-out acc 52.39% | 0.2 min
+  ann34_mlp seed 2 | Ep 20/50 | held-out acc 53.73% | 0.2 min
+  ann34_mlp seed 2 | Ep 21/50 | held-out acc 54.17% | 0.2 min
+  ann34_mlp seed 2 | Ep 22/50 | held-out acc 54.06% | 0.2 min
+  ann34_mlp seed 2 | Ep 23/50 | held-out acc 53.62% | 0.2 min
+  ann34_mlp seed 2 | Ep 24/50 | held-out acc 55.73% | 0.2 min
+  ann34_mlp seed 2 | Ep 25/50 | held-out acc 53.95% | 0.2 min
+  ann34_mlp seed 2 | Ep 26/50 | held-out acc 55.06% | 0.3 min
+  ann34_mlp seed 2 | Ep 27/50 | held-out acc 54.51% | 0.3 min
+  ann34_mlp seed 2 | Ep 28/50 | held-out acc 56.17% | 0.3 min
+  ann34_mlp seed 2 | Ep 29/50 | held-out acc 56.40% | 0.3 min
+  ann34_mlp seed 2 | Ep 30/50 | held-out acc 53.84% | 0.3 min
+  ann34_mlp seed 2 | Ep 31/50 | held-out acc 55.17% | 0.3 min
+  ann34_mlp seed 2 | Ep 32/50 | held-out acc 53.84% | 0.3 min
+  ann34_mlp seed 2 | Ep 33/50 | held-out acc 55.39% | 0.3 min
+  ann34_mlp seed 2 | Ep 34/50 | held-out acc 55.51% | 0.3 min
+  ann34_mlp seed 2 | Ep 35/50 | held-out acc 54.84% | 0.3 min
+  ann34_mlp seed 2 | Ep 36/50 | held-out acc 55.39% | 0.4 min
+  ann34_mlp seed 2 | Ep 37/50 | held-out acc 56.06% | 0.4 min
+  ann34_mlp seed 2 | Ep 38/50 | held-out acc 55.17% | 0.4 min
+  ann34_mlp seed 2 | Ep 39/50 | held-out acc 54.95% | 0.4 min
+  ann34_mlp seed 2 | Ep 40/50 | held-out acc 55.28% | 0.4 min
+  ann34_mlp seed 2 | Ep 41/50 | held-out acc 56.28% | 0.4 min
+  ann34_mlp seed 2 | Ep 42/50 | held-out acc 54.51% | 0.4 min
+  ann34_mlp seed 2 | Ep 43/50 | held-out acc 55.28% | 0.4 min
+  ann34_mlp seed 2 | Ep 44/50 | held-out acc 54.95% | 0.4 min
+  ann34_mlp seed 2 | Ep 45/50 | held-out acc 55.17% | 0.5 min
+  ann34_mlp seed 2 | Ep 46/50 | held-out acc 55.17% | 0.5 min
+  ann34_mlp seed 2 | Ep 47/50 | held-out acc 55.17% | 0.5 min
+  ann34_mlp seed 2 | Ep 48/50 | held-out acc 54.84% | 0.5 min
+  ann34_mlp seed 2 | Ep 49/50 | held-out acc 55.06% | 0.5 min
+  ann34_mlp seed 2 | Ep 50/50 | held-out acc 55.06% | 0.5 min
+  [image-trained] ann34_mlp seed 2: acc 58.37 | AUC image 0.7554 | AUC class 0.8503 | 25% fix image/class 59.92 / 64.52
+
+[Part B] concept emergence probes
+# Track 4: per-image concept training and concept emergence over time
+
+Test set (5,794 images). Mean ± std over seeds. 'class-trained' = existing aug_views runs (class-level concept labels); 'image-trained' = this script (per-image labels, certainty-weighted). Same evaluation code.
+
+## A. Per-image labels (T4.1, T4.2)
+
+| Model | Concept labels | Acc | AUC vs image labels | AUC vs class labels | ECE vs image labels | Fix 10% (image / class) | Fix 25% (image / class) | Fix 50% (image / class) |
+|---|---|---|---|---|---|---|---|---|
+| SNN + GRU | class-trained | 58.60 ± 0.20 | 0.7443 | 0.9174 | 0.1541 | 59.29 / 65.82 | 59.00 / 77.06 | 53.67 / 91.70 |
+| SNN + GRU | image-trained | 59.66 ± 0.42 | 0.7647 | 0.8482 | 0.1616 | 60.61 / 62.60 | 61.38 / 67.17 | 58.89 / 74.19 |
+| ResNet-34 + MLP | class-trained | 58.69 ± 0.78 | 0.7269 | 0.9323 | 0.1601 | 59.26 / 64.35 | 59.26 / 74.27 | 54.62 / 90.26 |
+| ResNet-34 + MLP | image-trained | 58.18 ± 0.44 | 0.7551 | 0.8497 | 0.1645 | 59.02 / 60.66 | 59.85 / 64.77 | 58.70 / 71.14 |
+
+- SNN + GRU: 25% per-image correction gain, image-trained: +1.72 pt [+1.21, +2.22]; class-trained: +0.41 pt [-0.13, +0.94] (paired bootstrap over images, seeds pooled)
+- ResNet-34 + MLP: 25% per-image correction gain, image-trained: +1.67 pt [+1.21, +2.14]; class-trained: +0.57 pt [+0.11, +1.04] (paired bootstrap over images, seeds pooled)
+
+Reading: the interpretability claim is upgraded only if per-image corrections now raise accuracy (CI above 0) for the image-trained model. Accuracy cost of per-image training = row difference in Acc.
+
+## B. Concept emergence over time (T4.3; linear probes on cumulative spike rate, test AUC)
+
+| Attribute type | n | AUC t=1 | t=2 | t=3 | t=4 | t=1 as % of t=4 | t=2 as % of t=4 |
+|---|---|---|---|---|---|---|---|
+| color | 82 | 0.8012 | 0.8580 | 0.8803 | 0.8915 | 77% | 91% |
+| shape | 9 | 0.8029 | 0.8580 | 0.8794 | 0.8910 | 77% | 92% |
+| pattern | 16 | 0.7600 | 0.8242 | 0.8509 | 0.8643 | 71% | 89% |
+| size/length | 5 | 0.8221 | 0.8747 | 0.8965 | 0.9061 | 79% | 92% |
+
+'% of t=4' = (AUC_t - 0.5) / (AUC_4 - 0.5): how much of the final above-chance signal is already there. Rule: an insight figure only if the groups clearly differ; otherwise supplement.
+
+[Guard] PROTECTED FILES UNCHANGED: all 1567 pre-existing files verified.
+========================================================================
